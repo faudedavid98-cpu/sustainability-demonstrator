@@ -8,7 +8,7 @@
 // invoices, logbooks and Scope 3 quantities. The same seed gives the same data.
 // The generator never calculates emissions: that is the job of the core (AP5).
 
-import { readFileSync, writeFileSync, rmSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, rmSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
@@ -35,10 +35,11 @@ const localDateMs = (dateKey) => {
 const yearIdx = (y) => YEARS.indexOf(y);
 const prodIndex = (y) => STORY.productionT[y] / STORY.productionT[YEARS[0]];
 
-/** Applies the schema migrations in order. */
+/** Applies all schema migrations (db/schema/NNNN_*.sql) in order. */
 export function applySchema(db) {
   const root = new URL('../schema/', import.meta.url);
-  for (const f of ['0001_init.sql', '0002_reference_data.sql']) {
+  const files = readdirSync(root).filter((f) => /^\d{4}_.*\.sql$/.test(f)).sort();
+  for (const f of files) {
     db.exec(readFileSync(new URL(f, root), 'utf8'));
   }
 }

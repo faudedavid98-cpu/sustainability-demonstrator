@@ -27,6 +27,19 @@
 | 2026-12-10 | Netzbetrieb | Kiosk läuft offline; Updates und neue Faktoren automatisch, sobald er im WLAN ist (Tauri-Updater, signierte Pakete) |
 | 2026-12-10 | Datenbank-Aufteilung | Eine SQLite-Datei je Unternehmen (Demo und jedes echte Unternehmen getrennt); Kundendaten kommen so nie versehentlich auf den Messe-Kiosk |
 | 2026-12-10 | Faktor-Versionen | Vorjahre bleiben mit ihren damaligen Faktoren eingefroren; Neuberechnung nur auf Knopfdruck mit Freigabe und Begründung (neuer Rechenlauf, alter bleibt sichtbar) |
+| 2026-12-10 | Code-Aufteilung | App unter `app/`, Rechenkern als eigenes Paket `packages/core` ohne Oberflächen-Abhängigkeit, damit er getrennt testbar ist (AP8) |
+| 2026-12-10 | Paketverwaltung | npm-Workspaces statt pnpm: unter Windows ohne Zusatzwerkzeug nutzbar; Wechsel später ohne Aufwand möglich (AP8) |
+| 2026-12-10 | 3D-Dateien | Fertige glTF-Modelle und Texturen über Git LFS im Repo (`assets/3d/`), Blender-Quelldateien extern in einem Cloud-Ordner; schont das LFS-Kontingent (O-09, AP8) |
+| 2026-12-10 | Tests und CI | Vitest für Rechenkern und App; GitHub Actions prüft jeden PR (Typen, Tests, Build). Windows-Installer nur auf Knopfdruck, um Actions-Minuten zu sparen (AP8) |
+| 2026-12-10 | Hauptbildschirm | Layout A „Werk im Zentrum“: 3D-Werk bildschirmfüllend, Werte an den Anlagen, Scope-Leiste unten; gilt für beide Modi |
+| 2026-12-10 | Scope 3 im 3D-Bild | Lieferwege am Szenenrand: stilisierte Lieferanten, Kunden und Pendelwege führen ins Werk, alles in einer Szene |
+| 2026-12-10 | Bedienung (O-07) | Eine Person bedient; Berührungen weiterer Personen lösen nichts Ungewolltes aus (Störung abfangen) |
+| 2026-12-10 | Ruhezustand (Attract) | Geführte Kamerafahrt durchs Werk (ca. 60 s) mit eingeblendeten Kernaussagen; Berührung beendet sie |
+| 2026-12-10 | Moduswechsel | Präsentationsmodus über versteckte Geste (mehrfach in eine Ecke tippen), kein sichtbarer Schalter, keine PIN |
+| 2026-12-10 | Präsentationsmodus | Mehr Tiefe (Rechenweg bis Faktorquelle, Datenqualität, Scope 2 standort-/marktbasiert) plus Szenarien mit Reglern für CO2-Preis und Maßnahmen; Zielpfad und Kosten ändern sich live |
+| 2026-12-10 | Faktor-Hauptquelle | UBA-Liste „Emissionsfaktoren für die THG-Bilanzierung von Organisationen“ (CC0), v1.1 für 2023, v2.1 ab 2024; Originaldateien mit Prüfsumme im Repo |
+| 2026-12-10 | Treibhauspotenziale | Gase einzeln speichern (CO2, CH4, N2O), Rechenkern rechnet mit AR6; nur-CO2e-Werte (z. B. DESNZ) werden als AR5 gekennzeichnet übernommen |
+| 2026-12-10 | Faktor-Prüfung | Plausibilitätsprüfung Einzelgase gegen CO2e der Quelle (±1,5 %); bei Widerspruch nur CO2e der Quelle, mit Vermerk |
 | 2026-12-10 | Geschichte Demo-Daten | „Fortschritt mit Rückschlag“: Maßnahmen wirken (PV-Ausbau 2024, Ökostrom 2025, E-Autos, Wärmepumpe und Brenneroptimierung 2026), 2024 frisst ein Produktionsplus einen Teil der Einsparung |
 | 2026-12-10 | Klimaziel Musterwerk | Scope 1+2 minus 42 % und Scope 3 minus 25 % bis 2030, Basisjahr 2023 (Scope 1+2 orientiert am SBTi-Weg für KMU) |
 | 2026-12-10 | Zielpfad Scope 2 | Zielerreichung wird standortbasiert (physisch, ohne Ökostrom-Zertifikate) gemessen; marktbasiert wird weiterhin als Zusatzwert gezeigt (`config_value.target_scope2_method = location`) |
@@ -35,7 +48,8 @@
 
 | Nr. | Frage | Wann zu klären | Auswirkung |
 | --- | --- | --- | --- |
-| O-07 | Mehrere Personen gleichzeitig am Bildschirm? | AP2 | Gesten, Bedienkonzept |
-| O-09 | Große Binärdateien (Blender, glTF): Git LFS oder getrennte Ablage? Git LFS ist im kostenlosen GitHub-Plan auf wenige GB begrenzt. | vor AP7 | Repo-Größe, Kosten |
+| O-10 | Kostenlose Faktoren für Lacke und gefährliche Abfälle (ProBas?) | AP4-Nachtrag | Scope 3 Kat. 1 und 5 unvollständig |
+| O-11 | Residualmix für marktbasierten Strom ohne Nachweis (AIB, nicht in freigegebener Quellenliste) | AP5 | Scope 2 marktbasiert |
+| O-12 | Flugreisen mit oder ohne Nicht-CO2-Effekte (RFI) | AP5 | Scope 3 Kat. 6 |
 
 Ist ein Punkt geklärt, wandert er als Entscheidung in die Tabelle oben.

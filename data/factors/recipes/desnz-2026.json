@@ -1,0 +1,17 @@
+{
+  "publisher": "DESNZ",
+  "version": "2026-v1.2",
+  "title": "UK Government GHG Conversion Factors for Company Reporting 2026, Flat file, Version 1.2",
+  "published_on": "2026-07-10",
+  "url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026",
+  "license": "Open Government Licence v3.0",
+  "reference_year": 2026,
+  "region": "GB",
+  "gwp_basis": "AR5",
+  "purpose": "inventory",
+  "format": "desnz_flat_xlsx",
+  "raw_file": "ghg-conversion-factors-2026-flat-format-revised.xlsx",
+  "raw_sha256": "a9a455ab396dae226d510c7be6233748416d490c41a5d20f3dc7a0c45feecd5e",
+  "download_url": "https://assets.publishing.service.gov.uk/media/6a6c9748862aaf18d9c62ac9/ghg-conversion-factors-2026-flat-format-revised.xlsx",
+  "mapping": "desnz"
+}

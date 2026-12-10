@@ -1,0 +1,17 @@
+{
+  "publisher": "custom",
+  "version": "refrigerants-1",
+  "title": "Kältemittel-Massenbilanz: 1 kg Leckage = 1 kg Gemisch; GWP aus den Bestandteilen (Tabelle refrigerant_component)",
+  "published_on": "2026-12-10",
+  "url": "https://www.iso.org/standard/79101.html",
+  "license": "eigene Festlegung; Zusammensetzung nach ISO 817 / ANSI/ASHRAE 34",
+  "reference_year": 2026,
+  "region": "DE",
+  "gwp_basis": null,
+  "purpose": "inventory",
+  "format": "manual",
+  "factors": [
+    { "code": "refrigerant_r410a.leakage", "gas": "HFC", "gas_detail": "R410A", "value": 1, "unit": "kg", "source_ref": "ISO 817: R410A = 50 % HFC-32 + 50 % HFC-125 (Masse)" },
+    { "code": "refrigerant_r32.leakage",   "gas": "HFC", "gas_detail": "R32",   "value": 1, "unit": "kg", "source_ref": "ISO 817: R32 = 100 % HFC-32" }
+  ]
+}

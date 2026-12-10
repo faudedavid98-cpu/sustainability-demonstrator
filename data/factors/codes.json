@@ -1,0 +1,33 @@
+{
+  "description": "Stabile Faktor-Codes. Ein Code behält über alle Versionen dieselbe Bedeutung, Einheit und Systemgrenze. Neue Bedeutung = neuer Code.",
+  "codes": [
+    { "code": "natural_gas.combustion",            "activity_type": "natural_gas",          "unit": "kWh", "boundary": "combustion",    "category": "s1_stationary",  "de": "Erdgas, Verbrennung, je kWh Brennwert (Hs, wie auf der Rechnung)" },
+    { "code": "natural_gas.upstream",              "activity_type": "natural_gas",          "unit": "kWh", "boundary": "upstream",      "category": "s3_c03",         "de": "Erdgas, Vorkette, je kWh Brennwert (Hs)" },
+    { "code": "diesel.stationary.combustion",      "activity_type": "diesel",               "unit": "l",   "boundary": "combustion",    "category": "s1_stationary",  "de": "Diesel in stationären Anlagen (Notstrom), Verbrennung" },
+    { "code": "diesel.stationary.upstream",        "activity_type": "diesel",               "unit": "l",   "boundary": "upstream",      "category": "s3_c03",         "de": "Diesel in stationären Anlagen, Vorkette" },
+    { "code": "diesel.mobile.combustion",          "activity_type": "diesel",               "unit": "l",   "boundary": "combustion",    "category": "s1_mobile",      "de": "Diesel im Fuhrpark, Verbrennung (tank-to-wheel)" },
+    { "code": "diesel.mobile.upstream",            "activity_type": "diesel",               "unit": "l",   "boundary": "upstream",      "category": "s3_c03",         "de": "Diesel im Fuhrpark, Vorkette (well-to-tank)" },
+    { "code": "petrol.mobile.combustion",          "activity_type": "petrol",               "unit": "l",   "boundary": "combustion",    "category": "s1_mobile",      "de": "Benzin im Fuhrpark, Verbrennung (tank-to-wheel)" },
+    { "code": "petrol.mobile.upstream",            "activity_type": "petrol",               "unit": "l",   "boundary": "upstream",      "category": "s3_c03",         "de": "Benzin im Fuhrpark, Vorkette (well-to-tank)" },
+    { "code": "lpg.mobile.combustion",             "activity_type": "lpg",                  "unit": "t",   "boundary": "combustion",    "category": "s1_mobile",      "de": "Flüssiggas (Stapler), Verbrennung" },
+    { "code": "lpg.mobile.upstream",               "activity_type": "lpg",                  "unit": "t",   "boundary": "upstream",      "category": "s3_c03",         "de": "Flüssiggas (Stapler), Vorkette" },
+    { "code": "refrigerant_r410a.leakage",         "activity_type": "refrigerant_r410a",    "unit": "kg",  "boundary": "combustion",    "category": "s1_fugitive",    "de": "Kältemittel R410A, Leckage (Gemisch, GWP aus Bestandteilen)" },
+    { "code": "refrigerant_r32.leakage",           "activity_type": "refrigerant_r32",      "unit": "kg",  "boundary": "combustion",    "category": "s1_fugitive",    "de": "Kältemittel R32, Leckage" },
+    { "code": "electricity_grid.location",         "activity_type": "electricity_grid",     "unit": "kWh", "boundary": "combustion",    "category": "s2_electricity", "scope2_method": "location", "de": "Netzstrom Deutschland, standortbasiert (inkl. ca. 5 % Netzverluste)" },
+    { "code": "electricity_grid.upstream",         "activity_type": "electricity_grid",     "unit": "kWh", "boundary": "upstream",      "category": "s3_c03",         "de": "Netzstrom Deutschland, Vorkette der Brennstoffe" },
+    { "code": "steel_purchased.cradle_to_gate",    "activity_type": "steel_purchased",      "unit": "t",   "boundary": "lifecycle",     "category": "s3_c01",         "de": "Eingekaufter Stahl, Herstellung bis Werkstor" },
+    { "code": "aluminium_purchased.cradle_to_gate","activity_type": "aluminium_purchased",  "unit": "t",   "boundary": "lifecycle",     "category": "s3_c01",         "de": "Eingekauftes Aluminium, Herstellung bis Werkstor" },
+    { "code": "paint_purchased.cradle_to_gate",    "activity_type": "paint_purchased",      "unit": "t",   "boundary": "lifecycle",     "category": "s3_c01",         "de": "Eingekaufte Lacke, Herstellung bis Werkstor" },
+    { "code": "packaging_purchased.cradle_to_gate","activity_type": "packaging_purchased",  "unit": "t",   "boundary": "lifecycle",     "category": "s3_c01",         "de": "Eingekaufte Verpackung (Karton), Herstellung bis Werkstor" },
+    { "code": "tkm_road.well_to_wheel",            "activity_type": "tkm_road",             "unit": "tkm", "boundary": "well_to_wheel", "category": "s3_c04",         "de": "Lkw-Transport, Durchschnitt schwere Nutzfahrzeuge, inkl. Vorkette" },
+    { "code": "waste_mixed.treatment",             "activity_type": "waste_mixed",          "unit": "t",   "boundary": "lifecycle",     "category": "s3_c05",         "de": "Gemischter Gewerbeabfall, Verbrennung mit Energienutzung" },
+    { "code": "waste_hazardous.treatment",         "activity_type": "waste_hazardous",      "unit": "t",   "boundary": "lifecycle",     "category": "s3_c05",         "de": "Gefährlicher Abfall, Behandlung" },
+    { "code": "waste_metal_scrap.treatment",       "activity_type": "waste_metal_scrap",    "unit": "t",   "boundary": "lifecycle",     "category": "s3_c05",         "de": "Metallschrott ins Recycling" },
+    { "code": "business_travel_car.well_to_wheel", "activity_type": "business_travel_car",  "unit": "km",  "boundary": "well_to_wheel", "category": "s3_c06",         "de": "Dienstreise Pkw, Durchschnittsantrieb, je Fahrzeug-km" },
+    { "code": "business_travel_rail.well_to_wheel","activity_type": "business_travel_rail", "unit": "pkm", "boundary": "well_to_wheel", "category": "s3_c06",         "de": "Dienstreise Bahn, Fernverkehr elektrisch" },
+    { "code": "business_travel_air.well_to_wheel", "activity_type": "business_travel_air",  "unit": "pkm", "boundary": "well_to_wheel", "category": "s3_c06",         "de": "Dienstreise Flug, international 1.000–2.000 km, ohne Nicht-CO2-Effekte" },
+    { "code": "commuting_car.well_to_wheel",       "activity_type": "commuting_car",        "unit": "pkm", "boundary": "well_to_wheel", "category": "s3_c07",         "de": "Pendeln Pkw, Durchschnitt je Personen-km" },
+    { "code": "commuting_public.well_to_wheel",    "activity_type": "commuting_public",     "unit": "pkm", "boundary": "well_to_wheel", "category": "s3_c07",         "de": "Pendeln ÖPNV, Nahverkehrszug Durchschnitt" },
+    { "code": "eol_steel_products.treatment",      "activity_type": "eol_steel_products",   "unit": "t",   "boundary": "lifecycle",     "category": "s3_c12",         "de": "Verkaufte Stahlteile am Lebensende, Recycling" }
+  ]
+}

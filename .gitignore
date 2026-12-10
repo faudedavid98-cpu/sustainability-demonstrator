@@ -41,7 +41,8 @@ pnpm-debug.log*
 Thumbs.db
 desktop.ini
 
-# Blender-Sicherungen und Zwischenstände
+# Blender-Quellen liegen extern (Entscheidung O-09), nur glTF ins Repo
+*.blend
 *.blend1
 *.blend2
 *.blend@

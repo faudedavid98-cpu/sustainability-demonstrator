@@ -1,0 +1,23 @@
+{
+  "description": "Faktor-Code -> ID-Gruppe in der UBA-Liste (ohne letzte Stelle). Die letzte Stelle der UBA-ID ist das Gas: 1 = CO2e, 2 = CO2, 3 = CH4, 4 = N2O. Die IDs sind laut UBA-Changelog über Versionen stabil.",
+  "factors": {
+    "natural_gas.combustion":             "01_10_02_005_01",
+    "natural_gas.upstream":               "07_31_02_005_01",
+    "diesel.stationary.combustion":       "01_10_02_003_02",
+    "diesel.stationary.upstream":         "07_31_02_003_02",
+    "diesel.mobile.combustion":           "02_10_01_005_02",
+    "diesel.mobile.upstream":             "08_31_01_005_02",
+    "petrol.mobile.combustion":           "02_10_01_001_02",
+    "petrol.mobile.upstream":             "08_31_01_001_02",
+    "lpg.mobile.combustion":              "02_10_01_009_04",
+    "lpg.mobile.upstream":                "08_31_01_009_04",
+    "electricity_grid.location":          "05_20_01_001_01",
+    "electricity_grid.upstream":          "05_31_01_001_01",
+    "tkm_road.well_to_wheel":             "09_32_03_005_10",
+    "business_travel_car.well_to_wheel":  "08_32_03_019_06",
+    "business_travel_rail.well_to_wheel": "08_32_03_038_09",
+    "business_travel_air.well_to_wheel":  "08_32_03_053_09",
+    "commuting_car.well_to_wheel":        "08_32_03_019_09",
+    "commuting_public.well_to_wheel":     "08_32_03_040_09"
+  }
+}
