@@ -11,6 +11,9 @@
 | 2026-12-10 | Branche | Beispielunternehmen aus dem produzierenden Gewerbe (Werk, Prozesswärme, Fuhrpark, Ladepark) |
 | 2026-12-10 | Einsatz | Zwei Modi: Besuchermodus (Messe, selbsterklärend) und Präsentationsmodus (Kundentermin, mehr Tiefe) |
 | 2026-12-10 | Bildschirm | Noch offen; Entwicklung für 4K, Hardware-Empfehlung mit Preisrahmen in AP1 |
+| 2026-12-10 | Code-Aufteilung | App unter `app/`, Rechenkern als eigenes Paket `packages/core` ohne Oberflächen-Abhängigkeit, damit er getrennt testbar ist (AP8) |
+| 2026-12-10 | Paketverwaltung | npm-Workspaces statt pnpm: unter Windows ohne Zusatzwerkzeug nutzbar; Wechsel später ohne Aufwand möglich (AP8) |
+| 2026-12-10 | Tests und CI | Vitest für Rechenkern und App; GitHub Actions prüft jeden PR (Typen, Tests, Build). Windows-Installer nur auf Knopfdruck, um Actions-Minuten zu sparen (AP8) |
 
 ## Offene Punkte
 

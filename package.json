@@ -1,0 +1,27 @@
+{
+  "name": "sustainability-demonstrator",
+  "private": true,
+  "description": "Touch-Kiosk-Demonstrator für CO2e (Scope 1/2/3) und Kosten",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "app"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run dev -w app",
+    "build": "npm run build -w app",
+    "tauri": "npm run tauri -w app --",
+    "tauri:dev": "npm run tauri:dev -w app",
+    "tauri:build": "npm run tauri:build -w app",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

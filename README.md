@@ -4,7 +4,7 @@ Touch-Kiosk-Anwendung für großformatige Bildschirme, die den CO2-Fußabdruck e
 
 ## Status
 
-Konzeptphase. Code folgt ab AP8 (App-Grundgerüst).
+App-Grundgerüst steht (AP8): Kiosk-Rahmen, Drilldown-Mechanik, 3D-Platzhalter, Bildratenmessung. Fachinhalte folgen. Starten: siehe [app/README.md](app/README.md).
 
 ## Dokumentation
 
@@ -23,7 +23,8 @@ Konzeptphase. Code folgt ab AP8 (App-Grundgerüst).
 ## Ordnerstruktur
 
 ```
-app/            Tauri-/React-Anwendung (ab AP8)
+app/            Tauri-/React-Anwendung (Oberfläche, Kiosk-Rahmen, 3D)
+packages/core/  Rechenkern ohne Oberfläche, eigenständig testbar (ab AP5)
 assets/3d/      Blender-Quelldateien und exportierte glTF-Modelle (ab AP7)
 data/factors/   versionierte Emissionsfaktor-Sätze mit Quellenangabe (ab AP4)
 data/demo/      Demo-Datensatz des Beispielunternehmens (ab AP6)

@@ -1,0 +1,15 @@
+/** Central tuning values for the kiosk. Change here, not in components. */
+export const kioskConfig = {
+  /** Back to start screen after this many seconds without touch. */
+  idleTimeoutSeconds: 90,
+  /** Duration of view transitions in milliseconds (concept: 200–400 ms). */
+  transitionMs: 300,
+  /** Taps in the top-left corner that toggle the FPS meter. */
+  fpsToggleTaps: 5,
+  /** Max time between those taps in milliseconds. */
+  fpsToggleWindowMs: 2_000,
+  /** Device pixel ratio range for the 3D canvas. Upper bound limits 4K GPU load. */
+  canvasDpr: [1, 1.5] as [number, number],
+} as const;
+
+export type PresentationMode = 'visitor' | 'presenter';

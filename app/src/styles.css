@@ -1,0 +1,280 @@
+/*
+ * Sizes scale with the viewport so the same layout works on 1080p and 4K.
+ * 1rem = 1/120 of the screen width, i.e. 16 px at 1920 and 32 px at 3840.
+ * Touch targets are at least 4.5rem (72 px at 1080p, 144 px at 4K).
+ */
+:root {
+  --bg: #0f1a17;
+  --panel: rgb(18 30 26 / 0.78);
+  --text: #eef5f1;
+  --muted: #a9bdb4;
+  --accent: #5fd39a;
+  --accent-ink: #062016;
+  --border: rgb(255 255 255 / 0.12);
+  --touch: 4.5rem;
+  --radius: 1rem;
+  --transition-ms: 300ms;
+
+  font-size: calc(100vw / 120);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  /* Kiosk: no pinch zoom, no text selection, no long-press callout. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.kiosk {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.scene-canvas {
+  position: absolute !important;
+  inset: 0;
+  z-index: 0;
+}
+
+.topbar,
+.content,
+.btn-back,
+.fps-meter,
+.service-corner {
+  position: relative;
+  z-index: 1;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+  background: linear-gradient(to bottom, rgb(15 26 23 / 0.9), transparent);
+}
+
+.btn {
+  min-height: var(--touch);
+  min-width: var(--touch);
+  padding: 0 2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  font-size: 1.5rem;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.btn.active,
+.btn-home:not(:disabled) {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+
+.mode-switch {
+  margin-left: auto;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 1.4rem;
+}
+
+.crumb-wrap {
+  display: contents;
+}
+
+.crumb {
+  min-height: var(--touch);
+  padding: 0 1rem;
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+}
+
+.crumb:disabled {
+  color: var(--text);
+  font-weight: 600;
+  cursor: default;
+}
+
+.crumb:not(:disabled) {
+  color: var(--muted);
+}
+
+.crumb-sep {
+  color: var(--muted);
+}
+
+.content {
+  overflow: hidden;
+  padding: 2rem 2rem calc(var(--touch) + 4rem);
+  display: flex;
+  align-items: flex-end;
+}
+
+.view {
+  width: 100%;
+}
+
+.view-forward {
+  animation: slide-in-left var(--transition-ms) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.view-back {
+  animation: slide-in-right var(--transition-ms) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(6rem);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(-6rem);
+  }
+}
+
+.panel {
+  max-width: 80rem;
+  padding: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.5);
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+}
+
+.panel h2 {
+  margin: 0 0 0.5rem;
+  font-size: 3rem;
+}
+
+.panel p {
+  font-size: 1.5rem;
+  color: var(--muted);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(16rem, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.tile {
+  min-height: 10rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.25);
+  background: rgb(95 211 154 / 0.12);
+  font-size: 2rem;
+  font-weight: 600;
+  transition: transform 150ms ease;
+}
+
+.tile:active {
+  transform: scale(0.97);
+}
+
+/* Presenter mode: more detail, smaller hint text later; marker for now. */
+[data-mode='presenter'] .panel {
+  border-color: var(--accent);
+}
+
+.btn-back {
+  position: absolute;
+  left: 2rem;
+  bottom: 2rem;
+}
+
+.service-corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3rem;
+  height: 3rem;
+  z-index: 3;
+}
+
+.fps-meter {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 0.6rem;
+  background: rgb(0 0 0 / 0.7);
+  font: 1rem/1.3 ui-monospace, Consolas, monospace;
+  pointer-events: none;
+}
+
+.fps-meter strong {
+  font-size: 1.6rem;
+}
+
+.fps-good strong {
+  color: #5fd39a;
+}
+
+.fps-warn strong {
+  color: #f2c14e;
+}
+
+.fps-bad strong {
+  color: #ef6f6c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-forward,
+  .view-back {
+    animation: none;
+  }
+}
