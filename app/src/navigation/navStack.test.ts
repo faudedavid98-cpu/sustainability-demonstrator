@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { initialNavState, navReducer, type NavState } from './navStack';
+import { initialNavState, navReducer, type NavLevel, type NavState } from './navStack';
 
-const a = { id: 'a', label: 'A' };
-const b = { id: 'b', label: 'B' };
-const c = { id: 'c', label: 'C' };
+const level = (id: string): NavLevel => ({ id, labelKey: 'placeholder.area', labelParams: { n: id } });
+const a = level('a');
+const b = level('b');
+const c = level('c');
 
 function deep(): NavState {
   return [a, b, c].reduce<NavState>((s, level) => navReducer(s, { type: 'push', level }), initialNavState);

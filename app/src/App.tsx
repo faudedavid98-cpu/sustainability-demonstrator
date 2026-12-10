@@ -4,6 +4,8 @@ import { FpsMeter } from './kiosk/FpsMeter';
 import { useCornerTaps } from './kiosk/useCornerTaps';
 import { useIdleTimer } from './kiosk/useIdleTimer';
 import { useKioskGuards } from './kiosk/useKioskGuards';
+import { useLanguage } from './i18n/LanguageContext';
+import { DEFAULT_LANGUAGE, LANGUAGES } from './i18n/translate';
 import { initialNavState, navReducer } from './navigation/navStack';
 import { PlaceholderScene } from './scene/PlaceholderScene';
 import { Breadcrumb } from './ui/Breadcrumb';
@@ -11,6 +13,7 @@ import { PlaceholderView } from './ui/PlaceholderView';
 
 export function App() {
   useKioskGuards();
+  const { language, setLanguage, t } = useLanguage();
 
   const [nav, dispatch] = useReducer(navReducer, initialNavState);
   const [mode, setMode] = useState<PresentationMode>('visitor');
@@ -20,6 +23,7 @@ export function App() {
   useIdleTimer(kioskConfig.idleTimeoutSeconds * 1000, () => {
     goHome();
     setMode('visitor');
+    setLanguage(DEFAULT_LANGUAGE);
   });
 
   const toggleFps = useCallback(() => setShowFps((v) => !v), []);
@@ -37,23 +41,36 @@ export function App() {
 
       <header className="topbar">
         <button type="button" className="btn btn-home" onClick={goHome} disabled={depth === 0}>
-          Start
+          {t('nav.start')}
         </button>
         <Breadcrumb stack={nav.stack} onJump={(d) => dispatch({ type: 'jump', depth: d })} />
-        <div className="mode-switch" role="group" aria-label="Modus">
+        <div className="switch" role="group" aria-label={t('language.label')}>
+          {LANGUAGES.map((lang) => (
+            <button
+              key={lang}
+              type="button"
+              className={language === lang ? 'btn active' : 'btn'}
+              onClick={() => setLanguage(lang)}
+              lang={lang}
+            >
+              {lang.toUpperCase()}
+            </button>
+          ))}
+        </div>
+        <div className="switch" role="group" aria-label={t('mode.label')}>
           <button
             type="button"
             className={mode === 'visitor' ? 'btn active' : 'btn'}
             onClick={() => setMode('visitor')}
           >
-            Besucher
+            {t('mode.visitor')}
           </button>
           <button
             type="button"
             className={mode === 'presenter' ? 'btn active' : 'btn'}
             onClick={() => setMode('presenter')}
           >
-            Präsentation
+            {t('mode.presenter')}
           </button>
         </div>
       </header>
@@ -66,7 +83,7 @@ export function App() {
 
       {depth > 0 && (
         <button type="button" className="btn btn-back" onClick={() => dispatch({ type: 'back' })}>
-          Zurück
+          {t('nav.back')}
         </button>
       )}
 

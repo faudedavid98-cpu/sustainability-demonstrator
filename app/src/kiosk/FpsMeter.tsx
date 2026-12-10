@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
 import { FrameWindow, type FrameStats } from './frameStats';
 
 const TARGET_FPS = 60;
@@ -10,6 +11,7 @@ const UPDATE_MS = 250;
  * i.e. what the viewer actually sees (3D scene, CSS animations and React together).
  */
 export function FpsMeter() {
+  const { t } = useLanguage();
   const [stats, setStats] = useState<FrameStats | null>(null);
   const [resolution, setResolution] = useState('');
   const windowRef = useRef(new FrameWindow(WINDOW_MS, 1000 / TARGET_FPS + 2));
@@ -41,9 +43,15 @@ export function FpsMeter() {
   return (
     <div className={`fps-meter fps-${level}`} aria-hidden>
       <strong>{stats.fps.toFixed(0)} fps</strong>
-      <span>min {stats.minFps.toFixed(0)}</span>
-      <span>max Frame {stats.worstFrameMs.toFixed(1)} ms</span>
-      <span>langsam {(stats.slowShare * 100).toFixed(0)} %</span>
+      <span>
+        {t('fps.min')} {stats.minFps.toFixed(0)}
+      </span>
+      <span>
+        {t('fps.worst')} {stats.worstFrameMs.toFixed(1)} ms
+      </span>
+      <span>
+        {t('fps.slow')} {(stats.slowShare * 100).toFixed(0)} %
+      </span>
       <span>{resolution}</span>
     </div>
   );

@@ -108,10 +108,13 @@ button {
   border-color: transparent;
 }
 
-.mode-switch {
-  margin-left: auto;
+.switch {
   display: flex;
   gap: 0.5rem;
+}
+
+.breadcrumb {
+  margin-right: auto;
 }
 
 .breadcrumb {

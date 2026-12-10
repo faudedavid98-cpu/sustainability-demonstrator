@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/LanguageContext';
 import type { NavLevel } from '../navigation/navStack';
 
 interface Props {
@@ -6,10 +7,11 @@ interface Props {
 }
 
 export function Breadcrumb({ stack, onJump }: Props) {
+  const { t } = useLanguage();
   return (
-    <nav className="breadcrumb" aria-label="Pfad">
+    <nav className="breadcrumb" aria-label={t('nav.path')}>
       <button type="button" className="crumb" onClick={() => onJump(0)} disabled={stack.length === 0}>
-        Übersicht
+        {t('nav.overview')}
       </button>
       {stack.map((level, index) => (
         <span key={level.id} className="crumb-wrap">
@@ -22,7 +24,7 @@ export function Breadcrumb({ stack, onJump }: Props) {
             onClick={() => onJump(index + 1)}
             disabled={index === stack.length - 1}
           >
-            {level.label}
+            {t(level.labelKey, level.labelParams)}
           </button>
         </span>
       ))}

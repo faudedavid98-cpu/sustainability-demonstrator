@@ -7,6 +7,7 @@ Kiosk-Anwendung für Windows. Stand AP8: Grundgerüst ohne Fachinhalte.
 - **Kiosk-Rahmen:** Vollbild ohne Fensterrahmen, immer im Vordergrund, kein Zoom, kein Kontextmenü, keine Textauswahl, Browser-Tastenkürzel gesperrt.
 - **Rückkehr zum Start** nach 90 s ohne Berührung (Wert in `src/config.ts`).
 - **Drilldown-Mechanik:** Ebenen-Stapel mit Brotkrumen, Start- und Zurück-Knopf, Übergänge 300 ms. Inhalte sind Platzhalter (AP9).
+- **Zweisprachig Deutsch/Englisch:** Umschalter oben rechts, alle Texte in `src/i18n/de.ts` und `en.ts` (ein Test prüft, dass beide Dateien dieselben Texte haben). Nach Inaktivität zurück auf Deutsch.
 - **Besucher- und Präsentationsmodus** als Umschalter (Inhalte je Modus ab AP2/AP9).
 - **3D-Platzhalter** mit React Three Fiber (ersetzt durch das Blender-Modell in AP10).
 - **Bildratenmessung:** 5× schnell oben links in die Ecke tippen blendet die Anzeige ein oder aus (fps, schlechtester Frame, Anteil langsamer Frames, Auflösung). In der Entwicklung ist sie an.
