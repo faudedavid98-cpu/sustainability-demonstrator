@@ -27,6 +27,7 @@
 | 2026-12-10 | Netzbetrieb | Kiosk läuft offline; Updates und neue Faktoren automatisch, sobald er im WLAN ist (Tauri-Updater, signierte Pakete) |
 | 2026-12-10 | Datenbank-Aufteilung | Eine SQLite-Datei je Unternehmen (Demo und jedes echte Unternehmen getrennt); Kundendaten kommen so nie versehentlich auf den Messe-Kiosk |
 | 2026-12-10 | Faktor-Versionen | Vorjahre bleiben mit ihren damaligen Faktoren eingefroren; Neuberechnung nur auf Knopfdruck mit Freigabe und Begründung (neuer Rechenlauf, alter bleibt sichtbar) |
+| 2026-12-10 | Geschichte Demo-Daten | „Fortschritt mit Rückschlag“: Maßnahmen wirken (PV-Ausbau 2024, Ökostrom 2025, E-Autos, Wärmepumpe und Brenneroptimierung 2026), 2024 frisst ein Produktionsplus einen Teil der Einsparung |
 
 ## Offene Punkte
 

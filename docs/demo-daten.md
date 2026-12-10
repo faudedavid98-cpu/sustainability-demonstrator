@@ -24,7 +24,7 @@ Stand: 2026-12-10. Generator: [db/demo/](../db/demo/), Prüfungen: [db/tests/dem
 | Steuerung | 5 umgesetzte und 5 geplante Maßnahmen, Szenarien „Umgesetzt“ und „Plan 2030“, Klimaziel | – |
 | Texte | alle Namen Deutsch und Englisch | – |
 
-## Geschichte 2023 bis 2026 (Vorschlag, wartet auf Entscheidung)
+## Geschichte 2023 bis 2026 (entschieden 2026-12-10: Fortschritt mit Rückschlag)
 
 | Jahr | Was passiert |
 | --- | --- |
