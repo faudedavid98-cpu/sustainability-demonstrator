@@ -23,6 +23,8 @@ Zugeschnitten auf die Zielgruppe Mittelstand, ein Unternehmen ohne Konzernebene:
 
 ### Anlagen und Emissionsquellen
 
+Entschieden 2026-12-10: alle 9 Quellen.
+
 | Quelle | Scope | Energieträger | warum im Demo |
 | --- | --- | --- | --- |
 | Härteofen / Prozesswärme | 1 | Erdgas | größter Scope-1-Block, BEHG-Kosten gut zeigbar |
