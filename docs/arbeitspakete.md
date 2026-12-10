@@ -4,8 +4,8 @@ Jedes Arbeitspaket (AP) hat ein abgeschlossenes Ergebnis, wird separat gestartet
 
 | AP | Paket | Ergebnis | hängt ab von | Phase | Status |
 | --- | --- | --- | --- | --- | --- |
-| AP0 | Projekt-Setup | Repo, Ordnerstruktur, Konzept und Arbeitspakete im Repo, Arbeitsregeln | – | 1 | im Review |
-| AP1 | Fachkonzept festzurren | Beispielunternehmen, Standorte, Scope-3-Kategorien, Kostenarten, Kennzahlen, Hardware-Empfehlung | – | 1 | offen |
+| AP0 | Projekt-Setup | Repo, Ordnerstruktur, Konzept und Arbeitspakete im Repo, Arbeitsregeln | – | 1 | erledigt |
+| AP1 | Fachkonzept festzurren | Beispielunternehmen, Standorte, Scope-3-Kategorien, Kostenarten, Kennzahlen, Hardware-Empfehlung | – | 1 | in Arbeit |
 | AP2 | UX und Design | Bildschirmabläufe, Drilldown-Pfade, Besucher- und Präsentationsmodus, Designsystem, klickbarer Prototyp | AP1 | 1 | offen |
 | AP3 | Datenmodell | Datenbankschema (SQLite), ESRS-E1-Datenpunktkatalog, versionierte Konfiguration | AP1 | 1 | offen |
 | AP4 | Faktor-Bibliothek | Import und Versionierung UBA, BAFA, DESNZ, ProBas mit Quellenangabe | AP3 | 2 | offen |
