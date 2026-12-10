@@ -74,6 +74,10 @@
 | 2026-12-10 | Freigabe von Anpassungen (AP17) | Vier-Augen-Prinzip: eine Person legt den Entwurf mit Grund an, eine andere gibt mit ihrem Namen frei; erst dann wirkt der Wert. Ohne Anmeldung sind Namen nur Text, echte Anmeldung kommt mit Echtdaten (Davids Wahl) |
 | 2026-12-10 | Wirkung von Kiosk-Anpassungen (AP17) | Eine Anpassung in der App gilt ab dem jüngsten Berichtsjahr (Demo: 2026); Vorjahre bleiben beim freigegebenen Stand. Ändern heißt: zurückziehen (mit Grund) und neu anlegen |
 | 2026-12-10 | Neuberechnung ohne Rohdaten (AP17) | Der Rechenkern rechnet nach einer Faktor-Änderung aus den gespeicherten Monatsmengen je Zuordnung und Lieferant neu (`recalculateFactors`); ein Test zeigt, dass das Ergebnis der vollen Rechnung auf allen Stundenwerten entspricht |
+| 2026-12-10 | Kernaussagen Ruhezustand (AP10) | Fünf Stationen mit live gerechneten Zahlen: Gesamtbilanz, Scope-3-Anteil, Anteil des Härteofens an Scope 1+2, Veränderung seit 2023, Ziel 2030 samt dem, was Plan 2030 bisher schafft (Lücke offen gezeigt, Davids Wahl). „PV deckt x % des Stroms“ entfällt, weil der App-Schnappschuss keine PV-Mengen enthält |
+| 2026-12-10 | Dächer (AP10) | Dächer fahren automatisch weg, sobald eine Anlage im Gebäude hervorgehoben ist (Anlage oder ganzer Scope); Dachtechnik geht mit (Klimageräte), Abluft wird auf Dachhöhe abgeschnitten. Kein eigener Schalter |
+| 2026-12-10 | Kamera neben dem Panel (AP10) | Ist das Panel offen, verschiebt die Kamera die Bildmitte in den freien linken Teil (View-Offset, 40 % der Breite) und blickt steil von Süden auf die Anlage; Beschriftungen hinter dem Panel oder unter der Kopfleiste werden ausgeblendet |
+| 2026-12-10 | Leerlauf (AP10) | Rücksprung in den Ruhezustand nach 90 s (Wert aus `app/src/config.ts`); der UX-Entwurf nannte 60 s |
 
 ## Offene Punkte
 

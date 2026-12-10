@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Vector3 } from 'three';
+import { sceneRuntime } from './CameraRig';
 
 export interface LabelAnchor {
   name: string;
@@ -18,12 +19,15 @@ export function LabelProjector({ anchors, elements }: { anchors: LabelAnchor[]; 
   const points = useMemo(() => anchors.map((a) => ({ name: a.name, v: new Vector3(...a.position) })), [anchors]);
   const tmp = useMemo(() => new Vector3(), []);
   useFrame(({ camera, size }) => {
+    // the drill panel covers the right part of the screen: labels stay left of it
+    const width = size.width * (1 - sceneRuntime.panel);
     const placed: { x: number; y: number; w: number; h: number; el: HTMLElement; box: HTMLElement }[] = [];
     for (const p of points) {
       const el = elements.get(p.name);
       if (!el) continue;
       tmp.copy(p.v).project(camera);
-      const behind = tmp.z > 1;
+      // pins behind the panel or under the top bar (about 13rem incl. label, 1rem = 1/120 of the width) stay hidden
+      const behind = tmp.z > 1 || ((tmp.x + 1) / 2) * size.width > width || ((1 - tmp.y) / 2) * size.height < (size.width / 120) * 13;
       const x = ((tmp.x + 1) / 2) * size.width;
       const y = ((1 - tmp.y) / 2) * size.height;
       el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
@@ -39,7 +43,7 @@ export function LabelProjector({ anchors, elements }: { anchors: LabelAnchor[]; 
     for (const p of placed) {
       let bottom = p.y - stem;
       // keep the label on screen; the pin stays at the object
-      const shift = Math.max(0, p.w / 2 + GAP_PX - p.x) - Math.max(0, p.x + p.w / 2 + GAP_PX - size.width);
+      const shift = Math.max(0, p.w / 2 + GAP_PX - p.x) - Math.max(0, p.x + p.w / 2 + GAP_PX - width);
       p.el.style.setProperty('--shift', `${shift.toFixed(0)}px`);
       const l = p.x + shift - p.w / 2;
       const r = p.x + shift + p.w / 2;

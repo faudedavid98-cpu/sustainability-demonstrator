@@ -182,6 +182,17 @@ export const de = {
   'lib.err.withdraw_reason_missing': "Bitte einen Grund für das Zurückziehen angeben.",
   'lib.infoLink': "Faktor in der Bibliothek ›",
   'lib.presenterOnly': "Anpassen ist im Präsentationsmodus möglich.",
+  'attract.total': 'Unsere Bilanz {year}: {value} CO₂e',
+  'attract.totalSub': 'Jede Zahl lässt sich antippen, bis hinunter zum Rechenweg.',
+  'attract.scope3': '{share} der Emissionen entstehen außerhalb des Werks',
+  'attract.furnaceLargest': 'Der Härteofen ist die größte Quelle im Werk: {share} von Scope 1 und 2',
+  'attract.furnace': 'Der Härteofen verursacht {share} von Scope 1 und 2',
+  'attract.trendDown': '{share} weniger CO₂e als {year}',
+  'attract.trendUp': '{share} mehr CO₂e als {year}',
+  'attract.target': 'Ziel bis {year}: −{pct} % in Scope 1 und 2',
+  'attract.planReaches': 'Der Plan 2030 schafft bisher −{plan}.',
+  'attract.planRises': 'Mit dem Plan 2030 steigen die Emissionen um {plan}.',
+  'attract.touch': 'Bildschirm berühren zum Starten',
 } as const;
 
 export type TextKey = keyof typeof de;
