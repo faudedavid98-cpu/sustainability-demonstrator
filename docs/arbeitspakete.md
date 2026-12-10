@@ -6,7 +6,7 @@ Jedes Arbeitspaket (AP) hat ein abgeschlossenes Ergebnis, wird separat gestartet
 | --- | --- | --- | --- | --- | --- |
 | AP0 | Projekt-Setup | Repo, Ordnerstruktur, Konzept und Arbeitspakete im Repo, Arbeitsregeln | – | 1 | erledigt |
 | AP1 | Fachkonzept festzurren | Beispielunternehmen, Standorte, Scope-3-Kategorien, Kostenarten, Kennzahlen, Hardware-Empfehlung | – | 1 | erledigt |
-| AP2 | UX und Design | Bildschirmabläufe, Drilldown-Pfade, Besucher- und Präsentationsmodus, Designsystem, klickbarer Prototyp | AP1 | 1 | in Arbeit |
+| AP2 | UX und Design | Bildschirmabläufe, Drilldown-Pfade, Besucher- und Präsentationsmodus, Designsystem, klickbarer Prototyp | AP1 | 1 | erledigt |
 | AP3 | Datenmodell | Datenbankschema (SQLite), Datenpunktkatalog (VS B3, ESRS-E1-Platzhalter), versionierte Konfiguration | AP1 | 1 | erledigt |
 | AP4 | Faktor-Bibliothek | Import und Versionierung UBA, BAFA, DESNZ, ProBas mit Quellenangabe | AP3 | 2 | offen |
 | AP5 | Rechenkern | CO2e- und Kostenberechnung je Scope, Szenarien, automatisierte Tests | AP3, AP4 | 2 | offen |
