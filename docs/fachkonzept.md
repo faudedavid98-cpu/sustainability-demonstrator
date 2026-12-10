@@ -92,7 +92,7 @@ Szenen: Werk-Übersicht (Halle, Dach mit PV, Ladepark, Lager, Fuhrpark), je Quel
 
 ## 8. Corporate Design
 
-**Offen:** eigenes CD (Logo, Farben, Schrift) oder neutrales Demo-Design. Für Scope-Farben gilt ohnehin: farbenblind-tauglich und konsistent über alle Ansichten.
+Entschieden 2026-12-10: Davids eigenes Firmen-CD (Logo, Farben, Schrift). Unterlagen liefert David bis zum Start von AP2. Für Scope-Farben gilt ohnehin: farbenblind-tauglich und konsistent über alle Ansichten.
 
 ## 9. Hardware-Empfehlung (Preisrahmen Dezember 2026, netto, ungefähr)
 
