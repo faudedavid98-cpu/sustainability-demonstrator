@@ -16,3 +16,4 @@
 | 2026-12-10 | Scope 3 | 8 wesentliche Kategorien (1, 3, 4, 5, 6, 7, 9, 12) mit Daten, übrige begründet nicht relevant |
 | 2026-12-10 | Produkt Beispielwerk | Metallteile-Zulieferer (Zerspanung, Härteofen mit Gas, Lackierung, Montage) |
 | 2026-12-10 | Emissionsquellen | Alle 9 Quellen: Härteofen, Heizung, Notstrom, Kältemittel, Fuhrpark, Strombezug, PV, Ladepark, Druckluft/Lackieranlage |
+| 2026-12-10 | Kosten | Energiekosten, CO2-Preis (BEHG, ETS 2), interner CO2-Preis und Maßnahmen-Rechner (Investition, Einsparung, Amortisation) |

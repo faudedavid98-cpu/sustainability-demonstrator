@@ -64,7 +64,7 @@ Bewusst weggelassen: Kat. 11 (Nutzung verkaufter Produkte) ist für Zulieferer o
 | Maßnahmenkosten | Investition, Einsparung pro Jahr, Amortisation, Vermeidungskosten €/t |
 | Erlöse / Einsparungen | PV-Eigenverbrauch, Ladestrom-Abrechnung |
 
-**Offen:** ob Personal- oder Beratungskosten der Berichterstattung gezeigt werden (Vorschlag: nein).
+Entschieden 2026-12-10: alle oben genannten Kostenarten inklusive Maßnahmen-Rechner. Personal- und Beratungskosten der Berichterstattung werden nicht gezeigt.
 
 ## 5. Kennzahlen
 
