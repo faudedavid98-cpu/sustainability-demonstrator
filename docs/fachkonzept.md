@@ -108,6 +108,10 @@ Hinweise:
 - Mieten (Messe-Ausstatter) ist für seltene Einsätze eine Alternative.
 - Entschieden 2026-12-10: Zielklasse Einstieg, ein Gerät für Messe und Kundentermin. Entwickelt wird für 4K, sodass ein späteres 75- oder 86-Zoll-Gerät ohne Softwareänderung läuft. Konkretes Modell wird vor AP11 (Kiosk-Test) ausgewählt.
 
-## 10. Abgrenzung
+## 10. Betrieb
+
+Entschieden 2026-12-10: Der Kiosk läuft immer offline. Sobald er im WLAN ist, holt er Updates und neue Faktor-Versionen selbst (signierte Pakete). Keine Fernwartung, keine Live-Daten im Demonstrator 1.0.
+
+## 11. Abgrenzung
 
 Nicht in AP1: Bildschirmabläufe und Design (AP2), Datenbankschema (AP3), konkrete Faktorwerte (AP4), Demo-Datenreihen (AP6).
