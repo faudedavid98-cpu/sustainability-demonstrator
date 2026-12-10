@@ -1,0 +1,100 @@
+{
+  "catalog_version": "2026.1",
+  "note": "Paragraph references follow EFRAG VSME (Dec 2024), Basic Module B3. The Commission adopted it as 'Voluntary Standard (VS)', delegated act C(2026)5011 of 3 July 2026; datapoint numbering must be checked against the final annex (ref_status 'to_verify'). ESRS E1 entries are placeholders for AP16.",
+  "rule_format": {
+    "measure": "co2e_t | energy_mwh | ratio | cost_eur",
+    "filter": "scopes, ghg_categories, scope2_method, is_renewable, carrier",
+    "ratio": "numerator and denominator are rules or org_metric names"
+  },
+  "datapoints": [
+    {
+      "standard": "VS", "standard_version": "2026", "ref": "B3.energy_total", "ref_status": "to_verify",
+      "name_key": "dp.b3.energy_total", "unit": "MWh", "requirement": "required",
+      "rule": { "measure": "energy_mwh" }
+    },
+    {
+      "standard": "VS", "standard_version": "2026", "ref": "B3.energy_electricity_renewable", "ref_status": "to_verify",
+      "name_key": "dp.b3.energy_electricity_renewable", "unit": "MWh", "requirement": "required",
+      "rule": { "measure": "energy_mwh", "filter": { "carrier": ["electricity"], "is_renewable": true } }
+    },
+    {
+      "standard": "VS", "standard_version": "2026", "ref": "B3.energy_electricity_non_renewable", "ref_status": "to_verify",
+      "name_key": "dp.b3.energy_electricity_non_renewable", "unit": "MWh", "requirement": "required",
+      "rule": { "measure": "energy_mwh", "filter": { "carrier": ["electricity"], "is_renewable": false } }
+    },
+    {
+      "standard": "VS", "standard_version": "2026", "ref": "B3.energy_fuels_renewable", "ref_status": "to_verify",
+      "name_key": "dp.b3.energy_fuels_renewable", "unit": "MWh", "requirement": "required",
+      "rule": { "measure": "energy_mwh", "filter": { "carrier": ["fuel"], "is_renewable": true } }
+    },
+    {
+      "standard": "VS", "standard_version": "2026", "ref": "B3.energy_fuels_non_renewable", "ref_status": "to_verify",
+      "name_key": "dp.b3.energy_fuels_non_renewable", "unit": "MWh", "requirement": "required",
+      "rule": { "measure": "energy_mwh", "filter": { "carrier": ["fuel"], "is_renewable": false } }
+    },
+    {
+      "standard": "VS", "standard_version": "2026", "ref": "B3.scope1_gross", "ref_status": "to_verify",
+      "name_key": "dp.b3.scope1_gross", "unit": "t", "requirement": "required",
+      "rule": { "measure": "co2e_t", "filter": { "scopes": [1] } }
+    },
+    {
+      "standard": "VS", "standard_version": "2026", "ref": "B3.scope2_location_gross", "ref_status": "to_verify",
+      "name_key": "dp.b3.scope2_location_gross", "unit": "t", "requirement": "required",
+      "rule": { "measure": "co2e_t", "filter": { "scopes": [2], "scope2_method": "location" } }
+    },
+    {
+      "standard": "VS", "standard_version": "2026", "ref": "B3.scope2_market_gross", "ref_status": "to_verify",
+      "name_key": "dp.b3.scope2_market_gross", "unit": "t", "requirement": "voluntary",
+      "rule": { "measure": "co2e_t", "filter": { "scopes": [2], "scope2_method": "market" } }
+    },
+    {
+      "standard": "VS", "standard_version": "2026", "ref": "B3.scope3_gross", "ref_status": "to_verify",
+      "name_key": "dp.b3.scope3_gross", "unit": "t", "requirement": "voluntary",
+      "rule": { "measure": "co2e_t", "filter": { "scopes": [3] } }
+    },
+    {
+      "standard": "VS", "standard_version": "2026", "ref": "B3.ghg_intensity_turnover", "ref_status": "to_verify",
+      "name_key": "dp.b3.ghg_intensity_turnover", "unit": "t/MEUR", "requirement": "required",
+      "rule": {
+        "measure": "ratio",
+        "numerator": { "measure": "co2e_t", "filter": { "scopes": [1, 2], "scope2_method": "location" } },
+        "denominator": { "org_metric": "turnover", "unit": "MEUR" }
+      }
+    },
+    {
+      "standard": "internal", "standard_version": "2026.1", "ref": "KPI.intensity_production",
+      "name_key": "dp.kpi.intensity_production", "unit": "kg/t", "requirement": "internal",
+      "rule": {
+        "measure": "ratio",
+        "numerator": { "measure": "co2e_t", "filter": { "scopes": [1, 2], "scope2_method": "location" } },
+        "denominator": { "org_metric": "production_output", "unit": "t" },
+        "scale": 1000
+      }
+    },
+    {
+      "standard": "internal", "standard_version": "2026.1", "ref": "KPI.pv_self_consumption_share",
+      "name_key": "dp.kpi.pv_self_consumption_share", "unit": "%", "requirement": "internal",
+      "rule": { "measure": "ratio", "numerator": { "stream_role": "generator_self_consumed" }, "denominator": { "stream_role": "generator" } }
+    },
+    {
+      "standard": "internal", "standard_version": "2026.1", "ref": "KPI.change_vs_base_year",
+      "name_key": "dp.kpi.change_vs_base_year", "unit": "%", "requirement": "internal",
+      "rule": { "measure": "change_vs_base_year", "of": { "measure": "co2e_t", "filter": { "scopes": [1, 2], "scope2_method": "location" } } }
+    },
+    {
+      "standard": "internal", "standard_version": "2026.1", "ref": "KPI.data_quality_measured_share",
+      "name_key": "dp.kpi.data_quality_measured_share", "unit": "%", "requirement": "internal",
+      "rule": { "measure": "share_by_data_quality", "quality": "measured", "weight": "co2e_t" }
+    },
+    {
+      "standard": "internal", "standard_version": "2026.1", "ref": "KPI.carbon_cost",
+      "name_key": "dp.kpi.carbon_cost", "unit": "EUR", "requirement": "internal",
+      "rule": { "measure": "cost_eur", "filter": { "cost_kind": ["carbon_behg", "carbon_ets2"] } }
+    },
+    {
+      "standard": "ESRS", "standard_version": "2026/1463", "ref": "E1-6.placeholder", "ref_status": "placeholder_ap16",
+      "name_key": "dp.esrs.e1_6", "unit": "t", "requirement": "required",
+      "rule": { "measure": "co2e_t" }
+    }
+  ]
+}
