@@ -204,4 +204,5 @@ export const SCENARIOS = [
 
 export const TARGETS = [
   { id: 1, key: 'target.s12_2030', scopes: '1,2', base: 2023, year: 2030, pct: 42, de: 'Scope 1+2 minus 42 % bis 2030', en: 'Scope 1+2 minus 42 % by 2030' },
+  { id: 2, key: 'target.s3_2030', scopes: '3', base: 2023, year: 2030, pct: 25, de: 'Scope 3 minus 25 % bis 2030', en: 'Scope 3 minus 25 % by 2030' },
 ];
