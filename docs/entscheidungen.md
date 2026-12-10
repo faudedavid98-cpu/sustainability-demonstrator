@@ -31,11 +31,15 @@
 | 2026-12-10 | Paketverwaltung | npm-Workspaces statt pnpm: unter Windows ohne Zusatzwerkzeug nutzbar; Wechsel später ohne Aufwand möglich (AP8) |
 | 2026-12-10 | 3D-Dateien | Fertige glTF-Modelle und Texturen über Git LFS im Repo (`assets/3d/`), Blender-Quelldateien extern in einem Cloud-Ordner; schont das LFS-Kontingent (O-09, AP8) |
 | 2026-12-10 | Tests und CI | Vitest für Rechenkern und App; GitHub Actions prüft jeden PR (Typen, Tests, Build). Windows-Installer nur auf Knopfdruck, um Actions-Minuten zu sparen (AP8) |
+| 2026-12-10 | Hauptbildschirm | Layout A „Werk im Zentrum“: 3D-Werk bildschirmfüllend, Werte an den Anlagen, Scope-Leiste unten; gilt für beide Modi |
+| 2026-12-10 | Scope 3 im 3D-Bild | Lieferwege am Szenenrand: stilisierte Lieferanten, Kunden und Pendelwege führen ins Werk, alles in einer Szene |
+| 2026-12-10 | Bedienung (O-07) | Eine Person bedient; Berührungen weiterer Personen lösen nichts Ungewolltes aus (Störung abfangen) |
+| 2026-12-10 | Ruhezustand (Attract) | Geführte Kamerafahrt durchs Werk (ca. 60 s) mit eingeblendeten Kernaussagen; Berührung beendet sie |
+| 2026-12-10 | Moduswechsel | Präsentationsmodus über versteckte Geste (mehrfach in eine Ecke tippen), kein sichtbarer Schalter, keine PIN |
+| 2026-12-10 | Präsentationsmodus | Mehr Tiefe (Rechenweg bis Faktorquelle, Datenqualität, Scope 2 standort-/marktbasiert) plus Szenarien mit Reglern für CO2-Preis und Maßnahmen; Zielpfad und Kosten ändern sich live |
 
 ## Offene Punkte
 
-| Nr. | Frage | Wann zu klären | Auswirkung |
-| --- | --- | --- | --- |
-| O-07 | Mehrere Personen gleichzeitig am Bildschirm? | AP2 | Gesten, Bedienkonzept |
+Derzeit keine.
 
 Ist ein Punkt geklärt, wandert er als Entscheidung in die Tabelle oben.

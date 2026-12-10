@@ -1,0 +1,49 @@
+{
+  "$comment": "Platzhalter-Design AP2. brand.* wird durch Davids Firmen-CD ersetzt. Größen in rem (1 rem = 1/120 Bildschirmbreite).",
+  "brand": {
+    "logo": "placeholder",
+    "fontFamily": "Inter, 'Segoe UI', system-ui, sans-serif",
+    "accent": "#5fd39a",
+    "accentInk": "#062016"
+  },
+  "color": {
+    "bg": "#0e1714",
+    "bgRaised": "#131f1b",
+    "panel": "rgba(20, 33, 29, 0.82)",
+    "line": "rgba(255, 255, 255, 0.10)",
+    "text": "#eef5f1",
+    "textMuted": "#9fb3aa",
+    "positive": "#5fd39a",
+    "warning": "#F2A447"
+  },
+  "scope": {
+    "s1": "#F2A447",
+    "s2": "#5BB6F0",
+    "s3": "#B89AF7"
+  },
+  "dataQuality": {
+    "measured": "solid",
+    "calculated": "striped",
+    "estimated": "dotted"
+  },
+  "size": {
+    "touchMin": "4.5rem",
+    "radius": "1.125rem",
+    "space": { "xs": "0.5rem", "s": "1rem", "m": "1.5rem", "l": "2.5rem", "xl": "4rem" }
+  },
+  "type": {
+    "hero": { "size": "11rem", "weight": 800 },
+    "kpi": { "size": "4rem", "weight": 700 },
+    "title": { "size": "3.25rem", "weight": 700 },
+    "body": { "size": "1.5rem", "weight": 400 },
+    "label": { "size": "0.95rem", "weight": 500, "letterSpacing": "0.06em", "transform": "uppercase" }
+  },
+  "motion": {
+    "feedback": { "ms": 120, "easing": "ease-out" },
+    "panel": { "ms": 320, "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)" },
+    "countUp": { "ms": 600, "easing": "ease-out" },
+    "camera": { "ms": 900, "easing": "ease-in-out" },
+    "attractStationS": [8, 12],
+    "idleReturnS": 60
+  }
+}

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klickbarer Prototyp Touch-Kiosk</title>
+<meta name="claude:search" content="Klickbarer Prototyp eines Touch-Kiosks, der CO2e-Emissionen und Kosten eines fiktiven Metallwerks nach Scope 1, 2 und 3 zeigt. Man tippt auf Anlagen im isometrischen Werk, sieht Rechenweg, Verlauf und Maßnahmen und kann im Präsentationsmodus Szenarien bis 2030 durchspielen. Dunkles Dashboard im 16:9-Format, ähnlich einem Messe-Infoterminal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Messe-Terminal, ruhig und präzise
+   IDEA: das Werk selbst ist die Navigation
+   PICTURE: isometrisches Werk mit Anlagen-Chips und Lieferwegen
+   COLOUR and TYPE: dunkles Grün-Schwarz, Scope-Farben Amber/Himmel/Lavendel, Inter
+   LAYOUT: feste 1920x1080-Bühne, skaliert auf jede Fenstergröße */
+:root{--bg:#0e1714;--panel:rgba(20,33,29,.86);--line:rgba(255,255,255,.10);--text:#eef5f1;--muted:#9fb3aa;--accent:#5fd39a;--s1:#F2A447;--s2:#5BB6F0;--s3:#B89AF7;--r:18px;--ease:cubic-bezier(.2,.8,.2,1);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#050807;overflow:hidden;font-family:Inter,'Segoe UI',system-ui,sans-serif;color:var(--text);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:radial-gradient(1200px 700px at 60% 45%,#1a2b25 0%,var(--bg) 70%)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.top{position:absolute;left:0;right:0;top:0;height:96px;display:flex;align-items:center;gap:20px;padding:0 32px;z-index:20;transition:opacity .32s}
+.logo{width:150px;height:48px;border:2px dashed rgba(255,255,255,.3);border-radius:10px;display:grid;place-items:center;font-size:14px;color:var(--muted);letter-spacing:.08em;flex:none}
+.crumbs{display:flex;align-items:center;gap:6px;font-size:21px;color:var(--muted)}
+.crumbs button{padding:14px 10px;border-radius:10px}.crumbs button:last-child{color:var(--text);font-weight:700}
+.crumbs i{font-style:normal;opacity:.6}
+.co{font-size:22px;font-weight:600}.co small{display:block;font-size:14px;color:var(--muted);font-weight:400}
+.sp{flex:1}
+.seg{display:flex;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:5px}
+.seg button{padding:12px 22px;min-height:52px;border-radius:10px;font-size:18px;color:var(--muted);transition:background .12s,color .12s}
+.seg button.on{background:var(--text);color:#0e1714;font-weight:600}
+.badge{padding:12px 18px;border-radius:12px;border:1px solid var(--accent);color:var(--accent);font-size:17px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(14px)}
+.lbl{font-size:15px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.unit{font-size:22px;color:var(--muted);font-weight:500;margin-left:8px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:10px;vertical-align:middle}
+#world{position:absolute;inset:0;transform-origin:0 0;transition:transform .9s cubic-bezier(.45,0,.2,1),filter .6s}
+#plantwrap{position:absolute;left:260px;top:70px;width:1400px}
+#routes{position:absolute;inset:0;pointer-events:none}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;min-height:50px;border-radius:999px;background:rgba(14,23,20,.9);border:2px solid;font-size:18px;font-weight:600;white-space:nowrap;transform:translate(-50%,-50%);transition:opacity .32s,transform .12s}
+.chip:active{transform:translate(-50%,-50%) scale(.95)}
+.chip i{width:14px;height:14px;border-radius:50%;display:block}
+.chip em{font-style:normal;color:var(--muted);font-weight:400;font-size:15px}
+.chip.s3{border-style:dashed}
+.chip.dim{opacity:.18}
+.chip.sel{box-shadow:0 0 0 8px rgba(255,255,255,.08),0 0 40px rgba(255,255,255,.25)}
+#bar{position:absolute;left:32px;right:32px;bottom:28px;height:150px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;z-index:10;transition:transform .32s var(--ease),opacity .32s}
+#bar>button{padding:22px 30px;text-align:left;border-right:1px solid var(--line)}
+#bar>button:last-child{border:0}
+.num{font-size:44px;font-weight:700;margin-top:8px;white-space:nowrap}
+.meter{height:8px;border-radius:4px;margin-top:10px;transition:width .6s var(--ease)}
+#side{position:absolute;right:32px;top:120px;bottom:32px;width:820px;padding:36px 42px;z-index:15;transform:translateX(900px);transition:transform .32s var(--ease);overflow:hidden}
+#side.open{transform:none}
+.big{font-size:64px;font-weight:700;letter-spacing:-.02em}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.kpis .panel{padding:16px 20px}.kpis b{display:block;font-size:28px;margin-top:2px;white-space:nowrap}
+.calc{display:flex;align-items:center;gap:14px;font-size:23px;margin:12px 0 26px}
+.calc .panel{padding:14px 18px;text-align:center}.calc small{display:block;font-size:14px;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:28px;height:150px;margin-top:12px}
+.bars div{flex:1;text-align:center;font-size:16px;color:var(--muted)}
+.bars span{display:block;border-radius:8px;margin-bottom:8px;transition:height .6s var(--ease)}
+.measure{padding:20px 24px;margin-top:24px;display:flex;align-items:center;gap:18px;border-color:rgba(95,211,154,.5)}
+.btn{padding:16px 24px;min-height:56px;border-radius:12px;border:1px solid var(--line);font-size:19px}
+.btn.pri{border-color:var(--accent);color:var(--accent)}
+.row{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:22px;width:100%;text-align:left}
+.row .track{flex:0 0 220px;height:10px;border-radius:5px;background:rgba(255,255,255,.08)}.row .track span{display:block;height:100%;border-radius:5px}
+.tog{width:72px;height:42px;border-radius:21px;background:rgba(255,255,255,.15);position:relative;flex:none;transition:background .12s}
+.tog::after{content:'';position:absolute;top:4px;left:4px;width:34px;height:34px;border-radius:50%;background:#fff;transition:left .12s}
+.tog.on{background:var(--accent)}.tog.on::after{left:34px}
+input[type=range]{width:100%;height:60px;accent-color:var(--accent)}
+.note{font-size:15px;color:var(--muted);margin-top:14px;line-height:1.5}
+#back{position:absolute;left:32px;bottom:32px;z-index:16;font-size:20px;padding:18px 28px;background:var(--panel)}
+#attract{position:absolute;inset:0;z-index:30;background:radial-gradient(1400px 800px at 50% 60%,#1c2e28 0%,#0b1310 75%);transition:opacity .6s}
+#attract.off{opacity:0;pointer-events:none}
+#aplant{position:absolute;left:520px;top:220px;width:1300px;animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) scale(1) rotate(-2deg)}to{transform:translate(-160px,-40px) scale(1.18) rotate(1deg)}}
+#astmt{position:absolute;left:110px;top:200px;width:820px;transition:opacity .6s,transform .6s var(--ease)}
+#astmt.fade{opacity:0;transform:translateY(30px)}
+.hero{font-size:180px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.dash{display:flex;gap:14px;position:absolute;left:110px;bottom:90px}.dash span{width:22px;height:8px;border-radius:4px;background:rgba(255,255,255,.25);transition:width .32s,background .32s}.dash span.on{width:80px;background:var(--text)}
+.ring{width:56px;height:56px;border-radius:50%;border:3px solid var(--accent);box-shadow:0 0 0 10px rgba(95,211,154,.15),0 0 0 22px rgba(95,211,154,.06);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 16px rgba(95,211,154,.10),0 0 0 32px rgba(95,211,154,.03)}}
+.tap{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:3px solid rgba(255,255,255,.7);pointer-events:none;z-index:99;animation:tap .45s ease-out forwards}
+@keyframes tap{from{transform:scale(.4);opacity:1}to{transform:scale(1.3);opacity:0}}
+#corner{position:absolute;right:0;bottom:0;width:150px;height:150px;z-index:98}
+#toast{position:absolute;left:50%;top:120px;transform:translateX(-50%);z-index:97;padding:18px 26px;font-size:19px;max-width:1100px;text-align:center;transition:opacity .32s}
+#toast.off{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="stage">
+<div id="world">
+ <div id="plantwrap">
+<svg id="plantsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f332c"/><stop offset="1" stop-color="#142420"/></linearGradient></defs>
+<polygon points="500,90 980,330 500,570 20,330" fill="url(#g)" stroke="rgba(255,255,255,.08)"/>
+<!-- road -->
+<polygon points="300,430 340,410 640,560 600,580" fill="#1b2a25"/>
+<!-- main hall -->
+<polygon points="250,250 520,385 520,475 250,340" fill="#5d7f72"/>
+<polygon points="520,385 700,295 700,205 520,295" fill="#4a675c"/>
+<polygon points="520,385 700,295 700,205 520,295" fill="#47645a"/>
+<polygon points="250,250 430,160 700,295 520,385" fill="#88aa9c"/>
+<polygon points="520,385 700,295 700,385 520,475" fill="#456156"/>
+<!-- PV on roof -->
+<g fill="#2b4f6e" stroke="#6fa8d6" stroke-width="1.2">
+<polygon points="300,252 400,202 450,227 350,277"/><polygon points="360,282 460,232 510,257 410,307"/><polygon points="420,312 520,262 570,287 470,337"/>
+<polygon points="430,187 530,137 580,162 480,212" transform="translate(30,15)"/>
+</g>
+<!-- furnace chimney -->
+<polygon points="300,150 322,161 322,280 300,269" fill="#3c544b"/><polygon points="322,161 340,152 340,271 322,280" fill="#2e433b"/><ellipse cx="320" cy="151" rx="20" ry="9" fill="#5b7469"/>
+<!-- warehouse -->
+<polygon points="700,370 840,440 840,500 700,430" fill="#9aa7a2"/><polygon points="840,440 920,400 920,340 840,380" fill="#7b8782"/>
+<polygon points="700,370 780,330 920,400 840,440" fill="#c3ccc8"/><polygon points="840,440 920,400 920,460 840,500" fill="#77837e"/>
+<!-- charging park -->
+<g fill="#5fd39a"><rect x="160" y="370" width="14" height="34"/><rect x="190" y="385" width="14" height="34"/><rect x="220" y="400" width="14" height="34"/><rect x="250" y="415" width="14" height="34"/></g>
+<g fill="#30504a"><polygon points="150,410 175,398 215,418 190,430"/><polygon points="210,440 235,428 275,448 250,460"/></g>
+<!-- trucks -->
+<g><polygon points="560,520 610,495 640,510 590,535" fill="#d6dcd9"/><polygon points="590,535 640,510 640,530 590,555" fill="#a9b2ae"/><polygon points="560,520 590,535 590,555 560,540" fill="#c0c8c4"/></g>
+<!-- AC units / compressed air -->
+<g fill="#7a958a"><rect x="600" y="230" width="22" height="16"/><rect x="630" y="245" width="22" height="16"/></g>
+</svg>
+ </div>
+ <svg id="routes" viewBox="0 0 1920 1080"><g fill="none" stroke="#B89AF7" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"><path d="M90 230 C 300 240, 420 330, 620 420"/><path d="M1840 200 C 1700 260, 1500 300, 1300 400"/><path d="M1840 820 C 1700 760, 1560 700, 1440 660"/><path d="M80 820 C 250 760, 380 700, 560 640"/><path d="M960 1010 C 980 960, 1000 900, 1020 860"/></g></svg>
+ <div id="chips"></div>
+</div>
+<div class="top" id="top"></div>
+<div class="panel" id="bar"></div>
+<div class="panel" id="side"></div>
+<button class="btn" id="back"></button>
+<div id="attract">
+ <div id="aplant"></div>
+ <svg viewBox="0 0 1920 1080" style="position:absolute;inset:0"><g fill="none" stroke="#B89AF7" stroke-width="6" stroke-dasharray="2 16" stroke-linecap="round"><path d="M0 760 C 300 750, 600 720, 860 700"/><path d="M0 900 C 300 880, 700 840, 1000 800"/></g></svg>
+ <div class="logo" style="position:absolute;left:32px;top:30px">IHR LOGO</div>
+ <div id="astmt"></div>
+ <div class="dash" id="adash"></div>
+ <div style="position:absolute;right:90px;bottom:80px;display:flex;align-items:center;gap:18px;font-size:28px"><div class="ring"></div><span id="atap"></span></div>
+</div>
+<div class="panel" id="toast"></div>
+<div id="corner" aria-hidden="true"></div>
+</div>
+<script>
+{
+const YEARS=[2023,2024,2025,2026], YF={2023:1.2195,2024:1.10,2025:1,2026:0.95};
+const SHADOW=100; // interner Schattenpreis €/t, nur für Scope 3 in Euro
+// Fiktive Werte 2025. Faktoren sind Platzhalter, echte Faktoren kommen in AP4.
+const SRC=[
+ {id:'furnace',s:1,de:'Härteofen',en:'Hardening furnace',x:700,y:285,t:1840,eur:740,q:'m',amt:9110,u:'MWh',fu:'t/MWh',f:0.202,fde:'Erdgas',fen:'Natural gas',m:'waste'},
+ {id:'heat',s:1,de:'Hallenheizung',en:'Hall heating',x:800,y:540,t:620,eur:250,q:'m',amt:3070,u:'MWh',fu:'t/MWh',f:0.202,fde:'Erdgas',fen:'Natural gas',m:'hp'},
+ {id:'ref',s:1,de:'Kältemittel',en:'Refrigerants',x:1135,y:395,t:180,eur:20,q:'e',amt:86,u:'kg',fu:'t/kg',f:2.088,fde:'R410A Leckage',fen:'R410A leakage'},
+ {id:'gen',s:1,de:'Notstrom',en:'Backup power',x:930,y:720,t:100,eur:30,q:'b',amt:37300,u:'l',fu:'kg/l',f:2.68,fde:'Diesel',fen:'Diesel',kg:1},
+ {id:'fleet',s:1,de:'Fuhrpark',en:'Fleet',x:1150,y:862,t:410,eur:310,q:'b',amt:153000,u:'l',fu:'kg/l',f:2.68,fde:'Diesel, Benzin',fen:'Diesel, petrol',kg:1,m:'ev'},
+ {id:'power',s:2,de:'Strom Produktion',en:'Production power',x:1080,y:335,t:840,eur:1120,q:'m',amt:2210,u:'MWh',fu:'t/MWh',f:0.38,fde:'Netzstrom',fen:'Grid power',m:'pv'},
+ {id:'air',s:2,de:'Druckluft, Lack',en:'Compressed air, paint',x:1170,y:640,t:425,eur:560,q:'m',amt:1118,u:'MWh',fu:'t/MWh',f:0.38,fde:'Netzstrom',fen:'Grid power',m:'leak'},
+ {id:'ev',s:2,de:'Ladepark',en:'Charging park',x:470,y:600,t:95,eur:120,q:'m',amt:250,u:'MWh',fu:'t/MWh',f:0.38,fde:'Netzstrom',fen:'Grid power'},
+ {id:'store',s:2,de:'Lager',en:'Warehouse',x:1420,y:520,t:60,eur:80,q:'b',amt:158,u:'MWh',fu:'t/MWh',f:0.38,fde:'Netzstrom',fen:'Grid power'},
+ {id:'c1',s:3,de:'Stahl, Aluminium',en:'Steel, aluminium',cat:'1',x:170,y:202,t:11900,q:'b',amt:6200,u:'t',fu:'t/t',f:1.92,fde:'Einkauf',fen:'Purchasing'},
+ {id:'c3',s:3,de:'Vorkette Energie',en:'Upstream energy',cat:'3',x:1745,y:172,t:980,q:'b',amt:15800,u:'MWh',fu:'t/MWh',f:0.062,fde:'aus Scope 1 und 2',fen:'from scope 1 and 2'},
+ {id:'c49',s:3,de:'Transporte',en:'Transport',cat:'4, 9',x:960,y:1010,t:2450,q:'b',amt:9800000,u:'tkm',fu:'kg/tkm',f:0.25,fde:'Lkw',fen:'Truck',kg:1},
+ {id:'c512',s:3,de:'Abfall, Entsorgung',en:'Waste, end of life',cat:'5, 12',x:1755,y:812,t:710,q:'e',amt:6070,u:'t',fu:'t/t',f:0.117,fde:'Abfallarten',fen:'Waste types'},
+ {id:'c67',s:3,de:'Pendeln, Reisen',en:'Commuting, travel',cat:'6, 7',x:170,y:812,t:760,q:'e',amt:3800000,u:'km',fu:'kg/km',f:0.2,fde:'Umfrage hochgerechnet',fen:'Survey, extrapolated',kg:1},
+];
+const MEAS={waste:{de:'Abwärme nutzen für Hallenheizung',en:'Reuse furnace waste heat',t:310,inv:180,am:3.8},hp:{de:'Hallenheizung auf Wärmepumpe',en:'Heat pump for hall heating',t:520,inv:650,am:9.4},ev:{de:'Fuhrpark elektrifizieren',en:'Electrify fleet',t:290,inv:380,am:6.2},pv:{de:'PV-Anlage verdoppeln',en:'Double the PV system',t:240,inv:420,am:7.1},leak:{de:'Druckluft-Leckagen beheben',en:'Fix compressed-air leaks',t:90,inv:25,am:0.8}};
+const T={
+ de:{co:'Beispielunternehmen · Werte fiktiv',total:'Gesamt',s1:'Scope 1 · direkt',s2:'Scope 2 · Energie',s3:'Scope 3 · Lieferkette',since:'seit 2023',back:'‹ Zurück',over:'Übersicht',share:'von Scope',calc:'So wird gerechnet',hist:'Verlauf',meas:'Maßnahme',run:'Durchrechnen ›',scen:'Szenarien 2030',pres:'Präsentationsmodus',q:{m:'gemessen',b:'berechnet',e:'geschätzt'},dq:'Datenqualität',fsrc:'Faktorquelle',fph:'Platzhalter, echte Faktoren folgen in AP4',cost:'Kosten',energy:'Energie und CO₂-Preis',shadow:'Schattenpreis 100 €/t',none:'Keine Maßnahme hinterlegt',combine:'Maßnahmen kombinieren',price:'CO₂-Preis 2030',path:'Zielpfad Scope 1 + 2',save:'Einsparung',inv:'Investition',goal:'Ziel 2030',hit:'erreicht',miss:'verfehlt',co2cost:'CO₂-Kosten 2030',years:'J.',tap:'Berühren zum Entdecken',sc2:'Scope 2 marktbasiert (Ökostrom 40 %)',scen_hint:'Szenarien öffnen ›',
+  intro:'Prototyp: Tippen Sie auf Anlagen, Scope-Kacheln und Lieferwege. Präsentationsmodus: dreimal schnell unten rechts in die Ecke tippen.',on:'Präsentationsmodus an',offm:'Besuchermodus an',
+  st:[['78 %','der Emissionen entstehen außerhalb des Werks.','s3'],['1.840 t','stammen aus einer einzigen Anlage: dem Härteofen.','s1'],['−18 %','weniger CO₂e als im Basisjahr 2023.','accent'],['34 %','des Stroms sind erneuerbar.','s2'],['−42 %','ist das Ziel für 2030.','accent']]},
+ en:{co:'Sample company · fictitious values',total:'Total',s1:'Scope 1 · direct',s2:'Scope 2 · energy',s3:'Scope 3 · supply chain',since:'since 2023',back:'‹ Back',over:'Overview',share:'of scope',calc:'How it is calculated',hist:'History',meas:'Measure',run:'Calculate ›',scen:'Scenarios 2030',pres:'Presentation mode',q:{m:'measured',b:'calculated',e:'estimated'},dq:'Data quality',fsrc:'Factor source',fph:'Placeholder, real factors follow in AP4',cost:'Cost',energy:'Energy and CO₂ price',shadow:'Shadow price 100 €/t',none:'No measure defined',combine:'Combine measures',price:'CO₂ price 2030',path:'Target path scope 1 + 2',save:'Savings',inv:'Investment',goal:'Target 2030',hit:'reached',miss:'missed',co2cost:'CO₂ cost 2030',years:'yrs',tap:'Touch to explore',sc2:'Scope 2 market-based (40 % green power)',scen_hint:'Open scenarios ›',
+  intro:'Prototype: tap plant parts, scope tiles and supply routes. Presentation mode: tap the bottom-right corner three times quickly.',on:'Presentation mode on',offm:'Visitor mode on',
+  st:[['78 %','of emissions arise outside the plant.','s3'],['1,840 t','come from a single asset: the hardening furnace.','s1'],['−18 %','less CO₂e than in base year 2023.','accent'],['34 %','of electricity is renewable.','s2'],['−42 %','is the target for 2030.','accent']]}
+};
+const S={lang:'de',year:2025,unit:'co2',pres:false,view:'attract',sel:null,scope:null,on:{waste:true,pv:true,hp:false,ev:false,leak:false},price:120,ast:0};
+const $=id=>document.getElementById(id), L=()=>T[S.lang], nm=o=>o[S.lang]||o.de;
+const fmt=(v,d=0)=>v.toLocaleString(S.lang==='de'?'de-DE':'en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
+const col=s=>`var(--s${s})`;
+const tOf=(o,y=S.year)=>o.t*YF[y];
+const eurOf=(o,y=S.year)=>(o.s===3?o.t*SHADOW/1000:o.eur)*YF[y]; // T€
+const val=(o,y)=>S.unit==='co2'?tOf(o,y):eurOf(o,y);
+const unitTxt=()=>S.unit==='co2'?'t CO₂e':'T€';
+const sum=(f,y)=>SRC.filter(f).reduce((a,o)=>a+val(o,y),0);
+const anim=new Map();
+function count(el,to,d=0,suf=''){const from=anim.get(el)??to;anim.set(el,to);const t0=performance.now();const step=n=>{const k=Math.min(1,(n-t0)/600),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e,d)+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function scale(){const s=Math.min(innerWidth/1920,innerHeight/1080),st=$('stage');st.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`}
+addEventListener('resize',scale);scale();
+
+function top(){
+ const c=[`<div class="logo">IHR LOGO</div>`];
+ if(S.view==='over')c.push(`<div class="co">Musterwerk Metall GmbH<small>${L().co}</small></div>`);
+ else{const p=[[L().over,'over']];if(S.scope&&S.view!=='scen')p.push([L()['s'+S.scope].split(' · ')[0],'scope']);if(S.view==='detail')p.push([nm(S.sel),'']);if(S.view==='scen')p.push([L().scen,'']);
+  c.push(`<div class="crumbs">${p.map((x,i)=>`${i?'<i>›</i>':''}<button data-go="${x[1]}">${x[0]}</button>`).join('')}</div>`)}
+ c.push('<div class="sp"></div>');
+ if(S.pres)c.push(`<div class="badge">${L().pres}</div>`);
+ if(S.view!=='scen'){c.push(`<div class="seg">${YEARS.map(y=>`<button data-year="${y}" class="${y===S.year?'on':''}">${y}</button>`).join('')}</div>`);
+  c.push(`<div class="seg"><button data-unit="co2" class="${S.unit==='co2'?'on':''}">CO₂e</button><button data-unit="eur" class="${S.unit==='eur'?'on':''}">Euro</button></div>`)}
+ c.push(`<div class="seg"><button data-lang="de" class="${S.lang==='de'?'on':''}">DE</button><button data-lang="en" class="${S.lang==='en'?'on':''}">EN</button></div>`);
+ $('top').innerHTML=c.join('');
+}
+function chips(){
+ $('chips').innerHTML=SRC.map(o=>{const dim=(S.scope&&o.s!==S.scope)||(S.view==='detail'&&S.sel!==o)||S.view==='scen';
+  const v=S.view==='over'||S.view==='scope'?` ${fmt(val(o))} ${S.unit==='co2'?'t':'T€'}`:'';
+  return `<button class="chip ${o.s===3?'s3':''} ${dim?'dim':''} ${S.sel===o?'sel':''}" data-src="${o.id}" style="left:${o.x}px;top:${o.y}px;border-color:${col(o.s)}"><i style="background:${col(o.s)}"></i>${nm(o)}${v}${o.cat?`<em>${S.lang==='de'?'Kat.':'Cat.'} ${o.cat}</em>`:''}</button>`}).join('');
+}
+function bar(){
+ const tot=sum(()=>true),sc=[1,2,3].map(s=>sum(o=>o.s===s));
+ $('bar').innerHTML=`<button data-go="over"><div class="lbl">${L().total} ${S.year}</div><div><span class="big" id="vt"></span><span class="unit">${unitTxt()}</span></div><div style="color:var(--accent);font-size:18px">▼ ${fmt((1-sum(()=>true)/sum(()=>true,2023))*100)} % ${L().since}</div></button>`+
+ [1,2,3].map((s,i)=>`<button data-scope="${s}" style="${S.scope===s?'background:rgba(255,255,255,.05)':''}"><div class="lbl"><span class="dot" style="background:${col(s)}"></span>${L()['s'+s]}</div><div class="num"><span id="v${s}"></span> <span class="unit">${S.unit==='co2'?'t':'T€'}</span></div><div class="meter" style="background:${col(s)};width:${sc[i]/tot*100}%"></div></button>`).join('');
+ count($('vt'),tot);sc.forEach((v,i)=>count($('v'+(i+1)),v));
+}
+function detail(o){
+ const l=L(),scopeT=sum(x=>x.s===o.s),share=val(o)/scopeT*100,m=o.m&&MEAS[o.m];
+ const amt=o.amt*YF[S.year],res=amt*o.f/(o.kg?1000:1);
+ const hmax=Math.max(...YEARS.map(y=>val(o,y)));
+ return `<div class="lbl"><span class="dot" style="background:${col(o.s)}"></span>${l['s'+o.s]}${o.cat?` · ${S.lang==='de'?'Kategorie':'Category'} ${o.cat}`:''}</div>
+ <div style="font-size:52px;font-weight:700;margin:6px 0 2px">${nm(o)}</div>
+ <div><span class="big" id="dv"></span><span class="unit">${unitTxt()} · ${fmt(share)} % ${l.share} ${o.s}</span></div>
+ <div class="kpis"><div class="panel"><div class="lbl">${S.lang==='de'?o.fde:o.fen}</div><b>${fmt(amt)} ${o.u}</b></div>
+ <div class="panel"><div class="lbl">${o.s===3?l.shadow:l.energy}</div><b>${fmt(eurOf(o))} T€</b></div>
+ <div class="panel"><div class="lbl">${l.dq}</div><b>${l.q[o.q]}</b></div></div>
+ <div class="lbl">${l.calc}</div>
+ <div class="calc"><div class="panel">${fmt(amt)} ${o.u}<small>${l.q[o.q]}</small></div>×<div class="panel">${fmt(o.f,3)} ${o.fu}<small>${S.lang==='de'?'Beispielfaktor':'Sample factor'}</small></div>=<div class="panel" style="border-color:${col(o.s)}"><b>${fmt(res)} t</b><small>CO₂e ${S.year}</small></div></div>
+ ${S.pres?`<div class="note" style="margin:-12px 0 18px">${l.fsrc}: ${l.fph}.${o.s===2?`<br>${l.sc2}: ${fmt(tOf(o)*0.6)} t`:''}</div>`:''}
+ <div class="lbl">${l.hist}</div>
+ <div class="bars">${YEARS.map(y=>`<div><span style="height:${val(o,y)/hmax*110}px;background:${col(o.s)};opacity:${y===S.year?1:.4}"></span>${y}</div>`).join('')}</div>
+ ${m?`<div class="panel measure"><div style="flex:1"><div class="lbl" style="color:var(--accent)">${l.meas}</div><div style="font-size:23px;font-weight:600">${nm(m)}</div><div style="color:var(--muted);font-size:18px">−${fmt(m.t)} t/${S.lang==='de'?'Jahr':'yr'} · ${fmt(m.inv)} T€ · ${fmt(m.am,1)} ${l.years}</div></div>${S.pres?`<button class="btn pri" data-go="scen">${l.run}</button>`:''}</div>`:''}`;
+}
+function scopeList(){
+ const l=L(),list=SRC.filter(o=>o.s===S.scope).sort((a,b)=>val(b)-val(a)),mx=val(list[0]);
+ return `<div class="lbl"><span class="dot" style="background:${col(S.scope)}"></span>${l['s'+S.scope]}</div>
+ <div style="margin:6px 0 20px"><span class="big" id="dv"></span><span class="unit">${unitTxt()}</span></div>
+ ${list.map(o=>`<button class="row" data-src="${o.id}"><span style="flex:1">${nm(o)}</span><span class="track"><span style="width:${val(o)/mx*100}%;background:${col(o.s)}"></span></span><b style="width:150px;text-align:right">${fmt(val(o))}</b><span style="color:var(--muted)">›</span></button>`).join('')}
+ ${S.pres?`<button class="btn pri" style="margin-top:24px" data-go="scen">${l.scen_hint}</button>`:''}`;
+}
+function scen(){
+ const l=L(),base23=SRC.filter(o=>o.s<3).reduce((a,o)=>a+tOf(o,2023),0),now=SRC.filter(o=>o.s<3).reduce((a,o)=>a+tOf(o,2026),0);
+ const act=Object.keys(MEAS).filter(k=>S.on[k]),sav=act.reduce((a,k)=>a+MEAS[k].t,0),inv=act.reduce((a,k)=>a+MEAS[k].inv,0);
+ const goal=base23*0.58,end=now-sav,ok=end<=goal;
+ const s1=SRC.filter(o=>o.s===1).reduce((a,o)=>a+tOf(o,2026),0)-['waste','hp','ev'].filter(k=>S.on[k]).reduce((a,k)=>a+MEAS[k].t,0);
+ const W=736,H=190,ys=[2023,2024,2025,2026,2027,2028,2029,2030],X=i=>20+i*(W-40)/7,Y=v=>20+(1-(v-2000)/(6000-2000))*(H-50);
+ const hist=[2023,2024,2025,2026].map((y,i)=>`${X(i)},${Y(SRC.filter(o=>o.s<3).reduce((a,o)=>a+tOf(o,y),0))}`).join(' ');
+ const fut=[3,4,5,6,7].map(i=>`${X(i)},${Y(now-sav*(i-3)/4)}`).join(' ');
+ return `<div class="lbl">${l.combine}</div>
+ ${Object.entries(MEAS).map(([k,m])=>`<button class="row" data-meas="${k}" style="font-size:21px;padding:13px 0"><span class="tog ${S.on[k]?'on':''}"></span><span style="flex:1">${nm(m)}</span><b>−${fmt(m.t)} t</b><span style="color:var(--muted);width:90px;text-align:right">${fmt(m.inv)} T€</span><span style="color:var(--muted);width:80px;text-align:right">${fmt(m.am,1)} ${l.years}</span></button>`).join('')}
+ <div style="display:flex;align-items:center;margin-top:22px"><div class="lbl" style="flex:1">${l.price}</div><b style="font-size:28px" id="pv">${S.price} €/t</b></div>
+ <input type="range" id="price" min="55" max="250" step="5" value="${S.price}" aria-label="${l.price}">
+ <div class="lbl" style="margin:12px 0 6px">${l.path}</div>
+ <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:${H}px"><polyline points="${X(0)},${Y(base23)} ${X(7)},${Y(goal)}" fill="none" stroke="#5fd39a" stroke-width="3" stroke-dasharray="8 8"/><polyline points="${hist}" fill="none" stroke="#eef5f1" stroke-width="4"/><polyline points="${fut}" fill="none" stroke="#F2A447" stroke-width="4" style="transition:all .6s"/>${ys.map((y,i)=>`<text x="${X(i)}" y="${H-4}" fill="#9fb3aa" font-size="14" text-anchor="middle">${y}</text>`).join('')}</svg>
+ <div class="kpis" style="margin-top:14px"><div class="panel"><div class="lbl">${l.save}</div><b style="color:var(--accent)">−${fmt(sav)} t</b></div><div class="panel"><div class="lbl">${l.co2cost}</div><b id="cc">${fmt(s1*S.price/1000)} T€</b></div><div class="panel"><div class="lbl">${l.goal}</div><b style="color:${ok?'var(--accent)':'var(--s1)'}">${ok?l.hit:l.miss}</b></div></div>
+ <div class="note">${l.inv}: ${fmt(inv)} T€ · ${S.lang==='de'?'Werte fiktiv, Berechnung später im Rechenkern (AP5).':'Fictitious values, real calculation later in the core (AP5).'}</div>`;
+}
+function camera(){
+ const w=$('world');
+ if(S.view==='detail'&&S.sel){const k=1.45,tx=560-S.sel.x*k,ty=560-S.sel.y*k;w.style.transform=`translate(${tx}px,${ty}px) scale(${k})`}
+ else if(S.view==='scope'||S.view==='scen')w.style.transform='translate(10px,250px) scale(.55)';
+ else w.style.transform='none';
+}
+function render(){
+ document.documentElement.lang=S.lang;top();chips();camera();
+ const side=$('side'),b=$('bar'),back=$('back');
+ const showSide=['detail','scope','scen'].includes(S.view);
+ side.classList.toggle('open',showSide);
+ if(S.view==='detail'){side.innerHTML=detail(S.sel);count($('dv'),val(S.sel))}
+ else if(S.view==='scope'){side.innerHTML=scopeList();count($('dv'),sum(o=>o.s===S.scope))}
+ else if(S.view==='scen'){side.innerHTML=scen()}
+ b.style.transform=showSide?'translateY(220px)':'none';b.style.opacity=showSide?0:1;
+ if(!showSide)bar();
+ back.textContent=L().back;back.style.display=showSide?'':'none';
+ $('attract').classList.toggle('off',S.view!=='attract');
+}
+function go(v,extra={}){Object.assign(S,{view:v},extra);if(v==='over'){S.sel=null;S.scope=null}render()}
+function backNav(){if(S.view==='detail'&&S.scope)go('scope',{sel:null});else if(S.view==='scen'&&S.sel)go('detail');else go('over')}
+
+// Ruhezustand
+function attract(){const st=L().st,i=S.ast%st.length,[big,txt,c]=st[i],a=$('astmt');a.classList.add('fade');
+ setTimeout(()=>{a.innerHTML=`<div class="lbl" style="font-size:22px;color:var(--${c})">${S.lang==='de'?'Wussten Sie?':'Did you know?'}</div><div class="hero" style="color:var(--${c})">${big}</div><div style="font-size:54px;font-weight:700;line-height:1.15;margin-top:16px">${txt}</div><div style="font-size:26px;color:var(--muted);margin-top:20px">Musterwerk Metall GmbH</div>`;a.classList.remove('fade')},S.ast?600:0);
+ $('adash').innerHTML=st.map((_,k)=>`<span class="${k===i?'on':''}"></span>`).join('');$('atap').textContent=L().tap}
+$('aplant').innerHTML=$('plantwrap').innerHTML;
+attract();setInterval(()=>{if(S.view==='attract'){S.ast++;attract()}},8000);
+
+// Leerlauf: nur im Besuchermodus nach 60 s zurück
+let idle=Date.now();setInterval(()=>{if(!S.pres&&S.view!=='attract'&&Date.now()-idle>60000){S.scope=null;S.sel=null;go('attract')}},1000);
+
+// Eine Person bedient: weitere Finger weit weg werden ignoriert
+const pts=new Map();let owner=null;
+const st=$('stage');
+st.addEventListener('pointerdown',e=>{
+ const r=st.getBoundingClientRect(),k=r.width/1920,x=(e.clientX-r.left)/k,y=(e.clientY-r.top)/k;
+ if(owner&&pts.size&&Math.hypot(x-owner.x,y-owner.y)>480){e.stopPropagation();e.preventDefault();return}
+ pts.set(e.pointerId,1);if(!owner)owner={x,y};
+ const d=document.createElement('div');d.className='tap';d.style.left=x+'px';d.style.top=y+'px';st.appendChild(d);setTimeout(()=>d.remove(),500);idle=Date.now();
+},true);
+const up=e=>{pts.delete(e.pointerId);if(!pts.size)owner=null};
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+
+// Versteckte Geste: 3x unten rechts
+let taps=[];$('corner').addEventListener('click',()=>{const n=performance.now();taps=[...taps.filter(t=>n-t<1500),n];if(taps.length>=3){taps=[];S.pres=!S.pres;toast(S.pres?L().on:L().offm);if(!S.pres&&S.view==='scen')S.view='over';render()}});
+let tt;function toast(m,ms=2500){const t=$('toast');t.textContent=m;t.classList.remove('off');clearTimeout(tt);tt=setTimeout(()=>t.classList.add('off'),ms)}
+
+st.addEventListener('click',e=>{
+ if(S.view==='attract'){go('over');toast(L().intro,7000);return}
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.year){S.year=+d.year;render()}
+ else if(d.unit){S.unit=d.unit;render()}
+ else if(d.lang){S.lang=d.lang;attract();render()}
+ else if(d.scope){go('scope',{scope:+d.scope,sel:null})}
+ else if(d.src){const o=SRC.find(x=>x.id===d.src);if(S.view==='detail'&&S.sel===o)return;go('detail',{sel:o,scope:S.view==='scope'?S.scope:null})}
+ else if(d.meas){S.on[d.meas]=!S.on[d.meas];render()}
+ else if(d.go!==undefined){if(d.go==='scen'){if(!S.pres)return;go('scen')}else if(d.go==='scope')go('scope',{sel:null});else if(d.go==='over')go('over')}
+ else if(b.id==='back')backNav();
+});
+st.addEventListener('input',e=>{if(e.target.id==='price'){S.price=+e.target.value;$('pv').textContent=S.price+' €/t';const s1=SRC.filter(o=>o.s===1).reduce((a,o)=>a+tOf(o,2026),0)-['waste','hp','ev'].filter(k=>S.on[k]).reduce((a,k)=>a+MEAS[k].t,0);$('cc').textContent=fmt(s1*S.price/1000)+' T€'}});
+$('toast').classList.add('off');
+render();
+}
+</script></body></html>
