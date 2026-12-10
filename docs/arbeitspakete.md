@@ -11,7 +11,7 @@ Jedes Arbeitspaket (AP) hat ein abgeschlossenes Ergebnis, wird separat gestartet
 | AP4 | Faktor-Bibliothek | Import und Versionierung UBA, BAFA, DESNZ, ProBas mit Quellenangabe | AP3 | 2 | erledigt |
 | AP5 | Rechenkern | CO2e- und Kostenberechnung je Scope, Herleitung für den Info-Button, Faktor-Anpassungen, automatisierte Tests | AP3, AP4 | 2 | erledigt |
 | AP6 | Demo-Daten | plausibler Datensatz für das Beispielunternehmen (mehrere Jahre, stündliche Stromdaten) | AP1, AP3 | 2 | erledigt |
-| AP7 | 3D-Szene | Blender-Modell, optimierte glTF-Dateien, Leistungsbudget | AP1, AP2 | 2 | in Arbeit |
+| AP7 | 3D-Szene | Blender-Modell, optimierte glTF-Dateien, Leistungsbudget | AP1, AP2 | 2 | erledigt |
 | AP8 | App-Grundgerüst | Tauri-2-App mit React und React Three Fiber, Kiosk-Rahmen, Bildratenmessung | AP0 | 2 | erledigt |
 | AP9 | Dashboard und Drilldown | alle Ansichten mit echten Berechnungen, Umschalter CO2e/Euro/Jahr | AP2, AP5, AP6, AP8, AP18 | 2 | offen |
 | AP10 | 3D und Animationen | Szene eingebunden, Kamerafahrten, Hervorhebungen, Attract-Modus | AP7, AP8, AP9 | 2 | offen |

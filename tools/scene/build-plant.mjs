@@ -168,6 +168,36 @@ function gable(parent, material, [w, h, d], [x, y, z]) {
   return place(parent, mesh, [x, y, z], { scale: [w, h, d] });
 }
 
+// Building with open interior: four wall slabs, floor, and a roof in its own
+// node (`roofName`) so the app can fade the roof and show the interior.
+function shell(parent, wallMat, roofMat, roofName, [w, h, d], [x, z], { t = 0.1, gableHeight = 0 } = {}) {
+  box(parent, wallMat, [w, h, t], [x, 0, z + d / 2 - t / 2]);
+  box(parent, wallMat, [w, h, t], [x, 0, z - d / 2 + t / 2]);
+  box(parent, wallMat, [t, h, d - 2 * t], [x - w / 2 + t / 2, 0, z]);
+  box(parent, wallMat, [t, h, d - 2 * t], [x + w / 2 - t / 2, 0, z]);
+  box(parent, 'asphalt', [w - 2 * t, 0.02, d - 2 * t], [x, 0.01, z]);
+  const roofNode = group(roofName, parent);
+  if (gableHeight) gable(roofNode, roofMat, [w + 0.1, gableHeight, d + 0.1], [x, h, z]);
+  else box(roofNode, roofMat, [w + 0.1, 0.08, d + 0.1], [x, h, z]);
+  return roofNode;
+}
+
+// Roof clearance check: PV panels must not overlap roof equipment.
+// Items are axis-aligned footprints [x0, x1, z0, z1] in world units.
+const roofItems = { pv: [], equipment: [] };
+function roofItem(kind, x, z, w, d) {
+  roofItems[kind].push([x - w / 2, x + w / 2, z - d / 2, z + d / 2]);
+}
+function checkRoofClearance(margin = 0.1) {
+  const hits = [];
+  for (const a of roofItems.pv) {
+    for (const b of roofItems.equipment) {
+      if (a[0] < b[1] + margin && b[0] < a[1] + margin && a[2] < b[3] + margin && b[2] < a[3] + margin) hits.push([a, b]);
+    }
+  }
+  if (hits.length) throw new Error(`roof clearance: ${hits.length} PV panels overlap roof equipment, e.g. ${JSON.stringify(hits[0])}`);
+}
+
 // Manifest data collected while building
 const anchors = {};
 const routes = {};
@@ -246,8 +276,12 @@ anchor('compressors', [HALL.x + 5.6, 1.6, HALL.z - 2.6], { position: [HALL.x + 9
 const extraction = group('extraction', hall, { extras: { source: 'extraction', scope: 2 } });
 box(extraction, 'duct', [10.5, 0.16, 0.16], [HALL.x - 0.4, 1.05, HALL.z - 1.3]);
 box(extraction, 'duct', [10.5, 0.16, 0.16], [HALL.x - 0.4, 1.05, HALL.z + 0.5]);
-for (const x of [-3, 2]) cyl(extraction, 'duct', [0.14, 0.14, 1.0], [HALL.x + x, 1.05, HALL.z - 1.3], 12);
-anchor('extraction', [HALL.x - 3, 2.2, HALL.z - 1.3], { position: [HALL.x - 1, 6, HALL.z + 7], target: [HALL.x - 2, 0.8, HALL.z - 1] });
+// roof outlets in the technical zone at the east end of the roof (no PV there)
+for (const z of [HALL.z - 1.3, HALL.z + 0.5]) {
+  cyl(extraction, 'duct', [0.14, 0.14, 1.0], [HALL.x + 4.4, 1.05, z], 12);
+  roofItem('equipment', HALL.x + 4.4, z, 0.4, 0.4);
+}
+anchor('extraction', [HALL.x + 4.4, 2.4, HALL.z - 0.4], { position: [HALL.x + 7, 6, HALL.z + 7], target: [HALL.x + 3.5, 0.8, HALL.z - 0.4] });
 
 // roof (fadeable) with sawtooth skylights
 const roof = group('hall_roof', hall);
@@ -256,13 +290,17 @@ box(roof, 'hallDark', [HALL.w + 0.2, 0.12, 0.12], [HALL.x, HALL.h, HALL.z + HALL
 
 // rooftop PV (generator), instanced panels, tilted towards south
 const pv = group('roof_pv', roof, { extras: { source: 'pv_roof', role: 'generator' } });
-const pvRows = 8;
-const pvCols = 14;
+// Layout: west part of the roof, 11 columns x 7 rows in two fields with a
+// maintenance aisle between rows 3 and 4; the east end (x > HALL.x + 3.3)
+// is the technical zone for extraction outlets and AC units.
+const pvRows = 7;
+const pvCols = 11;
 for (let r = 0; r < pvRows; r++) {
   for (let c = 0; c < pvCols; c++) {
     const x = HALL.x - HALL.w / 2 + 0.75 + c * 0.83;
-    const z = HALL.z - HALL.d / 2 + 0.8 + r * 0.92;
+    const z = HALL.z - HALL.d / 2 + 0.8 + r * 0.92 + (r >= 3 ? 0.5 : 0);
     box(pv, 'pv', [0.78, 0.03, 0.62], [x, HALL.h + 0.14, z], { rotation: [-15 * DEG, 0, 0] });
+    roofItem('pv', x, z, 0.78, 0.62);
   }
 }
 anchor('roof_pv', [HALL.x - 2, HALL.h + 1.2, HALL.z], { position: [HALL.x + 3, 9, HALL.z + 8], target: [HALL.x, HALL.h, HALL.z] });
@@ -275,8 +313,7 @@ const ac = group('ac_units', null, { extras: { source: 'air_conditioning', scope
 // ---------------------------------------------------------------------------
 const hardening = group('hall_hardening', null, { extras: { org: 'hall_hardening' } });
 const HS = { x: -11, z: -2.5 };
-box(hardening, 'hallDark', [2.6, 1.6, 4.2], [HS.x, 0, HS.z]);
-box(hardening, 'roof', [2.7, 0.08, 4.3], [HS.x, 1.6, HS.z]);
+shell(hardening, 'hallDark', 'roof', 'hardening_roof', [2.6, 1.6, 4.2], [HS.x, HS.z]);
 const furnace = group('hardening_furnace', hardening, { extras: { source: 'hardening_furnace', scope: 1 } });
 cyl(furnace, 'chimney', [0.22, 0.3, 4.8], [HS.x - 0.6, 0, HS.z - 1.4], 20);
 cyl(furnace, 'metal', [0.32, 0.32, 0.12], [HS.x - 0.6, 4.6, HS.z - 1.4], 20);
@@ -296,11 +333,10 @@ anchor('gas_station', [-11, 1.2, 1.4], { position: [-7, 4, 6], target: [-11, 0.3
 // ---------------------------------------------------------------------------
 const paint = group('hall_paint', null, { extras: { org: 'hall_paint' } });
 const PS = { x: 7, z: -4.5 };
-box(paint, 'hall', [3, 1.4, 4], [PS.x, 0, PS.z]);
-box(paint, 'roof', [3.1, 0.08, 4.1], [PS.x, 1.4, PS.z]);
+shell(paint, 'hall', 'roof', 'paint_roof', [3, 1.4, 4], [PS.x, PS.z]);
 const paintLine = group('paint_line', paint, { extras: { source: 'paint_line', scope: 2 } });
 for (let i = 0; i < 3; i++) cyl(paintLine, 'duct', [0.14, 0.16, 1.1], [PS.x - 0.8 + i * 0.8, 1.4, PS.z - 1.2], 14);
-box(paintLine, 'metal', [1.2, 0.35, 0.8], [PS.x + 0.6, 1.4, PS.z + 0.8]); // exhaust air unit
+box(paintLine, 'metal', [1.2, 0.35, 0.8], [PS.x + 0.6, 1.4, PS.z + 0.8]); // exhaust air unit (on the roof)
 anchor('paint_line', [PS.x, 3, PS.z - 0.5], { position: [PS.x + 5, 5, PS.z + 7], target: [PS.x, 0.8, PS.z] });
 
 // ---------------------------------------------------------------------------
@@ -346,7 +382,11 @@ for (let i = 0; i < 4; i++) {
   box(ac, 'metal', [0.55, 0.3, 0.45], [-10.2 + i * 1.1, 1.9, 4.4]);
   cyl(ac, 'duct', [0.16, 0.16, 0.02], [-10.2 + i * 1.1, 2.2, 4.4], 14);
 }
-for (let i = 0; i < 2; i++) box(ac, 'metal', [0.55, 0.3, 0.45], [HALL.x + 4 + i * 0.9, HALL.h + 0.08, HALL.z + 3.4]);
+for (let i = 0; i < 2; i++) {
+  box(ac, 'metal', [0.55, 0.3, 0.45], [HALL.x + 4.4 + i * 1.0, HALL.h + 0.08, HALL.z + 2.6]);
+  roofItem('equipment', HALL.x + 4.4 + i * 1.0, HALL.z + 2.6, 0.55, 0.45);
+}
+checkRoofClearance();
 anchor('ac_units', [-8.5, 2.9, 4.4], { position: [-5, 5, 9], target: [-8.5, 1.8, 4.4] });
 
 // ---------------------------------------------------------------------------
@@ -354,8 +394,7 @@ anchor('ac_units', [-8.5, 2.9, 4.4], { position: [-5, 5, 9], target: [-8.5, 1.8,
 // ---------------------------------------------------------------------------
 const warehouse = group('warehouse', null, { extras: { source: ['warehouse_heating', 'electricity_warehouse'], org: 'warehouse' } });
 const WH = { x: 9.3, z: 0 };
-box(warehouse, 'warehouse', [6, 1.2, 4], [WH.x, 0, WH.z - 0.5]);
-gable(warehouse, 'roof', [6.1, 0.35, 4.1], [WH.x, 1.2, WH.z - 0.5]);
+shell(warehouse, 'warehouse', 'roof', 'warehouse_roof', [6, 1.2, 4], [WH.x, WH.z - 0.5], { t: 0.08, gableHeight: 0.35 });
 const docks = [];
 for (let i = 0; i < 4; i++) {
   const x = WH.x - 2.2 + i * 1.45;
