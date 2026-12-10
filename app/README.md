@@ -24,7 +24,7 @@ npm run tauri:build  # Windows-Installer (Vollbild-Kiosk)
 npm test             # Tests für Rechenkern und App
 ```
 
-Der Windows-Installer lässt sich auch in GitHub Actions bauen: Workflow „CI“ manuell starten und „Windows-Installer bauen“ anhaken.
+Der Windows-Installer lässt sich auch in GitHub Actions bauen: am Pull Request das Label `windows-build` setzen oder den Workflow „CI“ manuell starten und „Windows-Installer bauen“ anhaken. Die .exe liegt danach unter den Artefakten des Laufs.
 
 ## Noch nicht drin (folgt in AP11)
 

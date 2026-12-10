@@ -2,6 +2,7 @@ name: CI
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
   push:
     branches: [main]
   workflow_dispatch:
@@ -28,7 +29,10 @@ jobs:
 
   windows:
     name: Windows-Installer (manuell)
-    if: github.event_name == 'workflow_dispatch' && inputs.windows_build
+    # Manuell per Workflow-Start oder am PR mit dem Label "windows-build".
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.windows_build) ||
+      contains(github.event.pull_request.labels.*.name, 'windows-build')
     needs: check
     runs-on: windows-latest
     steps:
