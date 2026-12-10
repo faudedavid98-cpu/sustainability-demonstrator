@@ -17,10 +17,12 @@
     "tauri:dev": "npm run tauri:dev -w app",
     "tauri:build": "npm run tauri:build -w app",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "vitest run && npm run test:db",
+    "test": "vitest run && npm run test:db && npm run test:scene",
     "test:db": "node --test \"db/tests/*.test.mjs\"",
+    "test:scene": "node --test \"tools/scene/*.test.mjs\"",
     "test:watch": "vitest",
-    "scene:build": "node tools/scene/build-plant.mjs"
+    "scene:template": "node tools/scene/build-plant.mjs",
+    "scene:check": "node tools/scene/check-plant.mjs"
   },
   "devDependencies": {
     "@gltf-transform/core": "^4.5.1",
