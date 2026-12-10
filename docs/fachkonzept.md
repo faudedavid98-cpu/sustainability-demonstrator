@@ -15,7 +15,7 @@ Zugeschnitten auf die Zielgruppe Mittelstand, ein Unternehmen ohne Konzernebene:
 
 | Merkmal | Vorschlag |
 | --- | --- |
-| Name | **offen** (frei erfunden, vor Festlegung auf Verwechslung mit echten Firmen prüfen) |
+| Name | Musterwerk Metall GmbH (entschieden 2026-12-10) |
 | Branche | Metallteile-Zulieferer (Zerspanung, Härterei, Lackierung, Montage), entschieden 2026-12-10 |
 | Größe | ca. 400 Beschäftigte, ca. 90 Mio. € Umsatz |
 | Standorte | Hauptwerk (Produktion, Verwaltung), Logistiklager, optional Vertriebsbüro |
