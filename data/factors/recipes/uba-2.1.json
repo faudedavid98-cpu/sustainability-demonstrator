@@ -1,0 +1,17 @@
+{
+  "publisher": "UBA",
+  "version": "2.1",
+  "title": "Liste mit Emissionsfaktoren für die Treibhausgasbilanzierung von Organisationen, Version 2.1 (Bezugsjahr 2024)",
+  "published_on": "2026-03-20",
+  "url": "https://www.umweltbundesamt.de/themen/wirtschaft-konsum/wirtschaft-umwelt/umwelt-energiemanagement/emissionsfaktoren-zur-treibhausgasbilanzierung-von",
+  "license": "CC0 1.0",
+  "reference_year": 2024,
+  "region": "DE",
+  "gwp_basis": "AR5",
+  "purpose": "inventory",
+  "format": "uba_csv_zip",
+  "raw_file": "uba_liste_ef_fuer_thg_bilanzierung_v2.1.zip",
+  "raw_sha256": "918caf1372d957480fcadaccc805190add4e3e0db71f93fb7eaf582273533b61",
+  "download_url": "https://www.umweltbundesamt.de/system/files/document/uba_liste_ef_f%C3%BCr_thg_bilanzierung_v2.1.zip",
+  "mapping": "uba"
+}

@@ -12,6 +12,7 @@ function freshDb() {
   const db = new DatabaseSync(':memory:');
   db.exec(read('schema/0001_init.sql'));
   db.exec(read('schema/0002_reference_data.sql'));
+  db.exec(read('schema/0003_factor_library.sql'));
   return db;
 }
 

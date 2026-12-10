@@ -1,0 +1,11 @@
+{
+  "description": "Faktor-Code -> Zeilen-ID im DESNZ-Flat-File (Blatt 'Factors by Category'). DESNZ gibt diese Werte nur als CO2e (AR5) an.",
+  "factors": {
+    "steel_purchased.cradle_to_gate":     { "id": "19_504_5116_15_1", "note": "DESNZ 'Metal: steel cans', Primärherstellung; Näherung für Stahl-Halbzeug" },
+    "aluminium_purchased.cradle_to_gate": { "id": "19_504_5104_15_1", "note": "DESNZ 'Metal: aluminium cans and foil (excl. forming)', Primärherstellung" },
+    "packaging_purchased.cradle_to_gate": { "id": "19_506_5156_15_1", "note": "DESNZ 'Paper and board: board', Primärherstellung" },
+    "waste_mixed.treatment":              { "id": "20_507_5311_15_1", "note": "DESNZ 'Commercial and industrial waste', Combustion (in DE Regelfall: Verbrennung)" },
+    "waste_metal_scrap.treatment":        { "id": "20_504_5365_15_1", "note": "DESNZ 'Metal: scrap metal', Open-loop-Recycling" },
+    "eol_steel_products.treatment":       { "id": "20_504_5365_15_1", "note": "DESNZ 'Metal: scrap metal', Open-loop-Recycling" }
+  }
+}

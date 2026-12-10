@@ -8,7 +8,7 @@ Jedes Arbeitspaket (AP) hat ein abgeschlossenes Ergebnis, wird separat gestartet
 | AP1 | Fachkonzept festzurren | Beispielunternehmen, Standorte, Scope-3-Kategorien, Kostenarten, Kennzahlen, Hardware-Empfehlung | – | 1 | erledigt |
 | AP2 | UX und Design | Bildschirmabläufe, Drilldown-Pfade, Besucher- und Präsentationsmodus, Designsystem, klickbarer Prototyp | AP1 | 1 | offen |
 | AP3 | Datenmodell | Datenbankschema (SQLite), Datenpunktkatalog (VS B3, ESRS-E1-Platzhalter), versionierte Konfiguration | AP1 | 1 | erledigt |
-| AP4 | Faktor-Bibliothek | Import und Versionierung UBA, BAFA, DESNZ, ProBas mit Quellenangabe | AP3 | 2 | offen |
+| AP4 | Faktor-Bibliothek | Import und Versionierung UBA, BAFA, DESNZ, ProBas mit Quellenangabe | AP3 | 2 | in Arbeit |
 | AP5 | Rechenkern | CO2e- und Kostenberechnung je Scope, Szenarien, automatisierte Tests | AP3, AP4 | 2 | offen |
 | AP6 | Demo-Daten | plausibler Datensatz für das Beispielunternehmen (mehrere Jahre, stündliche Stromdaten) | AP1, AP3 | 2 | offen |
 | AP7 | 3D-Szene | Blender-Modell, optimierte glTF-Dateien, Leistungsbudget | AP1, AP2 | 2 | offen |
