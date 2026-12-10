@@ -50,7 +50,7 @@ Vorschlag für den Demonstrator (übrige Kategorien als „nicht relevant, begr�
 | 9 | Transport nachgelagert | tkm-basiert |
 | 12 | Entsorgung verkaufter Produkte | mengenbasiert |
 
-Bewusst weggelassen: Kat. 11 (Nutzung verkaufter Produkte) ist für Zulieferer ohne energieverbrauchende Produkte gering; Kat. 2, 8, 10, 13, 14, 15 werden als nicht wesentlich begründet. **Offen:** Bestätigung der Auswahl.
+Bewusst weggelassen: Kat. 11 (Nutzung verkaufter Produkte) ist für Zulieferer ohne energieverbrauchende Produkte gering; Kat. 2, 8, 10, 13, 14, 15 werden als nicht wesentlich begründet. **Entschieden 2026-12-10:** diese 8 Kategorien.
 
 ## 4. Kostenarten
 
