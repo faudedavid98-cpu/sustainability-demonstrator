@@ -84,7 +84,7 @@ Entschieden 2026-12-10: VSME-Pflichtangaben plus Steuerungsgrößen, kein Branch
 
 ## 6. Sprachen
 
-Vorschlag: Deutsch und Englisch umschaltbar, alle Texte von Anfang an in Sprachdateien. **Offen.**
+Entschieden 2026-12-10: Deutsch und Englisch umschaltbar, alle Texte von Anfang an in Sprachdateien.
 
 ## 7. 3D-Inhalte
 

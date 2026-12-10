@@ -18,3 +18,4 @@
 | 2026-12-10 | Emissionsquellen | Alle 9 Quellen: Härteofen, Heizung, Notstrom, Kältemittel, Fuhrpark, Strombezug, PV, Ladepark, Druckluft/Lackieranlage |
 | 2026-12-10 | Kosten | Energiekosten, CO2-Preis (BEHG, ETS 2), interner CO2-Preis und Maßnahmen-Rechner (Investition, Einsparung, Amortisation) |
 | 2026-12-10 | Kennzahlen | VSME-Pflicht plus CO2e je t Produkt, Veränderung zum Basisjahr, Zielpfad, Datenqualität; kein Benchmark |
+| 2026-12-10 | Sprachen | Deutsch und Englisch umschaltbar, Texte in Sprachdateien |
