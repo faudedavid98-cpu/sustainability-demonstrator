@@ -41,6 +41,8 @@ Legt fehlende Faktor-Zuordnungen an, rechnet und speichert einen Rechenlauf. Mit
 
 Scope 3 ist von Stahl dominiert (DESNZ-Näherung, Primärstahl). Lacke und gefährliche Abfälle fehlen noch (O-10).
 
+Mit der Demo-Anpassung für CO2-armen Stahl ([data/demo/factor-adjustments.json](../data/demo/factor-adjustments.json), einspielen mit `node db/tools/seed-demo-adjustments.mjs <db-datei>`) sinkt Scope 3 auf 37.687 t (2025) und 33.264 t (2026). Der Wert 0,7 t CO2e je t Elektrostahl ist eine Demo-Annahme, keine echte Lieferantenangabe.
+
 ## Noch nicht im Kern
 
 - Szenarien mit Maßnahmen und Zielpfad (Paketvorschlag offen).

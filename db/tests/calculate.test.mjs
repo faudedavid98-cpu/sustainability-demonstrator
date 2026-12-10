@@ -113,3 +113,13 @@ test('factor adjustments: immutable values, status flow, used by new runs only',
   db.exec("UPDATE factor_adjustment SET status = 'withdrawn', withdrawn_reason = 'EPD abgelaufen' WHERE id = 1");
   assert.throws(() => db.exec("UPDATE factor_adjustment SET status = 'approved' WHERE id = 1"), /draft -> approved -> withdrawn/);
 });
+
+test('demo adjustment: low-carbon steel of Stahlwerk Nord counts with its own value', async () => {
+  const { seedDemoAdjustments } = await import('../tools/seed-demo-adjustments.mjs');
+  const db = seededDb();
+  db.exec("UPDATE activity_record SET supplier_ref = 'supplier.stahlwerk_nord' WHERE stream_id = 4");
+  assert.equal(seedDemoAdjustments(db), 1);
+  assert.equal(seedDemoAdjustments(db), 0, 'idempotent');
+  const { runId } = runCalculation(db, 2025);
+  assert.equal(total(db, runId, "ghg_category_code = 's3_c01'"), 10 * 700);
+});

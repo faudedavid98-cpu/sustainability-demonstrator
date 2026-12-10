@@ -47,6 +47,7 @@
 | 2026-12-10 | Info-Button | An jeder Summe und jedem Ergebnis; der Rechenkern liefert dafür zu jedem Wert die Herleitung (Menge × Faktor × GWP, Quelle, Version, Teilsummen) |
 | 2026-12-10 | Strom marktbasiert (O-11) | Lieferantenwert aus der Stromkennzeichnung des Vertrags; Herkunftsnachweise decken ihren Anteil; fehlt ein Wert, gilt der UBA-Standortwert als gekennzeichneter Ersatz |
 | 2026-12-10 | Flugreisen (O-12) | Mit Höhenwirkung (RFI) in der Summe; CO2 × 1,7 (DESNZ), als eigene Zeile sichtbar, Faktor in der Konfiguration |
+| 2026-12-10 | Demo-Anpassung Stahl | CO2-armer Stahl von Stahlwerk Nord zählt ab 2025 mit 0,7 t CO2e je t (fiktive EPD) als Beispiel einer Faktor-Anpassung |
 | 2026-12-10 | Ergebnis-Speicherung | Freigegebene Läufe je Monat gespeichert, plus Schnappschuss aller benutzten Faktoren; Stundenwerte rechnet der Kern bei Bedarf identisch nach (AP5) |
 
 ## Offene Punkte
