@@ -117,3 +117,9 @@ test('every relevant GHG category has at least one source with data', () => {
                       JOIN activity_record a ON a.stream_id = d.id WHERE s.ghg_category_code = c.code)`);
   assert.deepEqual(empty, [], 's3_c03 is derived from Scope 1/2 by the core');
 });
+
+test('target path counts Scope 2 location-based (decision 2026-12-10)', () => {
+  const v = get(`SELECT value_json v FROM config_value WHERE config_set_id = 1 AND key = 'target_scope2_method'`).v;
+  assert.equal(JSON.parse(v), 'location');
+  assert.equal(get('SELECT COUNT(*) n FROM target').n, 2);
+});

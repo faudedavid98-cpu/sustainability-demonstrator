@@ -489,6 +489,9 @@ export function generateDemo(db, { seed = DEFAULT_SEED } = {}) {
       translations.push(t(tg.key, tg.de, tg.en));
     }
 
+    // decided 2026-12-10: target path is measured location-based (without certificates)
+    db.prepare(`INSERT INTO config_value (config_set_id, key, value_json) VALUES (1, 'target_scope2_method', '"location"')`).run();
+
     // translations
     const insT = db.prepare('INSERT INTO translation (key, lang, text) VALUES (?, ?, ?)');
     for (const [k, de, en] of translations) { insT.run(k, 'de', de); insT.run(k, 'en', en); }

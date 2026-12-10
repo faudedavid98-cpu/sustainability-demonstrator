@@ -45,6 +45,7 @@ Alle Werte, die sich über die Zeit ändern, stehen gesammelt im Objekt `STORY` 
 - **Noch ohne Faktor in AP4:** `paint_purchased` und `waste_hazardous` (Lücke in AP4 dokumentiert).
 - **Hauptzähler Gas** ist monatlich, die Unterzähler täglich; der Rest (Kantine, Warmwasser, ca. 1 %) bleibt am Hauptzähler.
 - **Korrekturen:** Die fehlerhafte Gasrechnung November 2024 ist über `superseded_by` abgelöst und darf nicht mitgezählt werden.
+- **Zielpfad:** Zielerreichung Scope 1+2 standortbasiert (`target_scope2_method = location`, entschieden 2026-12-10); marktbasiert nur als Zusatzwert.
 - **Kategorie 3 (Vorkette)** hat keine eigenen Daten; sie entsteht aus Scope 1 und 2.
 - **Preise** für Brennstoffe sind ohne CO2-Preis-Anteil; der CO2-Preis (BEHG) wird separat gerechnet.
 - **Faktor-Zuordnungen** (`factor_assignment`) fehlen noch bewusst: Sie hängen an den Faktor-Codes aus AP4 (`<activity_type>.<boundary>`) und kommen mit AP5.
