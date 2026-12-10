@@ -40,12 +40,14 @@
 | 2026-12-10 | Faktor-Hauptquelle | UBA-Liste „Emissionsfaktoren für die THG-Bilanzierung von Organisationen“ (CC0), v1.1 für 2023, v2.1 ab 2024; Originaldateien mit Prüfsumme im Repo |
 | 2026-12-10 | Treibhauspotenziale | Gase einzeln speichern (CO2, CH4, N2O), Rechenkern rechnet mit AR6; nur-CO2e-Werte (z. B. DESNZ) werden als AR5 gekennzeichnet übernommen |
 | 2026-12-10 | Faktor-Prüfung | Plausibilitätsprüfung Einzelgase gegen CO2e der Quelle (±1,5 %); bei Widerspruch nur CO2e der Quelle, mit Vermerk |
+| 2026-12-10 | Material- und Abfallfaktoren | DESNZ 2026 (UK, OGL) jetzt, als UK-Werte gekennzeichnet; ProBas (DE) später als neue Version unter denselben Faktor-Codes |
+| 2026-12-10 | BAFA-Faktoren | Nur im Maßnahmen-Rechner (förderrelevante CO2-Einsparung nach EEW), nie in der Bilanz; eigener Satz mit `purpose = funding` |
 
 ## Offene Punkte
 
 | Nr. | Frage | Wann zu klären | Auswirkung |
 | --- | --- | --- | --- |
-| O-10 | Kostenlose Faktoren für Lacke und gefährliche Abfälle (ProBas?) | AP4-Nachtrag | Scope 3 Kat. 1 und 5 unvollständig |
+| O-10 | Kostenlose Faktoren für Lacke und gefährliche Abfälle (ProBas; BAFA-Ressourcentabelle hätte Lack, ist aber nur Förderwert) | ProBas-Nachtrag | Scope 3 Kat. 1 und 5 unvollständig |
 | O-11 | Residualmix für marktbasierten Strom ohne Nachweis (AIB, nicht in freigegebener Quellenliste) | AP5 | Scope 2 marktbasiert |
 | O-12 | Flugreisen mit oder ohne Nicht-CO2-Effekte (RFI) | AP5 | Scope 3 Kat. 6 |
 
