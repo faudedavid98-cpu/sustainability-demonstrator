@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { de } from './de';
 import { en } from './en';
+import { DATA_LABELS } from './dataLabels';
 import { translate } from './translate';
 
 describe('translate', () => {
@@ -15,11 +16,15 @@ describe('translate', () => {
   });
 
   it('fills placeholders', () => {
-    expect(translate('de', 'placeholder.area', { n: 2 })).toBe('Bereich 2');
-    expect(translate('en', 'placeholder.area', { n: 2 })).toBe('Area 2');
+    expect(translate('de', 'kpi.total', { year: 2026 })).toBe('Gesamt 2026');
+    expect(translate('en', 'kpi.total', { year: 2026 })).toBe('Total 2026');
   });
 
   it('keeps unknown placeholders', () => {
-    expect(translate('en', 'placeholder.area')).toBe('Area {n}');
+    expect(translate('en', 'kpi.total')).toBe('Total {year}');
+  });
+
+  it('has the same data labels in all languages', () => {
+    expect(Object.keys(DATA_LABELS.en).sort()).toEqual(Object.keys(DATA_LABELS.de).sort());
   });
 });

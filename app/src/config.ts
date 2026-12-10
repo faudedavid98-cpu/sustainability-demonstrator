@@ -8,6 +8,10 @@ export const kioskConfig = {
   fpsToggleTaps: 5,
   /** Max time between those taps in milliseconds. */
   fpsToggleWindowMs: 2_000,
+  /** Taps in the bottom-right corner that switch the presenter mode on and off (decision AP2). */
+  presenterToggleTaps: 3,
+  /** Max time between those taps in milliseconds. */
+  presenterToggleWindowMs: 1_500,
   /** Device pixel ratio range for the 3D canvas. Upper bound limits 4K GPU load. */
   canvasDpr: [1, 1.5] as [number, number],
 } as const;

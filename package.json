@@ -22,7 +22,8 @@
     "test:scene": "node --test \"tools/scene/*.test.mjs\"",
     "test:watch": "vitest",
     "scene:template": "node tools/scene/build-plant.mjs",
-    "scene:check": "node tools/scene/check-plant.mjs"
+    "scene:check": "node tools/scene/check-plant.mjs",
+    "export:app-data": "node db/tools/export-app-data.mjs data/demo/musterwerk-metall.sqlite"
   },
   "devDependencies": {
     "@gltf-transform/core": "^4.5.1",

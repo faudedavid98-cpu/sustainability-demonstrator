@@ -6,6 +6,13 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import plantUrl from '../../../assets/3d/plant.glb?url';
 import manifest from '../../../assets/3d/plant.manifest.json';
 import { kioskConfig } from '../config';
+import { LabelProjector, type LabelAnchor } from './LabelProjector';
+
+/** Label anchor points of all scene objects (manifest, AP7). */
+export const SCENE_ANCHORS: LabelAnchor[] = Object.entries(manifest.anchors).map(([name, a]) => ({
+  name,
+  position: a.label as [number, number, number],
+}));
 
 /**
  * The generated plant model (AP7, tools/scene/build-plant.mjs).
@@ -37,7 +44,7 @@ function Plant({ idleSpin }: { idleSpin: boolean }) {
   );
 }
 
-export function PlantScene({ idleSpin = false }: { idleSpin?: boolean }) {
+export function PlantScene({ idleSpin = false, labelElements }: { idleSpin?: boolean; labelElements?: Map<string, HTMLElement> }) {
   const cam = manifest.defaultCamera;
   const target = useMemo(() => cam.target as [number, number, number], [cam]);
   return (
@@ -67,6 +74,7 @@ export function PlantScene({ idleSpin = false }: { idleSpin?: boolean }) {
       <Suspense fallback={null}>
         <Plant idleSpin={idleSpin} />
       </Suspense>
+      {labelElements && <LabelProjector anchors={SCENE_ANCHORS} elements={labelElements} />}
     </Canvas>
   );
 }

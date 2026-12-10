@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { DataProvider } from './data/DataContext';
 import { LanguageProvider } from './i18n/LanguageContext';
 import '@fontsource-variable/inter';
 import './styles.css';
@@ -13,7 +14,9 @@ if (!rootElement) {
 createRoot(rootElement).render(
   <StrictMode>
     <LanguageProvider>
-      <App />
+      <DataProvider>
+        <App />
+      </DataProvider>
     </LanguageProvider>
   </StrictMode>,
 );
