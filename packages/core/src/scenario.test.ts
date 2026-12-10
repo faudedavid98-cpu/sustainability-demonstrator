@@ -49,7 +49,8 @@ const measures: Measure[] = [
   { id: 1, nameKey: 'measure.furnace', sourceCode: 'furnace', startYear: 2026, capexEur: 100, opexEurPerYear: 5, lifetimeYears: 10, implemented: false, effects: [{ streamCode: 'gas_furnace', change: { kind: 'relative', pct: -50 } }] },
   { id: 2, nameKey: 'measure.more_power', sourceCode: 'machining', startYear: 2027, capexEur: 0, opexEurPerYear: 0, lifetimeYears: 1, implemented: false, effects: [{ streamCode: 'el_grid', change: { kind: 'absolute', quantity: 0.1, unitCode: 'MWh' }, sourceCode: 'machining' }] },
   { id: 3, nameKey: 'measure.green_steel', sourceCode: 'steel', startYear: 2026, capexEur: 0, opexEurPerYear: 50, lifetimeYears: 1, implemented: false, effects: [{ streamCode: 'purchase_steel', change: { kind: 'supplier_share', supplierRef: 'supplier.green', share: 0.6 } }] },
-  { id: 4, nameKey: 'measure.done', sourceCode: 'pv', startYear: 2024, capexEur: 999, opexEurPerYear: 0, lifetimeYears: 20, implemented: true, effects: [] },
+  { id: 4, nameKey: 'measure.done', sourceCode: 'heating', startYear: 2024, capexEur: 999, opexEurPerYear: 7, lifetimeYears: 20, implemented: true, effects: [{ streamCode: 'gas_heating', change: { kind: 'absolute', quantity: -200, unitCode: 'kWh' } }] },
+  { id: 6, nameKey: 'measure.green', sourceCode: 'electricity', startYear: 2025, capexEur: 0, opexEurPerYear: 3, lifetimeYears: 1, implemented: true, effects: [{ streamCode: 'el_grid', change: { kind: 'market_factor', withKgPerKwh: 0.1, withoutKgPerKwh: 0.5 } }] },
   { id: 5, nameKey: 'measure.off', sourceCode: 'furnace', startYear: 2026, capexEur: 1, opexEurPerYear: 0, lifetimeYears: 1, implemented: false, effects: [{ streamCode: 'gas_heating', change: { kind: 'relative', pct: -100 } }] },
 ];
 
@@ -67,7 +68,7 @@ function scenarioInput(over: Partial<ScenarioInput['settings']> = {}): ScenarioI
     ],
     measures,
     endYear: 2027,
-    settings: { enabledMeasureIds: [1, 2, 3], carbonPriceEurPerT: 100, gridLocationKgPerKwhEnd: null, internalCarbonPriceEurPerT: null, ...over },
+    settings: { enabledMeasureIds: [1, 2, 3, 4, 6], carbonPriceEurPerT: 100, gridLocationKgPerKwhEnd: null, internalCarbonPriceEurPerT: null, ...over },
     fundingFactors,
     fundingConversions: [{ activityType: 'natural_gas', fromUnit: 'kWh', kwhHiPerUnit: 0.903, sourceRef: 'EBeV 2030' }],
   };
@@ -109,10 +110,28 @@ describe('calculateScenario', () => {
     expect(m.co2eKg.scope3).toBeCloseTo(4 * 500 - 4 * 2000, 9);
   });
 
-  it('ignores switched-off and implemented measures', () => {
+  it('ignores switched-off planned measures', () => {
     expect(out.measures.find((x) => x.measureId === 5)!.enabled).toBe(false);
-    expect(out.measures.find((x) => x.measureId === 4)!.lines).toEqual([]);
     expect(y2027.activeMeasureIds).not.toContain(5);
+  });
+
+  it('implemented measures stay in the actuals but show their saving in the calculator', () => {
+    expect(y2026.removedMeasureIds).toEqual([]);
+    const m4 = out.measures.find((x) => x.measureId === 4)!;
+    expect(m4.co2eKg.scope1).toBeCloseTo(-200 * GAS, 9);
+    expect(m4.evaluationYear).toBe(2026);
+  });
+
+  it('switching an implemented measure off takes its change out ("what if we had not done it?")', () => {
+    const off = calculateScenario(scenarioInput({ enabledMeasureIds: [1, 2, 3] }));
+    const off26 = off.years.find((y) => y.year === 2026)!;
+    expect(off26.removedMeasureIds).toEqual([4, 6]);
+    expect(off26.totals.scope1 - y2026.totals.scope1).toBeCloseTo(200 * GAS, 9);
+    // market factor: 150 kWh × (0.5 − 0.1)
+    expect(off26.totals.scope2Market - y2026.totals.scope2Market).toBeCloseTo(150 * 0.4, 9);
+    expect(off26.totals.scope2Location).toBeCloseTo(y2026.totals.scope2Location, 9);
+    expect(off26.costs!.opexEur - y2026.costs!.opexEur).toBeCloseTo(-10, 9);
+    expect(off.years.find((y) => y.year === 2025)!.totals).toEqual(out.years.find((y) => y.year === 2025)!.totals);
   });
 
   it('prices energy and carbon: fuel × price, combustion CO2e × carbon price, opex', () => {
@@ -173,7 +192,7 @@ describe('grid assumption and carbon price', () => {
 });
 
 describe('scenario derivations (info button)', () => {
-  const out = calculateScenario(scenarioInput({ gridLocationKgPerKwhEnd: 0.2 }));
+  const out = calculateScenario(scenarioInput({ gridLocationKgPerKwhEnd: 0.2, enabledMeasureIds: [1, 2, 3] }));
 
   it('a scenario year is the reference year plus measures plus grid assumption, without remainder', () => {
     for (const scopes of [[1, 2], [3], [1, 2, 3]] as (1 | 2 | 3)[][]) {
@@ -183,6 +202,9 @@ describe('scenario derivations (info button)', () => {
     }
     const market = explainScenarioYear(out, 2027, [2], 'market');
     expect(sumChildren(market)).toBeCloseTo(market.value, 9);
+    const without = explainScenarioYear(out, 2027, [1, 2, 3]).children.find((c) => c.id === 'without:4')!;
+    expect(without.value).toBeCloseTo(200 * GAS + 200 * 0.03, 9);
+    expect(renderScenarioExplanation(without, 'de')[0]).toMatch(/^Ohne: /);
   });
 
   it('measure nodes unfold to Δ quantity × factor lines', () => {

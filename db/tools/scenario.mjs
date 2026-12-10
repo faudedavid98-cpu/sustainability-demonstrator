@@ -50,12 +50,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       `Ziel ${tg.nameKey}: Basis ${tg.baseYear} ${t(tg.baseKg)} t, Ziel ${tg.targetYear} ${t(tg.targetKg)} t, Szenario ${t(tg.valueAtTargetYearKg ?? 0)} t (${tg.reductionAchievedPct?.toFixed(1)} %), Lücke ${t(tg.gapKg ?? 0)} t, erreicht: ${tg.reached ? 'ja' : 'nein'}`,
     );
   }
-  console.log('\nMaßnahme                         an  ab    S1+2 t/a  S3 t/a   Kosten Δ €/a  Amort. J.  €/t CO2e  BAFA t CO2');
+  console.log('\nMaßnahme (U = umgesetzt)          an  ab    S1+2 t/a  S3 t/a   Kosten Δ €/a  Amort. J.  €/t CO2e  BAFA t CO2');
   for (const m of out.measures) {
-    if (m.implemented) continue;
     const s12 = m.co2eKg.scope1 + m.co2eKg.scope2Location;
     console.log(
-      `${m.nameKey.padEnd(32)} ${m.enabled ? 'x ' : '  '} ${m.startYear}  ${t(s12).padStart(8)} ${t(m.co2eKg.scope3).padStart(7)} ${eur(m.annualCostDeltaEur).padStart(13)} ${(m.paybackYears?.toFixed(1) ?? '–').padStart(9)} ${eur(m.abatementCostEurPerT).padStart(9)} ${(m.fundingCo2SavingKg === null ? '–' : t(m.fundingCo2SavingKg)).padStart(10)}`,
+      `${m.nameKey.padEnd(32)} ${m.enabled ? 'x ' : '  '}${m.implemented ? 'U' : ' '}${m.startYear}  ${t(s12).padStart(8)} ${t(m.co2eKg.scope3).padStart(7)} ${eur(m.annualCostDeltaEur).padStart(13)} ${(m.paybackYears?.toFixed(1) ?? '–').padStart(9)} ${eur(m.abatementCostEurPerT).padStart(9)} ${(m.fundingCo2SavingKg === null ? '–' : t(m.fundingCo2SavingKg)).padStart(10)}`,
     );
   }
   if (out.issues.length) console.log('\nHinweise:', out.issues.map((i) => `${i.code}${i.measureId ? ` (M${i.measureId})` : ''}`).join(', '));

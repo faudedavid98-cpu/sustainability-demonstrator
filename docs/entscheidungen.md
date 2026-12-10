@@ -55,16 +55,16 @@
 | 2026-12-10 | Szenario-Methode (AP18) | Szenario-Jahr = Ist-Jahr 2026 aus dem Rechenkern + Änderung je Maßnahme (Menge × Faktor des Ist-Jahres) + gekennzeichnete Annahmen; alles andere bleibt auf Stand 2026; jede Zahl mit Rechenweg |
 | 2026-12-10 | Maßnahmen-Format (AP18) | Einheitliche Effekte je Datenstrom: relativ (%), absolut (Menge/Jahr) oder Lieferantenanteil; laufende Kosten ohne Energie und CO2-Preis, die folgen aus den Effekten |
 | 2026-12-10 | Hybrid-Härteofen Demo (AP18) | Strombedarf von 5,2 auf 3,4 GWh korrigiert (60 % des Ofengases, Wirkungsgrad Gas 55 %, elektrisch 90 %) |
+| 2026-12-10 | Strommix im Szenario (O-14) | Standortbasierter Netzstrom-Faktor bleibt 2027–2030 konstant (Wert 2026); im Präsentationsmodus zeigt ein Regler einen sinkenden Faktor, klar als Annahme markiert |
+| 2026-12-10 | CO2-Preis-Regler (O-15) | Regler setzt den Markt-CO2-Preis auf Brennstoffe ab 2027 (2027 BEHG, ab 2028 ETS 2); interner Preis 150 €/t bleibt fest als Schattenpreis daneben |
+| 2026-12-10 | Schaltbare Maßnahmen (O-16) | Geplante und umgesetzte Maßnahmen sind schaltbar; eine umgesetzte ausschalten zeigt „Was wäre ohne?“ ab 2027 |
+| 2026-12-10 | Ziel-Lücke Scope 1+2 (O-17) | Lücke von Plan 2030 ehrlich zeigen; drei schaltbare Zusatzmaßnahmen (Szenario „Plan 2030 plus“) schließen sie live |
+| 2026-12-10 | Heizwerte (O-13) | Standardwerte der EBeV 2030, Anlage 2, Teil 4 (Diesel, Benzin, Flüssiggas, Erdgas Hi/Hs 0,903) für BAFA-Umrechnung und Energie-Kennzahl VS B3 |
 
 ## Offene Punkte
 
 | Nr. | Frage | Wann zu klären | Auswirkung |
 | --- | --- | --- | --- |
 | O-10 | Kostenlose Faktoren für Lacke und gefährliche Abfälle (ProBas; BAFA-Ressourcentabelle hätte Lack, ist aber nur Förderwert) | ProBas-Nachtrag | Scope 3 Kat. 1 und 5 unvollständig |
-| O-13 | Heizwerte (kWh je Liter/kg) für Diesel, Benzin, Flüssiggas aus freier Quelle, für die Energie-Kennzahl VS B3. Vorschlag: EBeV 2030 Anlage 2 Teil 4 (amtlich, kostenlos), im Maßnahmen-Rechner schon genutzt | AP18 (Karte gestellt) | Gesamtenergieverbrauch nur für Strom und Gas |
-| O-14 | Netzstrom-Faktor 2027–2030: konstant oder sinkend (Empfehlung: konstant, Regler als Annahme) | AP18 (Karte gestellt) | Zielerreichung Scope 1+2 hängt stark davon ab |
-| O-15 | CO2-Preis-Regler: Marktpreis ab 2027 oder interner Preis (Empfehlung: Marktpreis) | AP18 (Karte gestellt) | Kosten und Amortisation im Präsentationsmodus |
-| O-16 | Schaltbare Maßnahmen: nur geplante oder auch umgesetzte (Empfehlung: nur geplante) | AP18 (Karte gestellt) | Umfang Szenarien-Bildschirm |
-| O-17 | Umgang mit der Lücke beim Scope-1+2-Ziel (Plan 2030: −9 % statt −42 %); Empfehlung: Lücke zeigen plus schaltbare Zusatzmaßnahmen | AP18 (Karte gestellt) | Botschaft der Demo |
 
 Ist ein Punkt geklärt, wandert er als Entscheidung in die Tabelle oben.

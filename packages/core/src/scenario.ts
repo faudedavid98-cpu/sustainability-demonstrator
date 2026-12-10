@@ -30,7 +30,9 @@ export type MeasureChange =
   /** Fixed quantity per year in `unitCode` (converted to the stream unit), e.g. -180000 kWh. */
   | { kind: 'absolute'; quantity: number; unitCode: string }
   /** Raise the share of one supplier to `share` (0..1); the quantity moves away from the other suppliers. */
-  | { kind: 'supplier_share'; supplierRef: string; share: number };
+  | { kind: 'supplier_share'; supplierRef: string; share: number }
+  /** Market-based factor of the grid electricity with and without the measure (e.g. green power contract). */
+  | { kind: 'market_factor'; withKgPerKwh: number; withoutKgPerKwh: number };
 
 export interface MeasureEffect {
   /** Data stream code, e.g. 'gas_furnace' or 'el_grid_import'. */
@@ -52,7 +54,11 @@ export interface Measure {
   /** Running costs per year WITHOUT energy and CO2 costs (those follow from the effects); negative = saving. */
   opexEurPerYear: number;
   lifetimeYears: number;
-  /** Implemented measures are already contained in the actual figures. */
+  /**
+   * Implemented measures are already contained in the actual figures. Their effects
+   * describe what they changed; switching one off ("what if we had not done it?")
+   * removes that change from the projected years.
+   */
   implemented: boolean;
   effects: MeasureEffect[];
 }
@@ -78,7 +84,7 @@ export interface YearTotals {
 }
 
 export interface ScenarioSettings {
-  /** Planned measures that are switched on. Implemented measures are always in the actuals. */
+  /** Measures that are switched on. A planned measure adds its change, an implemented one that is off removes it. */
   enabledMeasureIds: number[];
   /** Market carbon price on fuels from the year after the reference year (€/t); null = price table. */
   carbonPriceEurPerT: number | null;
@@ -195,6 +201,8 @@ export interface ScenarioYear {
   /** Δ of the grid assumption contained in totals.scope2Location (kg). */
   gridAssumptionKg: number;
   activeMeasureIds: number[];
+  /** Implemented measures switched off: their change is taken out ("what if we had not done it?"). */
+  removedMeasureIds: number[];
   /** Real costs; only for projected years and the reference year. */
   costs: { energyEur: number; carbonEur: number; opexEur: number; capexEur: number; shadowEur: number; carbonPriceEurPerT: number } | null;
 }
@@ -258,7 +266,6 @@ class Reference {
   private readonly streamByCode: Map<string, CalculationInput['streams'][number]>;
   private readonly firstGas: Map<string, string>;
   readonly sourceIdByCode: Map<string, number>;
-  private readonly parents: Set<number>;
 
   readonly input: CalculationInput;
   readonly output: CalculationOutput;
@@ -271,7 +278,6 @@ class Reference {
     this.streamByCode = new Map(input.streams.map((s) => [s.code, s]));
     this.firstGas = new Map(output.factors.map((f) => [f.key, f.gases[0]?.key ?? '']));
     this.sourceIdByCode = new Map(input.sources.map((s) => [s.code, s.id]));
-    this.parents = new Set(input.streams.map((s) => s.partOfStreamId).filter((id): id is number => id !== null));
   }
 
   stream(code: string) {
@@ -280,8 +286,8 @@ class Reference {
 
   /** Emission buckets that belong to a stream: its own, or its share if it is a sub-meter. */
   private buckets(streamId: number): EmissionBucket[] {
-    const parent = this.parents.has(streamId);
-    return this.output.emissions.filter((b) => b.allocationStreamId === streamId || (b.streamId === streamId && (parent || b.allocationStreamId === null)));
+    // metered stream itself (incl. shares given to sub-meters and remainder), or a sub-meter's share
+    return this.output.emissions.filter((b) => b.streamId === streamId || b.allocationStreamId === streamId);
   }
 
   /** Groups per category × method × factor with quantity (stream unit) and CO2e. */
@@ -449,6 +455,27 @@ function deltaLines(ref: Reference, m: Measure, issues: ScenarioIssue[]): { line
         qty = c.quantity * f;
       }
       parts.push({ qty, groups: averageGroups(groups), supplierRef: null });
+    } else if (c.kind === 'market_factor') {
+      const qty = ref.quantity(stream.id);
+      const g = groups.find((x) => x.scope === 2 && x.scope2Method === 'market');
+      const perUnit = c.withKgPerKwh - c.withoutKgPerKwh;
+      lines.push({
+        measureId: m.id,
+        streamCode: stream.code,
+        sourceId,
+        supplierRef: null,
+        categoryCode: g?.categoryCode ?? 's2_electricity',
+        scope: 2,
+        scope2Method: 'market',
+        quantity: qty,
+        unit: stream.unitCode,
+        co2ePerUnit: perUnit,
+        co2eKg: qty * perUnit,
+        factorKey: 'market_factor',
+        provenance: null,
+        noteKey: note,
+      });
+      continue;
     } else {
       const total = ref.rawQuantity(stream.id, undefined);
       const current = ref.rawQuantity(stream.id, c.supplierRef);
@@ -554,11 +581,7 @@ export function calculateScenario(si: ScenarioInput): ScenarioOutput {
   const measureResults: MeasureResult[] = [];
   const linesById = new Map<number, ReturnType<typeof deltaLines>>();
   for (const m of [...si.measures].sort((a, b) => a.startYear - b.startYear || a.id - b.id)) {
-    if (m.implemented) {
-      measureResults.push(emptyResult(m, false));
-      continue;
-    }
-    if (m.startYear <= refYear) issues.push({ code: 'measure_starts_before_projection', measureId: m.id, params: { startYear: m.startYear, referenceYear: refYear } });
+    if (!m.implemented && m.startYear <= refYear) issues.push({ code: 'measure_starts_before_projection', measureId: m.id, params: { startYear: m.startYear, referenceYear: refYear } });
     const d = deltaLines(ref, m, issues);
     linesById.set(m.id, d);
     const evalYear = Math.max(m.startYear, refYear + 1);
@@ -575,6 +598,7 @@ export function calculateScenario(si: ScenarioInput): ScenarioOutput {
       totals: a,
       gridAssumptionKg: 0,
       activeMeasureIds: [],
+      removedMeasureIds: [],
       costs:
         a.year === refYear
           ? {
@@ -591,28 +615,31 @@ export function calculateScenario(si: ScenarioInput): ScenarioOutput {
   for (let y = refYear + 1; y <= si.endYear; y++) {
     const ratio = gridRatio(y);
     const active = si.measures.filter((m) => !m.implemented && enabled.has(m.id) && m.startYear <= y).map((m) => m.id).sort((a, b) => a - b);
+    const removed = si.measures.filter((m) => m.implemented && !enabled.has(m.id)).map((m) => m.id).sort((a, b) => a - b);
     const t = { year: y, scope1: refTotals.scope1, scope2Location: refTotals.scope2Location, scope2Market: refTotals.scope2Market, scope3: refTotals.scope3 };
     let gridKg = refGridLocationKg * (ratio - 1);
     let energy = refCosts.energy;
     let carbonT = refCosts.carbonT;
     let opex = 0;
     let capex = 0;
-    for (const id of active) {
+    for (const id of [...active, ...removed]) {
       const d = linesById.get(id);
       const m = si.measures.find((x) => x.id === id)!;
-      opex += m.opexEurPerYear;
-      if (m.startYear === y) capex += m.capexEur;
+      const sign = m.implemented ? -1 : 1; // an implemented measure that is off: take its change out
+      opex += sign * m.opexEurPerYear;
+      if (!m.implemented && m.startYear === y) capex += m.capexEur;
       if (!d) continue;
       for (const l of d.lines) {
-        if (l.scope === 1) t.scope1 += l.co2eKg;
-        else if (l.scope === 3) t.scope3 += l.co2eKg;
+        const kg = sign * l.co2eKg;
+        if (l.scope === 1) t.scope1 += kg;
+        else if (l.scope === 3) t.scope3 += kg;
         else if (l.scope2Method === 'location') {
-          t.scope2Location += l.co2eKg;
-          if (ref.isGridLocation(l.scope, l.scope2Method, l.streamCode)) gridKg += l.co2eKg * (ratio - 1);
-        } else t.scope2Market += l.co2eKg;
-        if (COMBUSTION_CATEGORIES.has(l.categoryCode)) carbonT += l.co2eKg / 1000;
+          t.scope2Location += kg;
+          if (ref.isGridLocation(l.scope, l.scope2Method, l.streamCode)) gridKg += kg * (ratio - 1);
+        } else t.scope2Market += kg;
+        if (COMBUSTION_CATEGORIES.has(l.categoryCode)) carbonT += kg / 1000;
       }
-      for (const c of d.costLines) energy += c.amountEur;
+      for (const c of d.costLines) energy += sign * c.amountEur;
     }
     t.scope2Location += gridKg;
     const shadow = ((t.scope1 + (targetMethod === 'location' ? t.scope2Location : t.scope2Market) + t.scope3) / 1000) * internalPrice;
@@ -622,6 +649,7 @@ export function calculateScenario(si: ScenarioInput): ScenarioOutput {
       totals: t,
       gridAssumptionKg: gridKg,
       activeMeasureIds: active,
+      removedMeasureIds: removed,
       costs: { energyEur: energy, carbonEur: carbonT * carbonPrice(y), opexEur: opex, capexEur: capex, shadowEur: shadow, carbonPriceEurPerT: carbonPrice(y) },
     });
   }

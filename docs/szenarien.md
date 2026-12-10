@@ -30,7 +30,11 @@ node db/tools/scenario.mjs data/demo/musterwerk-metall.sqlite [--scenario 2] [--
 | `absolute` | feste Menge pro Jahr, Einheit wird umgerechnet |
 | `supplier_share` | Anteil eines Lieferanten erhöhen (z. B. CO2-armer Stahl 60 %); die Menge wandert von den übrigen Lieferanten, bewertet mit deren Faktoren |
 
-`opex_delta_eur_per_year` heißt jetzt: laufende Kosten **ohne** Energie und CO2-Preis (z. B. Wartung, Mehrpreis Ökostrom). Energie- und CO2-Kosten folgen aus den Effekten. Umgesetzte Maßnahmen (`implemented: true`) stecken schon in den Ist-Zahlen und werden nicht noch einmal gerechnet.
+| `market_factor` | marktbasierter Stromfaktor mit und ohne Maßnahme (Ökostrom-Vertrag) |
+
+`opex_delta_eur_per_year` heißt jetzt: laufende Kosten **ohne** Energie und CO2-Preis (z. B. Wartung, Mehrpreis Ökostrom). Energie- und CO2-Kosten folgen aus den Effekten.
+
+**Umgesetzte Maßnahmen** (`implemented: true`) stecken schon in den Ist-Zahlen. Ihre Effekte beschreiben, was sie verändert haben. Eingeschaltet (Standard) ändert sich nichts; ausgeschaltet nimmt der Rechner ihre Wirkung ab 2027 wieder heraus („Was wäre ohne?“, Entscheidung 2026-12-10). Der Maßnahmen-Rechner zeigt auch für sie Einsparung, Amortisation und Vermeidungskosten.
 
 ## Maßnahmen-Rechner
 
@@ -53,11 +57,22 @@ Heizwerte für die BAFA-Umrechnung: EBeV 2030, Anlage 2, Teil 4 (Erdgas Hi/Hs 0,
 - Leistungspreis (Spitzenlast) wird nicht fortgeschrieben (Hinweis `capacity_price_not_projected`).
 - Maßnahmen wirken ab ihrem Startjahr mit vollem Jahreseffekt.
 
-## Demo-Ergebnis Plan 2030 (Strommix konstant)
+## Demo-Szenarien
+
+| Nr. | Szenario | Maßnahmen |
+| --- | --- | --- |
+| 1 | Umgesetzte Maßnahmen | 1–5 |
+| 2 | Plan 2030 | 1–10 |
+| 3 | Plan 2030 plus Zusatzmaßnahmen | 1–13: zusätzlich Effizienzpaket Antriebe (−700 MWh), Rekuperatorbrenner Härteofen (−1,2 GWh Gas), Solarpark 5 MWp mit Direktleitung und 5-MWh-Speicher |
+
+Entscheidung 2026-12-10: Die Demo zeigt die Lücke von Plan 2030 ehrlich, der Moderator schließt sie live mit den Zusatzmaßnahmen.
+
+## Demo-Ergebnis (Strommix konstant)
 
 | | Basis 2023 | Ziel 2030 | Szenario 2030 | Ergebnis |
 | --- | --- | --- | --- | --- |
 | Scope 1+2 (standortbasiert) | 5.627 t | 3.264 t (−42 %) | 5.099 t (−9 %) | verfehlt, Lücke 1.836 t |
 | Scope 3 | 41.195 t | 30.896 t (−25 %) | 26.853 t (−35 %) | erreicht |
+| Scope 1+2 mit Szenario 3 | 5.627 t | 3.264 t | 3.224 t (−43 %) | knapp erreicht |
 
 Hauptgrund für die Lücke: Der Hybrid-Härteofen ersetzt Gas (0,18 kg/kWh) durch Netzstrom (0,37 kg/kWh) und erhöht Scope 1+2 mit heutigem Strommix um rund 220 t pro Jahr. Sinkt der Netzstrom-Faktor bis 2030 auf 0,20 kg/kWh, ist das Ziel knapp erreicht (−44 %); bei 0,25 kg/kWh bleibt es bei −34 %.

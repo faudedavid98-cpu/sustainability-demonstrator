@@ -77,6 +77,22 @@ export function explainScenarioYear(out: ScenarioOutput, year: number, scopes: (
       }),
     );
   }
+  for (const id of y.removedMeasureIds) {
+    const m = out.measures.find((x) => x.measureId === id)!;
+    const lines = m.lines.filter((l) => inScopes(l, scopes, method)).map((l) => ({ ...l, quantity: -l.quantity, co2eKg: -l.co2eKg }));
+    if (lines.length === 0) continue;
+    children.push(
+      node({
+        id: `without:${id}`,
+        kind: 'measure',
+        labelKey: m.nameKey,
+        value: lines.reduce((s, l) => s + l.co2eKg, 0),
+        unit: 'kg CO2e',
+        params: { removed: 1 },
+        children: lines.map((l, i) => node({ id: `without:${id}/line:${i}`, kind: 'delta_line', labelKey: `ghg.${l.categoryCode}`, value: l.co2eKg, unit: 'kg CO2e', line: l })),
+      }),
+    );
+  }
   if (y.gridAssumptionKg !== 0 && scopes.includes(2) && method === 'location') {
     const ratio = gridRatioFor(out, year);
     children.push(
@@ -182,6 +198,8 @@ const T = {
     opex: 'laufende Kosten ohne Energie',
     years: 'Jahre',
     sumOf: 'Summe aus',
+    without: 'Ohne',
+    marketFactor: 'marktbasierter Faktor mit minus ohne Maßnahme',
   },
   en: {
     year: 'Year',
@@ -201,6 +219,8 @@ const T = {
     opex: 'running costs without energy',
     years: 'years',
     sumOf: 'Sum of',
+    without: 'Without',
+    marketFactor: 'market-based factor with minus without the measure',
   },
 } as const;
 
@@ -222,6 +242,7 @@ export function renderScenarioExplanation(e: ScenarioExplanation, lang: Lang, la
       const l = e.line!;
       out.push(`${t.delta}: ${n(l.quantity, 0)} ${l.unit} × ${n(l.co2ePerUnit, 4)} kg CO2e/${l.unit} = ${fmt(e, lang)}`);
       const pv = l.provenance;
+      if (l.factorKey === 'market_factor') out.push(`  ${t.factor}: ${t.marketFactor}`);
       if (pv) out.push(`  ${t.factor}: ${pv.publisher ?? ''} ${pv.version ?? ''}${pv.validYear ? ` (${pv.validYear})` : ''}${pv.kind === 'adjusted' ? ` – ${pv.adjustment?.reason ?? ''}` : ''}`.trimEnd());
       if (l.noteKey) out.push(`  ${label(l.noteKey)}`);
       return out;
@@ -260,7 +281,7 @@ export function renderScenarioExplanation(e: ScenarioExplanation, lang: Lang, la
       out.push(`${label(e.labelKey)} ${p.year}: ${fmt(e, lang)} (${t.reference})`);
       return out;
     default:
-      out.push(`${label(e.labelKey)}${p.startYear ? ` (${t.measureFrom} ${p.startYear})` : ''}: ${fmt(e, lang)}`);
+      out.push(`${p.removed ? `${t.without}: ` : ''}${label(e.labelKey)}${p.startYear ? ` (${t.measureFrom} ${p.startYear})` : ''}: ${fmt(e, lang)}`);
       if (e.children.length > 0) {
         out.push(`${t.sumOf}:`);
         for (const c of e.children) out.push(`  ${label(c.labelKey)}: ${fmt(c, lang)}`);
