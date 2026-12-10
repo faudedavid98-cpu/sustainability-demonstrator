@@ -1327,3 +1327,108 @@ input[type='range'] {
 [data-level='scenario'] .content {
   padding-bottom: calc(var(--touch) + 3rem);
 }
+
+/* ---------- Idle tour (AP10) ---------- */
+[data-attract] .topbar > :not(.brand-logo),
+[data-attract] .content,
+[data-attract] .btn-back,
+[data-attract] .presenter-bar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.attract {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 4rem 3.5rem;
+  background: linear-gradient(to top, rgb(244 246 250 / 0.92) 0%, rgb(244 246 250 / 0.55) 28%, transparent 48%);
+  cursor: pointer;
+  touch-action: none;
+  animation: fade-in 600ms ease;
+}
+
+.attract-statement {
+  max-width: 78rem;
+  /* text appears once the camera has arrived and leaves before it moves on */
+  animation: attract-text var(--station-s) linear both;
+}
+
+.attract-main {
+  margin: 0;
+  font-size: 4.6rem;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.attract-sub {
+  margin: 1.2rem 0 0;
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.attract-dots {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 2.6rem;
+}
+
+.attract-dots span {
+  width: 3rem;
+  height: 0.45rem;
+  border-radius: 1rem;
+  background: rgb(22 47 130 / 0.18);
+  transition: background 400ms ease;
+}
+
+.attract-dots span.is-on {
+  background: var(--text);
+}
+
+.attract-touch {
+  position: absolute;
+  right: 4rem;
+  bottom: 3.5rem;
+  margin: 0;
+  padding: 1.2rem 2.4rem;
+  border-radius: 999px;
+  background: var(--text);
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 600;
+  animation: attract-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes attract-text {
+  0%,
+  22% {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  32%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-0.6rem);
+  }
+}
+
+@keyframes attract-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}

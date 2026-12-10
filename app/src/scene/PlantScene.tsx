@@ -1,12 +1,16 @@
-import { Suspense, useLayoutEffect, useMemo, useRef } from 'react';
-import { Canvas, useFrame, useLoader } from '@react-three/fiber';
-import type { Group, Mesh } from 'three';
+import { Suspense, useLayoutEffect, useMemo } from 'react';
+import { Canvas, useLoader } from '@react-three/fiber';
+import type { Mesh } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import plantUrl from '../../../assets/3d/plant.glb?url';
 import manifest from '../../../assets/3d/plant.manifest.json';
 import { kioskConfig } from '../config';
+import { CameraRig } from './CameraRig';
+import { OVERVIEW_POSE, type SceneFocus } from './focus';
 import { LabelProjector, type LabelAnchor } from './LabelProjector';
+import { RouteFlow } from './RouteFlow';
+import { useSceneEffects } from './useSceneEffects';
 
 /** Label anchor points of all scene objects (manifest, AP7). */
 export const SCENE_ANCHORS: LabelAnchor[] = Object.entries(manifest.anchors).map(([name, a]) => ({
@@ -19,9 +23,8 @@ export const SCENE_ANCHORS: LabelAnchor[] = Object.entries(manifest.anchors).map
  * Node names match `scene` in the demo data, so AP10 can look up objects
  * with `scene.getObjectByName('hardening_furnace')` for highlights and labels.
  */
-function Plant({ idleSpin }: { idleSpin: boolean }) {
+function Plant({ focus, year }: { focus: SceneFocus; year: number }) {
   const gltf = useLoader(GLTFLoader, plantUrl, (loader) => loader.setMeshoptDecoder(MeshoptDecoder));
-  const group = useRef<Group>(null);
 
   useLayoutEffect(() => {
     gltf.scene.traverse((o) => {
@@ -33,27 +36,46 @@ function Plant({ idleSpin }: { idleSpin: boolean }) {
     });
   }, [gltf]);
 
-  useFrame((_, delta) => {
-    if (idleSpin && group.current) group.current.rotation.y += delta * 0.03;
-  });
+  // route meshes carry the highlight of their route, other effects as in useSceneEffects
+  const highlights = useMemo(() => {
+    const map = new Map(focus.highlights);
+    for (const r of focus.activeRoutes) map.set(r, { level: 'soft', scope: 3 });
+    return map;
+  }, [focus]);
+  useSceneEffects(gltf.scene, { highlights, hiddenRoofs: focus.hiddenRoofs, year });
 
-  return (
-    <group ref={group}>
-      <primitive object={gltf.scene} />
-    </group>
-  );
+  return <primitive object={gltf.scene} />;
 }
 
-export function PlantScene({ idleSpin = false, labelElements }: { idleSpin?: boolean; labelElements?: Map<string, HTMLElement> }) {
+/**
+ * The 3D plant with camera, highlights, roofs and supply routes (AP10).
+ * `attractSince` (performance.now() of the start) runs the idle tour.
+ */
+export function PlantScene({
+  focus,
+  year,
+  attractSince,
+  labelElements,
+}: {
+  focus: SceneFocus;
+  year: number;
+  attractSince: number | null;
+  labelElements?: Map<string, HTMLElement>;
+}) {
   const cam = manifest.defaultCamera;
-  const target = useMemo(() => cam.target as [number, number, number], [cam]);
   return (
     <Canvas
       className="scene-canvas"
       dpr={kioskConfig.canvasDpr}
       shadows
       camera={{ position: cam.position as [number, number, number], fov: cam.fov, near: 0.5, far: 400 }}
-      onCreated={({ camera }) => camera.lookAt(...target)}
+      onCreated={({ camera, gl }) => {
+        camera.lookAt(...(OVERVIEW_POSE.target as [number, number, number]));
+        // roofs away: parts of the roof technology are cut off at roof height
+        gl.localClippingEnabled = true;
+        // development only: draw calls and triangles of the last frame for budget checks (docs/3d-szene.md)
+        if (import.meta.env.DEV) (window as unknown as { __glInfo?: unknown }).__glInfo = gl.info;
+      }}
       gl={{ antialias: true, powerPreference: 'high-performance' }}
     >
       <color attach="background" args={['#f4f6fa']} />
@@ -71,9 +93,11 @@ export function PlantScene({ idleSpin = false, labelElements }: { idleSpin?: boo
         shadow-camera-far={120}
         shadow-bias={-0.0005}
       />
+      <CameraRig pose={focus.pose} attractSince={attractSince} />
       <Suspense fallback={null}>
-        <Plant idleSpin={idleSpin} />
+        <Plant focus={focus} year={year} />
       </Suspense>
+      <RouteFlow activeRoutes={focus.activeRoutes} />
       {labelElements && <LabelProjector anchors={SCENE_ANCHORS} elements={labelElements} />}
     </Canvas>
   );

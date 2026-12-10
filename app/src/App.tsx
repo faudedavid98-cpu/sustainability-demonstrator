@@ -1,5 +1,7 @@
 import { useCallback, useMemo, useReducer, useRef, useState, type CSSProperties } from 'react';
 import type { Scope2Method } from '@sustainability/core';
+import { AttractOverlay } from './attract/AttractOverlay';
+import { attractStatements } from './attract/statements';
 import { kioskConfig, type PresentationMode } from './config';
 import { useData } from './data/DataContext';
 import { FpsMeter } from './kiosk/FpsMeter';
@@ -12,6 +14,7 @@ import type { ValueUnit } from './model/drill';
 import { initialNavState, navReducer } from './navigation/navStack';
 import { ScenarioView } from './scenario/ScenarioView';
 import { defaultScenarioState, runScenario, type ScenarioState } from './scenario/scenarioRun';
+import { focusFor } from './scene/focus';
 import { PlantScene } from './scene/PlantScene';
 import { Breadcrumb } from './ui/Breadcrumb';
 import { DrillPanel } from './ui/DrillPanel';
@@ -40,12 +43,26 @@ export function App() {
   const [scenarioState, setScenarioState] = useState<ScenarioState>(() => defaultScenarioState(data));
   const [highlightMeasureId, setHighlightMeasureId] = useState<number | null>(null);
   const labelElements = useRef(new Map<string, HTMLElement>()).current;
+  // Idle tour (AP10): start time of the tour, null while someone uses the kiosk. The kiosk starts in it (UX 2).
+  const [attractSince, setAttractSince] = useState<number | null>(() => performance.now());
 
   const scenario = useMemo(() => runScenario(data, scenarioState), [data, scenarioState]);
   const model = getModel(year, method)!;
   const top = nav.stack[nav.stack.length - 1];
   const onScenario = top?.id === SCENARIO_LEVEL;
   const current = top && !onScenario ? (model.nodes.get(top.id) ?? null) : null;
+
+  const focus = useMemo(
+    () => focusFor(model, onScenario ? null : current, window.innerWidth / Math.max(1, window.innerHeight)),
+    [model, current, onScenario],
+  );
+
+  // Key statements of the tour: latest year, default method and the default plan (decision AP10).
+  const statements = useMemo(() => {
+    const latest = getModel(lastYear, data.config.scope2TotalMethod);
+    const first = getModel(data.years[0]!, data.config.scope2TotalMethod);
+    return latest ? attractStatements(latest, first, runScenario(data, defaultScenarioState(data))) : [];
+  }, [data, getModel, lastYear]);
 
   const goHome = useCallback(() => dispatch({ type: 'home' }), []);
 
@@ -59,8 +76,11 @@ export function App() {
 
   // Visitor mode: back to the start after the idle time. Presenter mode stays (UX 2).
   useIdleTimer(kioskConfig.idleTimeoutSeconds * 1000, () => {
-    if (mode === 'visitor') resetAll();
+    if (mode !== 'visitor') return;
+    resetAll();
+    setAttractSince(performance.now());
   });
+  const exitAttract = useCallback(() => setAttractSince(null), []);
 
   const toggleFps = useCallback(() => setShowFps((v) => !v), []);
   const onFpsCorner = useCornerTaps(kioskConfig.fpsToggleTaps, kioskConfig.fpsToggleWindowMs, toggleFps);
@@ -73,6 +93,7 @@ export function App() {
       dispatch({ type: 'home' });
       setMode('visitor');
     } else {
+      setAttractSince(null);
       setMode('presenter');
     }
   }, [data, mode]);
@@ -132,10 +153,11 @@ export function App() {
           className="kiosk"
           data-mode={mode}
           data-level={onScenario ? 'scenario' : depth === 0 ? 'overview' : 'detail'}
+          data-attract={attractSince !== null ? 'on' : undefined}
           style={{ '--transition-ms': `${kioskConfig.transitionMs}ms` } as CSSProperties}
         >
-          <PlantScene labelElements={labelElements} />
-          <SceneLabels elements={labelElements} hidden={onScenario} />
+          <PlantScene focus={focus} year={year} attractSince={attractSince} labelElements={labelElements} />
+          <SceneLabels elements={labelElements} hidden={onScenario || attractSince !== null} />
 
           <header className="topbar">
             <div className="brand-logo">
@@ -213,6 +235,8 @@ export function App() {
               ‹ {t('nav.back')}
             </button>
           )}
+
+          {attractSince !== null && <AttractOverlay since={attractSince} statements={statements} onExit={exitAttract} />}
 
           {info && <InfoSheet target={info} onClose={() => setInfo(null)} />}
 

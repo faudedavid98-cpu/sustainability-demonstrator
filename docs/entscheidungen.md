@@ -69,6 +69,10 @@
 | 2026-12-10 | Daten in der App (AP9) | Die App liest einen Schnappschuss der Datenbank (`app/src/data/demo-data.json`, erzeugt mit `db/tools/export-app-data.mjs`) und rechnet Herleitungen und Szenarien selbst mit dem Rechenkern. Ein Test prüft, dass der Schnappschuss zur Datenbank passt. Direkter Datenbankzugriff kommt mit Echtdaten (Phase 3) |
 | 2026-12-10 | Kosten-Zuordnung (AP9) | Kosten einer Quelle zählen nur in ihrer eigenen Kategorie (z. B. Härteofen in Scope 1, nicht zusätzlich in Scope 3 Kat. 3), damit nichts doppelt zählt; PV-Einspeiseerlös erscheint in der Euro-Ansicht als eigene Zeile unter Gesamt |
 | 2026-12-10 | Werte an Anlagen (AP9) | Ein Wert an einer Anlage im 3D-Werk zählt alle Scopes dieser Anlage zusammen (inkl. Vorkette, z. B. Härteofen = Scope 1 + Scope 3 Kat. 3); die Aufteilung nach Scope zeigt der Drilldown (Davids Wahl) |
+| 2026-12-10 | Kernaussagen Ruhezustand (AP10) | Fünf Stationen mit live gerechneten Zahlen: Gesamtbilanz, Scope-3-Anteil, Anteil des Härteofens an Scope 1+2, Veränderung seit 2023, Ziel 2030 samt dem, was Plan 2030 bisher schafft (Lücke offen gezeigt, Davids Wahl). „PV deckt x % des Stroms“ entfällt, weil der App-Schnappschuss keine PV-Mengen enthält |
+| 2026-12-10 | Dächer (AP10) | Dächer fahren automatisch weg, sobald eine Anlage im Gebäude hervorgehoben ist (Anlage oder ganzer Scope); Dachtechnik geht mit (Klimageräte), Abluft wird auf Dachhöhe abgeschnitten. Kein eigener Schalter |
+| 2026-12-10 | Kamera neben dem Panel (AP10) | Ist das Panel offen, verschiebt die Kamera die Bildmitte in den freien linken Teil (View-Offset, 40 % der Breite) und blickt steil von Süden auf die Anlage; Beschriftungen hinter dem Panel oder unter der Kopfleiste werden ausgeblendet |
+| 2026-12-10 | Leerlauf (AP10) | Rücksprung in den Ruhezustand nach 90 s (Wert aus `app/src/config.ts`); der UX-Entwurf nannte 60 s |
 
 ## Offene Punkte
 
