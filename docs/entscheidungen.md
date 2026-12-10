@@ -42,6 +42,9 @@
 | 2026-12-10 | Faktor-Prüfung | Plausibilitätsprüfung Einzelgase gegen CO2e der Quelle (±1,5 %); bei Widerspruch nur CO2e der Quelle, mit Vermerk |
 | 2026-12-10 | Material- und Abfallfaktoren | DESNZ 2026 (UK, OGL) jetzt, als UK-Werte gekennzeichnet; ProBas (DE) später als neue Version unter denselben Faktor-Codes |
 | 2026-12-10 | BAFA-Faktoren | Nur im Maßnahmen-Rechner (förderrelevante CO2-Einsparung nach EEW), nie in der Bilanz; eigener Satz mit `purpose = funding` |
+| 2026-12-10 | Geschichte Demo-Daten | „Fortschritt mit Rückschlag“: Maßnahmen wirken (PV-Ausbau 2024, Ökostrom 2025, E-Autos, Wärmepumpe und Brenneroptimierung 2026), 2024 frisst ein Produktionsplus einen Teil der Einsparung |
+| 2026-12-10 | Klimaziel Musterwerk | Scope 1+2 minus 42 % und Scope 3 minus 25 % bis 2030, Basisjahr 2023 (Scope 1+2 orientiert am SBTi-Weg für KMU) |
+| 2026-12-10 | Zielpfad Scope 2 | Zielerreichung wird standortbasiert (physisch, ohne Ökostrom-Zertifikate) gemessen; marktbasiert wird weiterhin als Zusatzwert gezeigt (`config_value.target_scope2_method = location`) |
 
 ## Offene Punkte
 
