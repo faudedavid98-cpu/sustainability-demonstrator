@@ -9,6 +9,7 @@ import { applySchema, importSet, listSetFiles } from '../tools/import-factors.mj
 const factorsDir = new URL('../../data/factors/', import.meta.url);
 const readJson = (rel) => JSON.parse(readFileSync(new URL(rel, factorsDir), 'utf8'));
 const codes = readJson('codes.json').codes;
+const inventoryCodes = codes.filter((c) => (c.purpose ?? 'inventory') === 'inventory');
 
 // Activity types for which no free source is wired up yet (open point, see docs/entscheidungen.md).
 const KNOWN_GAPS = ['paint_purchased', 'waste_hazardous'];
@@ -106,7 +107,7 @@ test('every reporting year has a factor for every activity type, apart from the 
       return row.id;
     });
     const covered = new Set(db.prepare(`SELECT DISTINCT code FROM emission_factor WHERE factor_set_id IN (${ids.join(',')})`).all().map((r) => r.code));
-    const missing = codes.filter((c) => !covered.has(c.code)).map((c) => c.activity_type);
+    const missing = inventoryCodes.filter((c) => !covered.has(c.code)).map((c) => c.activity_type);
     assert.deepEqual([...new Set(missing)].sort(), KNOWN_GAPS, `${year}: coverage changed`);
     // a code must not come from two sets of the same year
     const dup = db.prepare(`SELECT code FROM emission_factor WHERE factor_set_id IN (${ids.join(',')})
@@ -122,4 +123,16 @@ test('refrigerant blends add up and use gases with an AR6 GWP', () => {
   const missing = db.prepare(`SELECT component FROM refrigerant_component
                               WHERE component NOT IN (SELECT gas FROM gwp_value WHERE gwp_set = 'AR6')`).all();
   assert.deepEqual(missing, []);
+});
+
+test('funding factors (BAFA) stay out of the inventory', () => {
+  const db = freshDb();
+  importAll(db);
+  const funding = db.prepare(`SELECT publisher, version FROM factor_set WHERE purpose = 'funding'`).all();
+  assert.ok(funding.some((s) => s.publisher === 'BAFA'), 'BAFA set is imported as funding');
+  const policy = db.prepare(`SELECT value_json v FROM config_value WHERE key = 'factor_sets_by_year'`).get().v;
+  for (const s of funding) assert.ok(!policy.includes(`"${s.publisher}","${s.version}"`), `${s.publisher} must not be used for the inventory`);
+  const leaked = db.prepare(`SELECT f.code FROM emission_factor f JOIN factor_set s ON s.id = f.factor_set_id
+                             WHERE s.purpose = 'inventory' AND f.code LIKE '%.funding_%'`).all();
+  assert.deepEqual(leaked, []);
 });

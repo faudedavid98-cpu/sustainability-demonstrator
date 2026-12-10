@@ -34,17 +34,21 @@ export function buildAll() {
 
 function buildSet(recipe, codes) {
   let factors;
+  if (recipe.raw_file) {
+    const actual = sha256(readFileSync(new URL(`raw/${recipe.raw_file}`, factorsDir)));
+    if (actual !== recipe.raw_sha256) {
+      throw new Error(`${recipe.raw_file}: checksum ${actual} does not match recipe (${recipe.raw_sha256})`);
+    }
+  }
   if (recipe.format === 'manual') {
+    // Values typed from a publication without a machine-readable table (e.g. BAFA PDF);
+    // source_ref names table and row, the original file is kept in raw/ for review.
     factors = recipe.factors.map((f) => row(recipe, codes, f.code, {
       gas: f.gas, gas_detail: f.gas_detail ?? null, value: f.value, unit: f.unit,
       valid_year: recipe.reference_year, source_ref: f.source_ref, note: f.note ?? null, gwp_basis: null,
     }));
   } else {
     const raw = readFileSync(new URL(`raw/${recipe.raw_file}`, factorsDir));
-    const actual = sha256(raw);
-    if (actual !== recipe.raw_sha256) {
-      throw new Error(`${recipe.raw_file}: checksum ${actual} does not match recipe (${recipe.raw_sha256})`);
-    }
     const mapping = readJson(`mappings/${recipe.mapping}.json`).factors;
     factors = recipe.format === 'uba_csv_zip' ? fromUba(recipe, codes, raw, mapping)
       : recipe.format === 'desnz_flat_xlsx' ? fromDesnz(recipe, codes, raw, mapping)
@@ -58,6 +62,9 @@ function buildSet(recipe, codes) {
 function row(recipe, codes, code, f) {
   const def = codes.get(code);
   if (!def) throw new Error(`${recipe.publisher} ${recipe.version}: unknown factor code ${code} (add it to codes.json first)`);
+  if ((def.purpose ?? 'inventory') !== recipe.purpose) {
+    throw new Error(`${recipe.publisher} ${recipe.version}: ${code} is a ${def.purpose ?? 'inventory'} code, set is ${recipe.purpose}`);
+  }
   const unit = UNIT_MAP[f.unit];
   if (unit !== def.unit) {
     throw new Error(`${recipe.publisher} ${recipe.version}: ${code} has unit ${f.unit}, codes.json expects ${def.unit}`);
