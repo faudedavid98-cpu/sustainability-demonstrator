@@ -19,7 +19,10 @@ Die Werkzeuge kopieren nur veröffentlichte Werte. Gerechnet wird nichts außer 
 | `uba-1.1` | UBA, Liste Emissionsfaktoren für die THG-Bilanzierung von Organisationen, v1.1 | 2023 | CC0 1.0 | Brennstoffe, Strom, Vorketten, Verkehr |
 | `uba-2.1` | dieselbe Liste, v2.1 | 2024 | CC0 1.0 | wie oben |
 | `desnz-2026` | UK DESNZ Conversion Factors 2026, Flat file v1.2 | 2026 | Open Government Licence v3.0 | Materialien, Abfall (UK-Werte, Region `GB`) |
+| `bafa-3.4` | BAFA, Informationsblatt CO2-Faktoren (EEW), Version 3.4, gültig ab 01.06.2026 | – | keine Angabe | nur Maßnahmen-Rechner: förderrelevante CO2-Einsparung (Erdgas, Diesel, Flüssiggas, drei Stromfaktoren) |
 | `custom-refrigerants-1` | eigene Festlegung | – | – | Kältemittel: 1 kg Leckage = 1 kg Gemisch; GWP aus Bestandteilen |
+
+Die BAFA-Werte sind Förder-Rechenwerte (nur CO2, Strom fest 0,435 bzw. 0,107, je kWh Heizwert). Sie fließen nie in die Bilanz: Satz und Codes tragen `purpose = funding`, ein Test prüft das. Sie liegen nur als PDF vor; die Werte sind von Hand mit Tabelle und Zeile übernommen, die PDF liegt mit Prüfsumme in `raw/`.
 
 Die UBA-Liste ist seit 2025 die offizielle deutsche Faktorliste für Unternehmensbilanzen und unsere Hauptquelle. Sie deckt Materialien und Abfall nicht ab, deshalb DESNZ.
 
@@ -38,7 +41,7 @@ Die UBA-Liste ist seit 2025 die offizielle deutsche Faktorliste für Unternehmen
 - Kein kostenloser Faktor für **Lacke** und **gefährliche Abfälle** angebunden (Test kennt diese Lücke ausdrücklich).
 - **Marktbasiert Scope 2:** Faktor kommt aus dem Stromvertrag (Stromkennzeichnung). Für Strom ohne Nachweis fehlt ein Residualmix (AIB, nicht in der freigegebenen Quellenliste).
 - **Flugreisen** ohne Nicht-CO2-Effekte (RFI), so wie die UBA-Liste.
-- **DESNZ-Materialwerte** sind britische Näherungen (z. B. Stahl = „steel cans“, Primärherstellung).
+- **DESNZ-Materialwerte** sind britische Näherungen (z. B. Stahl = „steel cans“, Primärherstellung). Entschieden: DESNZ jetzt, deutsche ProBas-Werte später als neue Version unter denselben Codes.
 
 ## Neue Version einspielen
 
