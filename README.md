@@ -10,7 +10,8 @@ Konzeptphase. Code folgt ab AP8 (App-Grundgerüst).
 
 - [Konzept](docs/konzept.md): Kurzfassung mit Entscheidungen. Das ausführliche, lebende Konzept liegt als Claude Doc vor (Link in `docs/konzept.md`).
 - [Arbeitspakete](docs/arbeitspakete.md): AP0 bis AP16 mit Ergebnis, Abhängigkeiten und Phase.
-- [Entscheidungen](docs/entscheidungen.md): Protokoll aller getroffenen Festlegungen.
+- [Entscheidungen](docs/entscheidungen.md): Protokoll aller getroffenen Festlegungen und offenen Punkte.
+- [Arbeitsregeln](docs/arbeitsregeln.md): Branches, Pull Requests, Freigaben, Sprache.
 
 ## Geplanter Tech-Stack
 
@@ -26,7 +27,7 @@ app/            Tauri-/React-Anwendung (ab AP8)
 assets/3d/      Blender-Quelldateien und exportierte glTF-Modelle (ab AP7)
 data/factors/   versionierte Emissionsfaktor-Sätze mit Quellenangabe (ab AP4)
 data/demo/      Demo-Datensatz des Beispielunternehmens (ab AP6)
-docs/           Konzept, Arbeitspakete, Entscheidungen
+docs/           Konzept, Arbeitspakete, Entscheidungen, Arbeitsregeln
 ```
 
 ## Arbeitsweise

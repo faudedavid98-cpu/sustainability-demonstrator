@@ -11,3 +11,19 @@
 | 2026-12-10 | Branche | Beispielunternehmen aus dem produzierenden Gewerbe (Werk, Prozesswärme, Fuhrpark, Ladepark) |
 | 2026-12-10 | Einsatz | Zwei Modi: Besuchermodus (Messe, selbsterklärend) und Präsentationsmodus (Kundentermin, mehr Tiefe) |
 | 2026-12-10 | Bildschirm | Noch offen; Entwicklung für 4K, Hardware-Empfehlung mit Preisrahmen in AP1 |
+
+## Offene Punkte
+
+| Nr. | Frage | Wann zu klären | Auswirkung |
+| --- | --- | --- | --- |
+| O-01 | Konkreter Bildschirm: Größe, Multitouch-Punkte, Rechner und Grafikkarte | AP1 (Empfehlung), spätestens vor AP11 | Leistungsbudget, Bedienelemente, Kiosk-Test |
+| O-02 | Welche Scope-3-Kategorien zeigt die Demo? | AP1 | Demo-Daten, Faktoren, Drilldown |
+| O-03 | Welche Kostenarten zeigt die Demo (Energie, CO2-Abgabe, Maßnahmen, interner CO2-Preis)? | AP1 | Rechenkern, Ansichten |
+| O-04 | Sprachen am Bildschirm: nur Deutsch oder auch Englisch? | AP1 | Texte, Übersetzbarkeit der Oberfläche von Anfang an |
+| O-05 | Betrieb dauerhaft offline oder gelegentlich vernetzt (Updates, Faktor-Importe)? | AP1 | Update-Weg, Fernwartung |
+| O-06 | Branding / Corporate Design vorhanden? | AP2 | Designsystem |
+| O-07 | Mehrere Personen gleichzeitig am Bildschirm? | AP2 | Gesten, Bedienkonzept |
+| O-08 | Wer erstellt die 3D-Modelle (David, Agentur oder Claude über Blender)? | vor AP7 | Zeitplan, Qualität |
+| O-09 | Große Binärdateien (Blender, glTF): Git LFS oder getrennte Ablage? Git LFS ist im kostenlosen GitHub-Plan auf wenige GB begrenzt. | vor AP7 | Repo-Größe, Kosten |
+
+Ist ein Punkt geklärt, wandert er als Entscheidung in die Tabelle oben.
