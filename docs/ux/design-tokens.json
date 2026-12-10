@@ -4,7 +4,7 @@
     "name": "ubineum",
     "logo": "app/src/assets/ubineum-logo.svg",
     "logoOnDark": "white plate (no recolouring), only if a dark area is ever needed",
-    "fontFamily": "Inter, 'Segoe UI', system-ui, sans-serif",
+    "fontFamily": "'Inter Variable', Inter, 'Segoe UI', system-ui, sans-serif",
     "palette": {
       "blue800": "#162f82",
       "skyBlue600": "#027ab6",
@@ -17,7 +17,8 @@
     "accent": "#162f82",
     "accentInk": "#ffffff",
     "highlight": "#91d624",
-    "textUsage": "Als Schrift nur blue800 und skyBlue600 (auf Weiß); lime, teal, yellow nur als Fläche"
+    "textUsage": "Als Schrift nur blue800 und skyBlue600 (auf Weiß); lime, teal, yellow nur als Fläche",
+    "fontSource": "@fontsource-variable/inter (OFL-1.1), in der App mitgeliefert"
   },
   "color": {
     "bg": "#f4f6fa",
