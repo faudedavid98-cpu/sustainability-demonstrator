@@ -3,6 +3,7 @@ import { useData } from '../data/DataContext';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   directLines,
+  hasRealCost,
   dominantScope,
   monthlyCo2e,
   nodeValue,
@@ -13,6 +14,12 @@ import {
   type YearModel,
 } from '../model/drill';
 import { formatNumberPlain, formatPercent, formatQuantity, formatValueText } from '../model/format';
+
+/** Euro text of a node: real value, or why there is none (no cost data / paid in Scope 1 and 2). */
+function euroText(node: DrillNode, language: 'de' | 'en', t: ReturnType<typeof useLanguage>['t']): string {
+  if (hasRealCost(node)) return formatValueText(node.realEur, 'eur', language);
+  return t(node.costState === 'elsewhere' ? 'cost.elsewhere' : 'cost.none');
+}
 import { InfoButton } from './InfoButton';
 import { Value } from './Value';
 import { useView } from './ViewContext';
@@ -52,10 +59,17 @@ export function DrillPanel({ nodeId }: { nodeId: string }) {
       </div>
       <h2 className="drill-title">{label(node.labelKey)}</h2>
       <div className="drill-value-row">
-        <Value value={value} unit={unit} className="drill-value" />
+        {unit === 'eur' && !hasRealCost(node) ? (
+          <span className="value drill-value value-note">{euroText(node, language, t)}</span>
+        ) : (
+          <Value value={value} unit={unit} className="drill-value" />
+        )}
         <InfoButton target={{ kind: 'node', nodeId: node.id, unit }} />
       </div>
-      {share !== null && parent && (
+      {unit === 'eur' && !hasRealCost(node) && (
+        <div className="muted drill-share">{t(node.costState === 'elsewhere' ? 'cost.elsewhereNote' : 'cost.noneNote')}</div>
+      )}
+      {share !== null && parent && share < 0.9995 && !(unit === 'eur' && !hasRealCost(node)) && (
         <div className="muted drill-share">
           {t('panel.share', { pct: formatPercent(share, language), parent: label(parent.labelKey) })}
         </div>
@@ -71,7 +85,13 @@ export function DrillPanel({ nodeId }: { nodeId: string }) {
         <div className="stat-tile">
           <span className="eyebrow">{unit === 'co2e' ? t('panel.energyCost') : t('unit.co2e')}</span>
           <strong className="with-info">
-            {formatValueText(unit === 'co2e' ? node.realEur : node.co2eKg, unit === 'co2e' ? 'eur' : 'co2e', language)}
+            {unit === 'co2e' && !hasRealCost(node) ? (
+              <span className="stat-note">{euroText(node, language, t)}</span>
+            ) : unit === 'co2e' ? (
+              euroText(node, language, t)
+            ) : (
+              formatValueText(node.co2eKg, 'co2e', language)
+            )}
             <InfoButton target={{ kind: 'node', nodeId: node.id, unit: unit === 'co2e' ? 'eur' : 'co2e' }} />
           </strong>
         </div>
@@ -184,9 +204,11 @@ function ChildRow({ model, node, parentNode, unit }: { model: YearModel; node: D
           <span className="child-bar-fill" style={{ width: `${share * 100}%` }} />
         </span>
         <span className="child-value">
-          {unit === 'eur' && Math.abs(v) < 0.5
-            ? `${formatValueText(node.shadowEur, 'eur', language)} ${t('kpi.shadow')}`
-            : formatValueText(v, unit, language)}
+          {unit === 'eur' && !hasRealCost(node)
+            ? euroText(node, language, t)
+            : unit === 'eur' && Math.abs(v) < 0.5
+              ? `${formatValueText(node.shadowEur, 'eur', language)} ${t('kpi.shadow')}`
+              : formatValueText(v, unit, language)}
         </span>
         <span className="child-chevron" aria-hidden>
           ›

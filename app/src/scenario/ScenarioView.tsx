@@ -1,7 +1,8 @@
 import { explainMeasure, explainScenarioYear, explainTargetPoint, type TargetResult } from '@sustainability/core';
 import { useData } from '../data/DataContext';
 import { useLanguage } from '../i18n/LanguageContext';
-import { formatNumberPlain, formatPercent, formatValueText } from '../model/format';
+import { formatNumberPlain, formatSignedPercent, formatSignedValueText, formatValueText } from '../model/format';
+import { measureHint } from '../ui/MeasureCards';
 import { InfoButton } from '../ui/InfoButton';
 import { Value } from '../ui/Value';
 import { useView } from '../ui/ViewContext';
@@ -14,7 +15,7 @@ import { defaultScenarioState } from './scenarioRun';
 export function ScenarioView({ highlightMeasureId }: { highlightMeasureId: number | null }) {
   const { t, language } = useLanguage();
   const { data, label } = useData();
-  const { scenario, scenarioState, setScenarioState } = useView();
+  const { scenario, scenarioState, setScenarioState, method } = useView();
   const endYear = scenario.endYear;
   const end = scenario.years.find((y) => y.year === endYear);
   const endCosts = end?.costs;
@@ -111,7 +112,8 @@ export function ScenarioView({ highlightMeasureId }: { highlightMeasureId: numbe
           <ul className="measure-list">
             {scenario.measures.map((m) => {
               const on = scenarioState.enabledMeasureIds.includes(m.measureId);
-              const co2 = m.co2eKg.scope1 + m.co2eKg.scope2Location + m.co2eKg.scope3;
+              const co2 = m.co2eKg.scope1 + (method === 'market' ? m.co2eKg.scope2Market : m.co2eKg.scope2Location) + m.co2eKg.scope3;
+              const hint = measureHint(m, method);
               return (
                 <li key={m.measureId} className={`measure-row ${on ? 'is-on' : ''} ${highlightMeasureId === m.measureId ? 'is-highlight' : ''}`}>
                   <button type="button" className="measure-toggle" onClick={() => toggle(m.measureId)} aria-pressed={on}>
@@ -121,15 +123,16 @@ export function ScenarioView({ highlightMeasureId }: { highlightMeasureId: numbe
                       <span className="muted small">
                         {m.implemented ? t('measure.implemented', { year: m.startYear }) : t('measure.planned', { year: m.startYear })}
                       </span>
+                      {hint && <span className={`measure-hint small ${hint === 'measure.increase' ? 'is-increase' : ''}`}>{t(hint)}</span>}
                     </span>
-                    <span className="measure-figures">
-                      {formatValueText(co2, 'co2e', language)}
+                    <span className={`measure-figures ${co2 > 0.5 ? 'is-increase' : ''}`}>
+                      {formatSignedValueText(co2, 'co2e', language)}
                       <span className="muted small">
                         {m.paybackYears !== null ? t('measure.payback', { years: formatNumberPlain(m.paybackYears, language, 1) }) : t('measure.noPayback')}
                       </span>
                     </span>
                   </button>
-                  <InfoButton target={{ kind: 'scenario', explanation: explainMeasure(scenario, m.measureId, 'location'), title: label(m.nameKey) }} />
+                  <InfoButton target={{ kind: 'scenario', explanation: explainMeasure(scenario, m.measureId, method), title: label(m.nameKey) }} />
                 </li>
               );
             })}
@@ -147,9 +150,22 @@ export function ScenarioView({ highlightMeasureId }: { highlightMeasureId: numbe
 function TargetBlock({ target }: { target: TargetResult }) {
   const { t, language } = useLanguage();
   const { label } = useData();
-  const { scenario } = useView();
+  const { scenario, scenarioState } = useView();
   const value = target.valueAtTargetYearKg ?? 0;
   const reached = target.reached;
+  const scopesText = `Scope ${target.scopes.join('+')}`;
+  // planned measures that raise this target's scopes (e.g. hybrid furnace with today's grid mix): explain the rise in the curve
+  const rises = scenario.measures
+    .filter((m) => scenarioState.enabledMeasureIds.includes(m.measureId) && m.startYear > scenario.referenceYear)
+    .map((m) => {
+      const c = m.co2eKg;
+      const v =
+        (target.scopes.includes(1) ? c.scope1 : 0) +
+        (target.scopes.includes(2) ? (target.scope2Method === 'market' ? c.scope2Market : c.scope2Location) : 0) +
+        (target.scopes.includes(3) ? c.scope3 : 0);
+      return { m, v };
+    })
+    .filter((x) => x.v > 0.5);
   return (
     <div className="target-block">
       <div className="target-head">
@@ -171,12 +187,13 @@ function TargetBlock({ target }: { target: TargetResult }) {
                 kind: 'scenario',
                 explanation: explainScenarioYear(scenario, target.targetYear, target.scopes, target.scope2Method),
                 title: `${label(target.nameKey)} · ${target.targetYear}`,
+                note: target.scopes.length < 3 ? t('scenario.scopeNote', { scopes: scopesText }) : undefined,
               }}
             />
           </span>
           {target.reductionAchievedPct !== null && (
             <span className="muted">
-              {formatPercent(-target.reductionAchievedPct / 100, language)} {t('kpi.since', { year: target.baseYear })}
+              {formatSignedPercent(-target.reductionAchievedPct / 100, language)} {t('kpi.since', { year: target.baseYear })}
             </span>
           )}
         </div>
@@ -189,7 +206,7 @@ function TargetBlock({ target }: { target: TargetResult }) {
             <InfoButton target={{ kind: 'scenario', explanation: explainTargetPoint(scenario, target.targetId, target.targetYear) }} />
           </span>
           <span className="muted">
-            −{formatNumberPlain(target.reductionPct, language)} % {t('kpi.since', { year: target.baseYear })}
+            {formatSignedPercent(-target.reductionPct / 100, language)} {t('kpi.since', { year: target.baseYear })}
           </span>
         </div>
       </div>
@@ -199,6 +216,11 @@ function TargetBlock({ target }: { target: TargetResult }) {
         <span className="legend-item legend-target">{t('scenario.target')}</span>
       </div>
       <TargetChart target={target} />
+      {rises.map(({ m, v }) => (
+        <p key={m.measureId} className="target-note">
+          {t('scenario.riseNote', { year: m.startYear, name: label(m.nameKey), scopes: scopesText, value: formatValueText(v, 'co2e', language) })}
+        </p>
+      ))}
     </div>
   );
 }

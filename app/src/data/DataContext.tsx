@@ -3,6 +3,12 @@ import type { Scope2Method } from '@sustainability/core';
 import dataUrl from './demo-data.json?url';
 import { parseAppData, type AppData } from './appData';
 import { buildYearModel, type YearModel } from '../model/drill';
+import { chem } from '../model/format';
+
+/** Display form of names from data: CO₂ with subscript, percent as "42 %" (de, no-break space) or "42%" (en). */
+function tidy(text: string, language: 'de' | 'en'): string {
+  return chem(text).replace(/(\d) %/g, language === 'en' ? '$1%' : '$1\u00a0%');
+}
 import { DATA_LABELS } from '../i18n/dataLabels';
 import { useLanguage } from '../i18n/LanguageContext';
 import { translate } from '../i18n/translate';
@@ -96,10 +102,11 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
   const label = useCallback(
     (key: string) => {
+      // names from the database and the core use plain "CO2"; the kiosk shows CO₂ (display only)
       const fromDb = data?.translations[language]?.[key];
-      if (fromDb) return fromDb;
+      if (fromDb) return tidy(fromDb, language);
       const fromData = DATA_LABELS[language][key];
-      if (fromData) return fromData;
+      if (fromData) return tidy(fromData, language);
       return translate(language, key as TextKey) ?? key;
     },
     [data, language],

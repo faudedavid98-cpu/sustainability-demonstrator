@@ -43,6 +43,22 @@ export interface DrillNode {
   emission: Explanation | null;
   /** Cost lines (quantity × price) that belong directly to this node. */
   costLines: Explanation[];
+  /**
+   * Where the real costs of this node are: 'own' (cost data below this node),
+   * 'elsewhere' (counted in another category, e.g. energy upstream is paid with
+   * the energy bill in Scope 1/2) or 'none' (no cost data, e.g. purchased goods).
+   * A real value of 0 € is only shown for 'own'.
+   */
+  costState: CostState;
+}
+
+export type CostState = 'own' | 'elsewhere' | 'none';
+
+/** Combined cost state of several parts: own if any part has own costs, elsewhere only if all parts are paid elsewhere. */
+export function combineCostState(states: CostState[]): CostState {
+  if (states.includes('own')) return 'own';
+  if (states.length > 0 && states.every((s) => s === 'elsewhere')) return 'elsewhere';
+  return 'none';
 }
 
 export interface YearModel {
@@ -106,6 +122,7 @@ export function buildYearModel(data: AppData, yd: YearData, method: Scope2Method
       euroOnlyChildIds: [],
       emission: e,
       costLines: [],
+      costState: 'none',
     };
     nodes.set(node.id, node);
     for (const c of e.children) node.childIds.push(build(c, node, ownScope, ownCategory).id);
@@ -122,6 +139,10 @@ export function buildYearModel(data: AppData, yd: YearData, method: Scope2Method
         if (child.kind !== 'line') node.realEur += child.realEur;
       }
     }
+    const childStates = node.childIds.map((id) => nodes.get(id)!).filter((c) => c.kind !== 'line').map((c) => c.costState);
+    if (node.kind === 'total' || node.costLines.length > 0) node.costState = 'own';
+    else if (node.kind === 'source' && src && costLinesBySource.has(src.id)) node.costState = combineCostState(['elsewhere', ...childStates]);
+    else node.costState = combineCostState(childStates);
     return node;
   };
   const root = build(emissionRoot, null, null, null);
@@ -147,6 +168,7 @@ export function buildYearModel(data: AppData, yd: YearData, method: Scope2Method
       euroOnlyChildIds: [],
       emission: null,
       costLines: lines,
+      costState: 'own',
     };
     nodes.set(extra.id, extra);
     root.euroOnlyChildIds.push(extra.id);
@@ -173,6 +195,7 @@ export function buildYearModel(data: AppData, yd: YearData, method: Scope2Method
       euroOnlyChildIds: [],
       emission: null,
       costLines: [],
+      costState: combineCostState(parts.map((p) => p.costState)),
     };
     nodes.set(a.id, a);
   }
@@ -195,7 +218,11 @@ export function findSourceNodes(nodes: Map<string, DrillNode>, from: DrillNode, 
 }
 
 /** Value of a scene object within the subtree of `context` (whole asset if context is the asset itself). */
-export function assetValueWithin(model: YearModel, anchor: string, context: DrillNode): { co2eKg: number; realEur: number; shadowEur: number } | null {
+export function assetValueWithin(
+  model: YearModel,
+  anchor: string,
+  context: DrillNode,
+): { co2eKg: number; realEur: number; shadowEur: number; costState: CostState; parts: DrillNode[] } | null {
   const asset = assetByAnchor.get(anchor);
   if (!asset) return null;
   const from = context.kind === 'asset' || context.kind === 'extra' ? model.root : context;
@@ -205,7 +232,14 @@ export function assetValueWithin(model: YearModel, anchor: string, context: Dril
     co2eKg: parts.reduce((s, p) => s + p.co2eKg, 0),
     realEur: parts.reduce((s, p) => s + p.realEur, 0),
     shadowEur: parts.reduce((s, p) => s + p.shadowEur, 0),
+    costState: combineCostState(parts.map((p) => p.costState)),
+    parts,
   };
+}
+
+/** True if the Euro value of a node is a real 0 € (cost data exist) rather than missing data. */
+export function hasRealCost(n: Pick<DrillNode, 'costState' | 'realEur'>): boolean {
+  return n.costState === 'own' || Math.abs(n.realEur) >= 0.5;
 }
 
 export function nodeValue(n: Pick<DrillNode, 'co2eKg' | 'realEur'>, unit: ValueUnit): number {

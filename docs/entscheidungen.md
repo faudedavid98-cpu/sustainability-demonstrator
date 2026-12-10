@@ -78,6 +78,8 @@
 | 2026-12-10 | Dächer (AP10) | Dächer fahren automatisch weg, sobald eine Anlage im Gebäude hervorgehoben ist (Anlage oder ganzer Scope); Dachtechnik geht mit (Klimageräte), Abluft wird auf Dachhöhe abgeschnitten. Kein eigener Schalter |
 | 2026-12-10 | Kamera neben dem Panel (AP10) | Ist das Panel offen, verschiebt die Kamera die Bildmitte in den freien linken Teil (View-Offset, 40 % der Breite) und blickt steil von Süden auf die Anlage; Beschriftungen hinter dem Panel oder unter der Kopfleiste werden ausgeblendet |
 | 2026-12-10 | Leerlauf (AP10) | Rücksprung in den Ruhezustand nach 90 s (Wert aus `app/src/config.ts`); der UX-Entwurf nannte 60 s |
+| 2026-12-10 | Rundgang-Korrekturen (David: alle Befunde beheben) | Euro-Ansicht zeigt bei fehlenden Kostendaten "keine Kostendaten" statt 0 € (z. B. Scope 3, eingekaufte Waren), bei Vorkette Energie "in Scope 1 und 2 enthalten"; Werte, die Emissionen erhöhen, mit Plus und Hinweis (Hybrid-Härteofen); Zielkurve erklärt einen Anstieg; Ökostrom-Hinweis "wirkt nur marktbasiert"; Gesamt nennt Positionen ohne Faktor; Kategorie mit nur einem Teil öffnet diesen direkt; Beschriftungen ohne Platz nach oben hängen unter dem Punkt (Lieferanten in der Übersicht sichtbar) |
+| 2026-12-10 | Beschriftung im Ruhezustand (David) | Während der Kamerafahrt bleiben die wichtigsten Orte beschriftet (Härteofen, Strom Hauptwerk, Logistiklager, Stahlwerk, Aluminiumhütte, Kunden); Wert wechselt ruhig alle 6 s zwischen t CO₂e und Euro (ohne Kostendaten: interner CO₂-Preis, als "intern" markiert). Auswahl in `LABEL_SETS.attract` |
 
 ## Offene Punkte
 

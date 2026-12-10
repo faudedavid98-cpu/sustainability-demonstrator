@@ -121,7 +121,14 @@ export function App() {
         return;
       }
       const labelKey = current?.kind === 'asset' && node.categoryCode ? `ghg.${node.categoryCode}` : node.labelKey;
-      dispatch({ type: 'push', level: { id: node.id, labelKey } });
+      // a category with exactly one part (e.g. cat. 1 → purchased goods) opens that part directly: no level with the same number twice
+      let target = node;
+      while (target.kind === 'category') {
+        const parts = target.childIds.map((id) => model.nodes.get(id)!).filter((c) => c.kind !== 'line');
+        if (parts.length !== 1 || parts.length !== target.childIds.length) break;
+        target = parts[0]!;
+      }
+      dispatch({ type: 'push', level: { id: target.id, labelKey } });
     },
     [model, current],
   );
@@ -172,7 +179,7 @@ export function App() {
           style={{ '--transition-ms': `${kioskConfig.transitionMs}ms` } as CSSProperties}
         >
           <PlantScene focus={focus} year={year} attractSince={attractSince} labelElements={labelElements} />
-          <SceneLabels elements={labelElements} hidden={onFull || attractSince !== null} />
+          <SceneLabels elements={labelElements} hidden={onFull} attract={attractSince !== null} />
 
           <header className="topbar">
             <div className="brand-logo">

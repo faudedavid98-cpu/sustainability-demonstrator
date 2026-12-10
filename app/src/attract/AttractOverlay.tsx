@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
-import { formatNumberPlain, formatPercent, formatValueText } from '../model/format';
+import { formatPercent, formatValueText } from '../model/format';
 import { ATTRACT_STATIONS, ATTRACT_STATION_S, attractIndex } from '../scene/focus';
 import type { Statement } from './statements';
 
@@ -31,7 +31,7 @@ export function AttractOverlay({ since, statements, onExit }: { since: number; s
             : p.kind === 'share'
               ? formatPercent(p.value, language)
               : p.kind === 'pct'
-                ? formatNumberPlain(p.value, language)
+                ? formatPercent(p.value / 100, language)
                 : String(p.value),
         ]),
       )

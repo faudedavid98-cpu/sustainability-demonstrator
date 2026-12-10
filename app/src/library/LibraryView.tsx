@@ -5,7 +5,7 @@ import type { LibrarySet, StoredAdjustment } from '../data/appData';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { TextKey } from '../i18n/de';
 import { LOCALES, type Language } from '../i18n/translate';
-import { formatNumberPlain, formatPercent, formatQuantity, formatValueText } from '../model/format';
+import { chem, formatNumberPlain, formatPercent, formatQuantity, formatValueText } from '../model/format';
 import { useView } from '../ui/ViewContext';
 import { approvedForCore, toCore, type AdjustmentError, type LocalAdjustment } from './adjustments';
 import { latestYear, recalcLatest } from './effectiveData';
@@ -279,13 +279,13 @@ function FactorDetail({ row }: { row: LibraryRow }) {
                     {v.gwpBasisDiffers && <span className="badge">{t('lib.badge.ar5')}</span>}
                     {presenter && (
                       <div className="muted small gas-lines">
-                        {v.gases
+                        {chem(v.gases
                           .map((g) =>
                             g.gwp === null || g.gas === 'CO2e'
                               ? `${g.gas} ${factorText(g.valuePerUnit, language)}`
                               : `${g.gas} ${factorText(g.valuePerUnit, language)} × ${formatNumberPlain(g.gwp, language, 1)}`,
                           )
-                          .join(' + ')}
+                          .join(' + '))}
                       </div>
                     )}
                     {presenter && v.sourceRef && <div className="muted small">{v.sourceRef}</div>}

@@ -48,7 +48,7 @@ export const SCENE_ASSETS: SceneAsset[] = [
  * Labels per level. Chosen so that labels on one level do not overlap in
  * content (no object counted twice); the scope view shows the finer objects.
  */
-export const LABEL_SETS: Record<'overview' | 'scope1' | 'scope2' | 'scope3', string[]> = {
+export const LABEL_SETS: Record<'overview' | 'scope1' | 'scope2' | 'scope3' | 'attract', string[]> = {
   overview: [
     'hardening_furnace',
     'boiler_house',
@@ -64,6 +64,8 @@ export const LABEL_SETS: Record<'overview' | 'scope1' | 'scope2' | 'scope3', str
   scope1: ['hardening_furnace', 'boiler_house', 'warehouse', 'emergency_generator', 'ac_units', 'fleet_cars', 'fleet_vans', 'forklifts'],
   scope2: ['cnc_line', 'compressors', 'extraction', 'paint_line', 'charging_park', 'heat_pump', 'warehouse'],
   scope3: ['supplier_steel', 'supplier_aluminium', 'trucks_in', 'waste_yard', 'customers', 'commuting_town'],
+  /** Idle tour (Davids Wunsch 2026-12-10): only the most important places, t and € in turn. */
+  attract: ['hardening_furnace', 'transformer', 'warehouse', 'supplier_steel', 'supplier_aluminium', 'customers'],
 };
 
 export const assetByAnchor = new Map(SCENE_ASSETS.map((a) => [a.anchor, a]));
