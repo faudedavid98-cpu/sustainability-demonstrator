@@ -160,6 +160,8 @@ describe('deriveAssignments', () => {
     { code: 'diesel.mobile.combustion', activity_type: 'diesel', unit: 'l', boundary: 'combustion', category: 's1_mobile' },
     { code: 'diesel.mobile.upstream', activity_type: 'diesel', unit: 'l', boundary: 'upstream', category: 's3_c03' },
     { code: 'electricity_grid.location', activity_type: 'electricity_grid', unit: 'kWh', boundary: 'combustion', category: 's2_electricity' },
+    { code: 'diesel.funding_bafa', activity_type: 'diesel', unit: 'l', boundary: 'combustion', category: 's1_stationary', purpose: 'funding' },
+    { code: 'electricity_grid.funding_bafa_efficiency', activity_type: 'electricity_grid', unit: 'kWh', boundary: 'combustion', category: 's2_electricity', purpose: 'funding' },
   ];
   const f = fixture();
   const sources = [...f.sources, { ...f.sources[0]!, id: 99, code: 'generator', ghgCategoryCode: 's1_stationary', parentId: null }];
@@ -173,6 +175,10 @@ describe('deriveAssignments', () => {
   it('picks the diesel family by the source category', () => {
     expect(drafts.filter((d) => d.streamId === 50).map((d) => d.factorCode)).toEqual(['diesel.stationary.combustion', 'diesel.stationary.upstream']);
     expect(drafts.filter((d) => d.streamId === 51).map((d) => d.factorCode)).toEqual(['diesel.mobile.combustion', 'diesel.mobile.upstream']);
+  });
+
+  it('never assigns funding factors (BAFA)', () => {
+    expect(drafts.some((d) => d.factorCode.includes('funding'))).toBe(false);
   });
 
   it('marks grid electricity as location-based and skips sub-meters', () => {

@@ -7,6 +7,8 @@ export interface FactorCode {
   unit: string;
   boundary: Boundary;
   category: string;
+  /** 'funding' (e.g. BAFA) is never used in the inventory. */
+  purpose?: string;
 }
 
 export type AssignmentDraft = Omit<FactorAssignment, 'id'>;
@@ -18,6 +20,7 @@ export type AssignmentDraft = Omit<FactorAssignment, 'id'>;
  * several families (e.g. diesel.stationary.* and diesel.mobile.*), the family
  * whose main code (non-upstream) has the source's category wins. All codes of
  * that family are assigned, so the upstream chain (Scope 3 cat. 3) comes along.
+ * Funding factors (BAFA, purpose 'funding') are never assigned.
  * Sub-meters (part of another stream) get no assignment: their parent carries
  * the factor and the core allocates it.
  */
@@ -31,7 +34,7 @@ export function deriveAssignments(
   const out: AssignmentDraft[] = [];
   for (const stream of [...streams].sort((a, b) => a.id - b.id)) {
     if (stream.partOfStreamId !== null) continue;
-    const candidates = codes.filter((c) => c.activity_type === stream.activityType);
+    const candidates = codes.filter((c) => c.activity_type === stream.activityType && (c.purpose ?? 'inventory') === 'inventory');
     if (candidates.length === 0) continue;
     const family = (code: string) => code.slice(0, code.lastIndexOf('.'));
     const families = [...new Set(candidates.map((c) => family(c.code)))];

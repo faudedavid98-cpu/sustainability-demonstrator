@@ -100,7 +100,7 @@ export function renderExplanation(e: Explanation, lang: Lang, label: (key: strin
     }
     if (l.quantityUnit !== l.factorUnit) out.push(`  ${t.converted}: ${n(l.quantityInFactorUnit, 4)} ${l.factorUnit}`);
     const f = l.factor;
-    out.push(`${t.factor}: ${n(l.co2ePerUnit, 6)} kg CO2e/${l.factorUnit}`);
+    out.push(`${t.factor}: ${n(l.co2ePerUnit, 3)} kg CO2e/${l.factorUnit}`);
     const p = f.provenance;
     if (p.kind === 'published')
       out.push(`  ${t.source}: ${p.publisher} ${p.version}${p.validYear ? `, ${t.refYear} ${p.validYear}` : ''}${p.sourceRef ? ` (${p.sourceRef})` : ''}`);
@@ -108,7 +108,7 @@ export function renderExplanation(e: Explanation, lang: Lang, label: (key: strin
     if (p.kind === 'fallback') out.push(`  ${t.source}: ${t.fallback}; ${p.publisher} ${p.version}`);
     if (p.kind === 'adjusted' && p.adjustment) {
       const a = p.adjustment;
-      out.push(`  ${t.adjusted}${a.originalCo2ePerUnit !== null ? ` (${t.original}: ${n(a.originalCo2ePerUnit, 6)})` : ''}`);
+      out.push(`  ${t.adjusted}${a.originalCo2ePerUnit !== null ? ` (${t.original}: ${n(a.originalCo2ePerUnit, 3)})` : ''}`);
       out.push(`  ${t.reason}: ${a.reason}${a.evidence ? ` (${a.evidence})` : ''}`);
       out.push(`  ${t.by} ${a.createdBy} (${a.createdAt.slice(0, 10)}), ${t.approved} ${a.approvedBy} (${a.approvedAt.slice(0, 10)})`);
     }
@@ -122,10 +122,10 @@ export function renderExplanation(e: Explanation, lang: Lang, label: (key: strin
         ? ` (${t.blend} ${g.gwpDerivation.components.map((c) => `${Math.round(c.massShare * 100)} % ${c.component} × ${n(c.gwp, 0)}`).join(' + ')})`
         : '';
       out.push(
-        `  ${g.gas}: ${n(l.quantityInFactorUnit, 2)} × ${n(g.valuePerUnit, 6)} kg = ${n(g.gasKg)} kg × ${t.gwp} ${n(g.gwp, 1)}${blend} = ${n(g.co2eKg / 1000)} t CO2e`,
+        `  ${g.gas}: ${n(l.quantityInFactorUnit, 2)} × ${n(g.valuePerUnit, 3)} kg = ${n(g.gasKg)} kg × ${t.gwp} ${n(g.gwp, 1)}${blend} = ${n(g.co2eKg / 1000)} t CO2e`,
       );
     }
-    out.push(`${t.result}: ${n(l.quantityInFactorUnit)} ${l.factorUnit} × ${n(l.co2ePerUnit, 6)} kg CO2e/${l.factorUnit} = ${formatValue(e, lang)}`);
+    out.push(`${t.result}: ${n(l.quantityInFactorUnit)} ${l.factorUnit} × ${n(l.co2ePerUnit, 3)} kg CO2e/${l.factorUnit} = ${formatValue(e, lang)}`);
     return out;
   }
   if (e.costLine) {
