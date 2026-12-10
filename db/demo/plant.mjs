@@ -159,6 +159,14 @@ export const CONTRACTS = [
   { id: 3, carrier: 'natural_gas', supplier: 'Gaswerke Süd', product: 'Erdgas Industrie', from: '2023-01-01', to: null, renewable: 0, factor: null, cert: 'none', certMwh: null },
 ];
 
+// per t in year 2023..2026, used for spend_eur and as material prices (Scope 3 Kat. 1)
+export const MATERIAL_PRICE_EUR_PER_T = {
+  steel: [1480, 1350, 1290, 1310],
+  aluminium: [3100, 2900, 2950, 3050],
+  paint: [6400, 6600, 6700, 6750],
+  packaging: [480, 450, 440, 445],
+};
+
 // value per year 2023..2026
 export const PRICES = [
   { kind: 'energy_work', type: 'electricity_grid', contract: 1, unit: 'kWh', v: [0.215, 0.175, null, null], note: '2023 mit Strompreisbremse' },
@@ -171,15 +179,20 @@ export const PRICES = [
   { kind: 'fuel', type: 'lpg', unit: 'kg', v: [1.10, 1.05, 1.02, 1.00], note: 'netto, ohne CO2-Preis-Anteil' },
   { kind: 'feed_in', type: 'electricity_pv_feed_in', unit: 'kWh', v: [0.068, 0.064, 0.061, 0.058], note: 'Direktvermarktung, Erlös' },
   { kind: 'carbon_behg', type: null, unit: 't', v: [30, 45, 55, 60], note: 'BEHG Festpreis; 2026 Korridor 55 bis 65 €/t, Annahme 60' },
+  // Scope 3 (2026-12-10, fictional but plausible): purchases and services as quantity × unit price.
+  // Commuting (paid by employees) and end of life of sold products have no company costs.
+  { kind: 'material', type: 'steel_purchased', unit: 't', v: MATERIAL_PRICE_EUR_PER_T.steel, note: 'Durchschnittspreis Stabstahl und Schmiederohlinge' },
+  { kind: 'material', type: 'aluminium_purchased', unit: 't', v: MATERIAL_PRICE_EUR_PER_T.aluminium },
+  { kind: 'material', type: 'paint_purchased', unit: 't', v: MATERIAL_PRICE_EUR_PER_T.paint, note: 'Lacke und Verdünner' },
+  { kind: 'material', type: 'packaging_purchased', unit: 't', v: MATERIAL_PRICE_EUR_PER_T.packaging, note: 'Holz und Karton' },
+  { kind: 'freight', type: 'tkm_road', unit: 'tkm', v: [0.105, 0.113, 0.116, 0.118], note: 'Lkw-Komplettladung inkl. Maut (CO2-Maut ab 12/2023)' },
+  { kind: 'travel', type: 'business_travel_car', unit: 'km', v: [0.30, 0.30, 0.30, 0.30], note: 'Kilometergeld Dienstreise' },
+  { kind: 'travel', type: 'business_travel_rail', unit: 'pkm', v: [0.11, 0.115, 0.12, 0.125] },
+  { kind: 'travel', type: 'business_travel_air', unit: 'pkm', v: [0.14, 0.15, 0.155, 0.16] },
+  { kind: 'waste_disposal', type: 'waste_mixed', unit: 't', v: [165, 172, 178, 185], note: 'Gewerbeabfall inkl. Behälter und Abholung' },
+  { kind: 'waste_disposal', type: 'waste_hazardous', unit: 't', v: [420, 440, 455, 470], note: 'Emulsionen, Lackschlamm, Öle' },
+  { kind: 'scrap_revenue', type: 'waste_metal_scrap', unit: 't', v: [310, 290, 280, 285], note: 'Erlös Späne und Schrott' },
 ];
-
-// per t in year 2023..2026, used for spend_eur
-export const MATERIAL_PRICE_EUR_PER_T = {
-  steel: [1480, 1350, 1290, 1310],
-  aluminium: [3100, 2900, 2950, 3050],
-  paint: [6400, 6600, 6700, 6750],
-  packaging: [480, 450, 440, 445],
-};
 
 // ---------------------------------------------------------------------------
 // Measures (done and planned) and the "Plan 2030" scenario.

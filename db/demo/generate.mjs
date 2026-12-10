@@ -18,7 +18,7 @@ import {
   MATERIAL_PRICE_EUR_PER_T, MEASURES, MEASURE_NOTES, SCENARIOS, TARGETS,
 } from './plant.mjs';
 
-export const GENERATOR_VERSION = '1.0.0';
+export const GENERATOR_VERSION = '1.1.0';
 export const DEFAULT_SEED = 20231;
 const SEED_TIMESTAMP = '2026-12-10T00:00:00Z';
 const PV_SPECIFIC_YIELD = 960; // kWh per kWp and year, southern Germany

@@ -259,6 +259,8 @@ interface Group {
 
 const COMBUSTION_CATEGORIES = new Set(['s1_stationary', 's1_mobile']);
 const QUANTITY_COST_KINDS: PriceKind[] = ['energy_work', 'grid_fee', 'fuel', 'feed_in', 'charging_revenue'];
+/** Energy bill of the reference year; Scope 3 purchases (material, freight, ...) stay out of the scenario costs. */
+const ENERGY_COST_KINDS = new Set<PriceKind>([...QUANTITY_COST_KINDS, 'energy_capacity']);
 
 class Reference {
   readonly year: number;
@@ -382,7 +384,7 @@ class Reference {
       if (c.costKind === 'carbon_behg' || c.costKind === 'carbon_ets2') {
         carbon += c.amountEur;
         carbonT += c.basisQuantity;
-      } else energy += c.amountEur;
+      } else if (ENERGY_COST_KINDS.has(c.costKind)) energy += c.amountEur;
     }
     return { energy, carbon, carbonT };
   }

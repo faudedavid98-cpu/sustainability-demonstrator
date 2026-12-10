@@ -50,6 +50,10 @@ Alle Werte, die sich über die Zeit ändern, stehen gesammelt im Objekt `STORY` 
 - **Preise** für Brennstoffe sind ohne CO2-Preis-Anteil; der CO2-Preis (BEHG) wird separat gerechnet.
 - **Faktor-Zuordnungen** (`factor_assignment`) fehlen noch bewusst: Sie hängen an den Faktor-Codes aus AP4 (`<activity_type>.<boundary>`) und kommen mit AP5.
 
+## Kosten in Scope 3 (ab Generator 1.1.0)
+
+Preise je Menge, fiktiv aber plausibel, in `PRICES` (db/demo/plant.mjs): Material je t (wie `MATERIAL_PRICE_EUR_PER_T`), Lkw-Fracht 0,105 bis 0,118 €/tkm, Kilometergeld 0,30 €/km, Bahn und Flug je pkm, Gewerbeabfall und gefährlicher Abfall je t, Schrott als Erlös je t. 2026 ergibt das rund 18,5 Mio € in Scope 3 (Material 18 Mio €, Fracht 1 Mio €, Abfall netto ein Erlös von 0,5 Mio €). Pendeln und Lebensende haben keine Firmenkosten. Der Aufpreis für CO₂-armen Stahl steckt nur in `spend_eur`, nicht im Durchschnittspreis.
+
 ## Bekannte Vereinfachungen
 
 - Wetter, Sonnenstand und Schichtbetrieb sind einfache Modelle, kein echtes Wetterjahr.

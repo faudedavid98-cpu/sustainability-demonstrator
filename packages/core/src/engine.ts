@@ -582,7 +582,20 @@ class BucketMap {
 // Costs
 // ---------------------------------------------------------------------------
 
-const QUANTITY_PRICE_KINDS: PriceKind[] = ['energy_work', 'grid_fee', 'fuel', 'feed_in', 'charging_revenue'];
+const QUANTITY_PRICE_KINDS: PriceKind[] = [
+  'energy_work',
+  'grid_fee',
+  'fuel',
+  'feed_in',
+  'charging_revenue',
+  'material',
+  'freight',
+  'travel',
+  'waste_disposal',
+  'scrap_revenue',
+];
+/** Price kinds that are revenue (negative cost). */
+const REVENUE_KINDS = new Set<PriceKind>(['feed_in', 'charging_revenue', 'scrap_revenue']);
 
 function priceFor(ctx: Context, kind: PriceKind, activityType: string | null, ms: number, contractId: number | null): Price | null {
   const valid = ctx.input.prices.filter(
@@ -646,7 +659,7 @@ function calculateCosts(ctx: Context, slicesByStream: Map<number, Slice[]>, emis
           continue;
         }
         const basis = slice.quantity * conv;
-        const sign = kind === 'feed_in' || kind === 'charging_revenue' ? -1 : 1;
+        const sign = REVENUE_KINDS.has(kind) ? -1 : 1;
         costs.add({
           month,
           streamId: stream.id,
