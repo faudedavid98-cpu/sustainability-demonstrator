@@ -39,7 +39,8 @@
   --transition-ms: 300ms;
 
   font-size: calc(100vw / 120);
-  font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+  /* Inter (OFL-1.1) is bundled so the offline kiosk looks the same on every PC. */
+  font-family: 'Inter Variable', Inter, 'Segoe UI', system-ui, sans-serif;
   color: var(--text);
   background: var(--bg);
   color-scheme: light;
