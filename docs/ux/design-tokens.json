@@ -1,5 +1,5 @@
 {
-  "$comment": "Marke ubineum (Ubiverse-Farbcodes 09/2025), Variante hell. brand.palette exakt aus der CD; color.* sind ergänzte Neutraltöne (in der CD nicht enthalten). Scope-Farben noch Platzhalter. Größen in rem (1 rem = 1/120 Bildschirmbreite).",
+  "$comment": "Marke ubineum (Ubiverse-Farbcodes 09/2025), Variante hell. brand.palette exakt aus der CD; color.* sind ergänzte Neutraltöne (in der CD nicht enthalten). Größen in rem (1 rem = 1/120 Bildschirmbreite).",
   "brand": {
     "name": "ubineum",
     "logo": "app/src/assets/ubineum-logo.svg",
@@ -30,9 +30,11 @@
     "warning": "#F2A447"
   },
   "scope": {
-    "s1": "#F2A447",
-    "s2": "#5BB6F0",
-    "s3": "#B89AF7"
+    "s1": "#162f82",
+    "s2": "#027ab6",
+    "s3": "#2bd4bd",
+    "edge": "rgba(22, 47, 130, 0.35)",
+    "$comment": "ubineum-Blautreppe (Davids Wahl): Blue 800, Sky Blue 600, Teal 400. Helligkeitsstufen statt Farbton, daher auch bei Farbsehschwäche unterscheidbar. Teal 400 hat auf Weiß nur 1,9:1, deshalb Flächen und Punkte immer mit dem Rand scope.edge; nie als Schriftfarbe."
   },
   "dataQuality": {
     "measured": "solid",

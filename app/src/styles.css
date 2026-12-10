@@ -27,6 +27,13 @@
   --accent-ink: #fff;
   --highlight: var(--ubi-lime-400);
   --border: rgb(22 47 130 / 0.16);
+
+  /* Scope colours: ubineum blue steps (lightness, not hue, separates them).
+     Teal 400 is only 1.9:1 on white, so scope fills always get --scope-edge. */
+  --scope-1: var(--ubi-blue-800);
+  --scope-2: var(--ubi-sky-blue-600);
+  --scope-3: var(--ubi-teal-400);
+  --scope-edge: rgb(22 47 130 / 0.35);
   --touch: 4.5rem;
   --radius: 1rem;
   --transition-ms: 300ms;
