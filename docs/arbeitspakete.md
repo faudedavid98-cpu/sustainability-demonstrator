@@ -10,7 +10,7 @@ Jedes Arbeitspaket (AP) hat ein abgeschlossenes Ergebnis, wird separat gestartet
 | AP3 | Datenmodell | Datenbankschema (SQLite), Datenpunktkatalog (VS B3, ESRS-E1-Platzhalter), versionierte Konfiguration | AP1 | 1 | erledigt |
 | AP4 | Faktor-Bibliothek | Import und Versionierung UBA, BAFA, DESNZ, ProBas mit Quellenangabe | AP3 | 2 | in Arbeit |
 | AP5 | Rechenkern | CO2e- und Kostenberechnung je Scope, Szenarien, automatisierte Tests | AP3, AP4 | 2 | offen |
-| AP6 | Demo-Daten | plausibler Datensatz für das Beispielunternehmen (mehrere Jahre, stündliche Stromdaten) | AP1, AP3 | 2 | in Arbeit |
+| AP6 | Demo-Daten | plausibler Datensatz für das Beispielunternehmen (mehrere Jahre, stündliche Stromdaten) | AP1, AP3 | 2 | erledigt |
 | AP7 | 3D-Szene | Blender-Modell, optimierte glTF-Dateien, Leistungsbudget | AP1, AP2 | 2 | offen |
 | AP8 | App-Grundgerüst | Tauri-2-App mit React und React Three Fiber, Kiosk-Rahmen, Bildratenmessung | AP0 | 2 | erledigt |
 | AP9 | Dashboard und Drilldown | alle Ansichten mit echten Berechnungen, Umschalter CO2e/Euro/Jahr | AP2, AP5, AP6, AP8 | 2 | offen |
