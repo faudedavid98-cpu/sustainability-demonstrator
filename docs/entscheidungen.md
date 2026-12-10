@@ -13,6 +13,7 @@
 | 2026-12-10 | Bildschirm | Noch offen; Entwicklung für 4K, Hardware-Empfehlung mit Preisrahmen in AP1 |
 | 2026-12-10 | Code-Aufteilung | App unter `app/`, Rechenkern als eigenes Paket `packages/core` ohne Oberflächen-Abhängigkeit, damit er getrennt testbar ist (AP8) |
 | 2026-12-10 | Paketverwaltung | npm-Workspaces statt pnpm: unter Windows ohne Zusatzwerkzeug nutzbar; Wechsel später ohne Aufwand möglich (AP8) |
+| 2026-12-10 | 3D-Dateien | Fertige glTF-Modelle und Texturen über Git LFS im Repo (`assets/3d/`), Blender-Quelldateien extern in einem Cloud-Ordner; schont das LFS-Kontingent (O-09, AP8) |
 | 2026-12-10 | Tests und CI | Vitest für Rechenkern und App; GitHub Actions prüft jeden PR (Typen, Tests, Build). Windows-Installer nur auf Knopfdruck, um Actions-Minuten zu sparen (AP8) |
 
 ## Offene Punkte
@@ -27,6 +28,5 @@
 | O-06 | Branding / Corporate Design vorhanden? | AP2 | Designsystem |
 | O-07 | Mehrere Personen gleichzeitig am Bildschirm? | AP2 | Gesten, Bedienkonzept |
 | O-08 | Wer erstellt die 3D-Modelle (David, Agentur oder Claude über Blender)? | vor AP7 | Zeitplan, Qualität |
-| O-09 | Große Binärdateien (Blender, glTF): Git LFS oder getrennte Ablage? Git LFS ist im kostenlosen GitHub-Plan auf wenige GB begrenzt. | vor AP7 | Repo-Größe, Kosten |
 
 Ist ein Punkt geklärt, wandert er als Entscheidung in die Tabelle oben.
