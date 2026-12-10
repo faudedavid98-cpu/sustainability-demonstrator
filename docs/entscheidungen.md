@@ -37,9 +37,16 @@
 | 2026-12-10 | Ruhezustand (Attract) | Geführte Kamerafahrt durchs Werk (ca. 60 s) mit eingeblendeten Kernaussagen; Berührung beendet sie |
 | 2026-12-10 | Moduswechsel | Präsentationsmodus über versteckte Geste (mehrfach in eine Ecke tippen), kein sichtbarer Schalter, keine PIN |
 | 2026-12-10 | Präsentationsmodus | Mehr Tiefe (Rechenweg bis Faktorquelle, Datenqualität, Scope 2 standort-/marktbasiert) plus Szenarien mit Reglern für CO2-Preis und Maßnahmen; Zielpfad und Kosten ändern sich live |
+| 2026-12-10 | Faktor-Hauptquelle | UBA-Liste „Emissionsfaktoren für die THG-Bilanzierung von Organisationen“ (CC0), v1.1 für 2023, v2.1 ab 2024; Originaldateien mit Prüfsumme im Repo |
+| 2026-12-10 | Treibhauspotenziale | Gase einzeln speichern (CO2, CH4, N2O), Rechenkern rechnet mit AR6; nur-CO2e-Werte (z. B. DESNZ) werden als AR5 gekennzeichnet übernommen |
+| 2026-12-10 | Faktor-Prüfung | Plausibilitätsprüfung Einzelgase gegen CO2e der Quelle (±1,5 %); bei Widerspruch nur CO2e der Quelle, mit Vermerk |
 
 ## Offene Punkte
 
-Derzeit keine.
+| Nr. | Frage | Wann zu klären | Auswirkung |
+| --- | --- | --- | --- |
+| O-10 | Kostenlose Faktoren für Lacke und gefährliche Abfälle (ProBas?) | AP4-Nachtrag | Scope 3 Kat. 1 und 5 unvollständig |
+| O-11 | Residualmix für marktbasierten Strom ohne Nachweis (AIB, nicht in freigegebener Quellenliste) | AP5 | Scope 2 marktbasiert |
+| O-12 | Flugreisen mit oder ohne Nicht-CO2-Effekte (RFI) | AP5 | Scope 3 Kat. 6 |
 
 Ist ein Punkt geklärt, wandert er als Entscheidung in die Tabelle oben.

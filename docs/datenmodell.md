@@ -71,4 +71,4 @@ Die EU-Kommission hat den VSME am 3. Juli 2026 als **„Voluntary Standard“ (V
 
 ## Abgrenzung
 
-Nicht in AP3: konkrete Faktorwerte und Import (AP4), Rechenregeln im Code (AP5), Demo-Datenreihen (AP6), Anbindung an die App (AP9).
+Nicht in AP3: konkrete Faktorwerte und Import (AP4, siehe [faktor-bibliothek.md](faktor-bibliothek.md); Migration `0003_factor_library.sql` ergänzt Herkunftsangaben, Kältemittel-Gemische und die Faktor-Version je Jahr), Rechenregeln im Code (AP5), Demo-Datenreihen (AP6), Anbindung an die App (AP9).
