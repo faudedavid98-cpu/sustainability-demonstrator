@@ -14,3 +14,4 @@
 | 2026-12-10 | Zielgruppe | Mittelstand (VSME-Umfang): Beispielwerk ca. 400 Beschäftigte, ein Werk plus Lager, keine Konzernebene |
 | 2026-12-10 | Berichtsstandard | VSME zuerst, ESRS E1 später als Ausbau (AP16); Datenpunkte generisch referenziert |
 | 2026-12-10 | Scope 3 | 8 wesentliche Kategorien (1, 3, 4, 5, 6, 7, 9, 12) mit Daten, übrige begründet nicht relevant |
+| 2026-12-10 | Produkt Beispielwerk | Metallteile-Zulieferer (Zerspanung, Härteofen mit Gas, Lackierung, Montage) |

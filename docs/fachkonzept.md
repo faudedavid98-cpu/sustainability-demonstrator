@@ -16,7 +16,7 @@ Zugeschnitten auf die Zielgruppe Mittelstand, ein Unternehmen ohne Konzernebene:
 | Merkmal | Vorschlag |
 | --- | --- |
 | Name | **offen** (frei erfunden, vor Festlegung auf Verwechslung mit echten Firmen prüfen) |
-| Branche | Metallverarbeitung / Maschinenbau-Zulieferer (Zerspanung, Härterei, Lackierung, Montage) |
+| Branche | Metallteile-Zulieferer (Zerspanung, Härterei, Lackierung, Montage), entschieden 2026-12-10 |
 | Größe | ca. 400 Beschäftigte, ca. 90 Mio. € Umsatz |
 | Standorte | Hauptwerk (Produktion, Verwaltung), Logistiklager, optional Vertriebsbüro |
 | Berichtsjahre | 2023 bis 2026 (Basisjahr 2023, Verlauf und Zielpfad sichtbar) |
