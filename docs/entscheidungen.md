@@ -68,6 +68,7 @@
 | 2026-12-10 | Euro-Ansicht (AP9) | Hauptwert sind echte Kosten (Energie, Netz, Brennstoff, CO2-Abgabe); darunter klar markiert der interne CO2-Preis (150 €/t) als Schattenwert, so hat auch Scope 3 einen Euro-Wert (Davids Wahl) |
 | 2026-12-10 | Daten in der App (AP9) | Die App liest einen Schnappschuss der Datenbank (`app/src/data/demo-data.json`, erzeugt mit `db/tools/export-app-data.mjs`) und rechnet Herleitungen und Szenarien selbst mit dem Rechenkern. Ein Test prüft, dass der Schnappschuss zur Datenbank passt. Direkter Datenbankzugriff kommt mit Echtdaten (Phase 3) |
 | 2026-12-10 | Kosten-Zuordnung (AP9) | Kosten einer Quelle zählen nur in ihrer eigenen Kategorie (z. B. Härteofen in Scope 1, nicht zusätzlich in Scope 3 Kat. 3), damit nichts doppelt zählt; PV-Einspeiseerlös erscheint in der Euro-Ansicht als eigene Zeile unter Gesamt |
+| 2026-12-10 | Werte an Anlagen (AP9) | Ein Wert an einer Anlage im 3D-Werk zählt alle Scopes dieser Anlage zusammen (inkl. Vorkette, z. B. Härteofen = Scope 1 + Scope 3 Kat. 3); die Aufteilung nach Scope zeigt der Drilldown (Davids Wahl) |
 
 ## Offene Punkte
 
