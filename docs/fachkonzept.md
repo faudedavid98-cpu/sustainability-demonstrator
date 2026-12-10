@@ -98,7 +98,7 @@ Entschieden 2026-12-10: Davids eigenes Firmen-CD (Logo, Farben, Schrift). Unterl
 
 | Variante | Bildschirm | Rechner | Rahmen / Ständer | Summe ca. |
 | --- | --- | --- | --- | --- |
-| Einstieg | 65 Zoll 4K, PCAP-Touch, 24/7 (z. B. iiyama TE/TF-Serie) | Mini-PC mit Mittelklasse-GPU | mobiler Rollständer | 4.000 bis 6.000 € |
+| **Einstieg (entschieden 2026-12-10)** | 65 Zoll 4K, PCAP-Touch, 24/7 (z. B. iiyama TE/TF-Serie) | Mini-PC mit Mittelklasse-GPU | mobiler Rollständer | 4.000 bis 6.000 € |
 | Messe-Standard | 75 oder 86 Zoll 4K, PCAP, entspiegelt, 24/7 | PC mit RTX-4070-Klasse, Windows 11 IoT | Stele oder Tischgestell, Transportkiste | 8.000 bis 13.000 € |
 | Premium | 86 Zoll PCAP als Touchtisch oder Doppel-Display | Workstation-GPU | Messebau-Integration | ab 15.000 € |
 
@@ -106,7 +106,7 @@ Hinweise:
 - Günstige 86-Zoll-Schulboards (ab ca. 2.400 €) nutzen meist Infrarot-Touch und Android. Für eine 3D-App mit Windows-PC sind sie nutzbar, aber ungenauer und spiegelnder. Für Messe Empfehlung PCAP mit Anti-Glare.
 - Die 3D-Leistung hängt am Rechner, nicht am Bildschirm. 4K mit 60 fps braucht eine dedizierte GPU.
 - Mieten (Messe-Ausstatter) ist für seltene Einsätze eine Alternative.
-- **Offen:** Budget und ob ein Gerät für Messe und Kundentermin reicht (Kundentermin oft mit Laptop + externem Bildschirm einfacher).
+- Entschieden 2026-12-10: Zielklasse Einstieg, ein Gerät für Messe und Kundentermin. Entwickelt wird für 4K, sodass ein späteres 75- oder 86-Zoll-Gerät ohne Softwareänderung läuft. Konkretes Modell wird vor AP11 (Kiosk-Test) ausgewählt.
 
 ## 10. Abgrenzung
 
