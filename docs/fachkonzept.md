@@ -68,6 +68,8 @@ Entschieden 2026-12-10: alle oben genannten Kostenarten inklusive Maßnahmen-Rec
 
 ## 5. Kennzahlen
 
+Entschieden 2026-12-10: VSME-Pflichtangaben plus Steuerungsgrößen, kein Branchen-Benchmark.
+
 | Kennzahl | Einheit |
 | --- | --- |
 | CO2e gesamt, je Scope, je Standort, je Quelle | t CO2e |
