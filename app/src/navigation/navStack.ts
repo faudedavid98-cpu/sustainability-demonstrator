@@ -1,16 +1,13 @@
 /**
  * Generic drilldown navigation: a stack of levels from the start screen down
- * to the detail. Content of the levels comes later (AP9); here only the mechanics.
+ * to the detail. Ids are drill node ids (model/drill.ts) or 'scenario'.
  */
-import type { TextKey } from '../i18n/de';
 
 export interface NavLevel {
   /** Stable id, e.g. "scope-2" or "site-plant". */
   id: string;
-  /** Text key for the breadcrumb label, so it follows the language switch. */
-  labelKey: TextKey;
-  /** Values for placeholders in the label text. */
-  labelParams?: Record<string, string | number>;
+  /** Data or text key for the breadcrumb label, so it follows the language switch. */
+  labelKey: string;
 }
 
 export interface NavState {

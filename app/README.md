@@ -1,15 +1,15 @@
 # App (Tauri 2 + React + React Three Fiber)
 
-Kiosk-Anwendung für Windows. Stand AP8: Grundgerüst ohne Fachinhalte.
+Kiosk-Anwendung für Windows. Stand AP9: Dashboard, Drilldown, Info-Buttons und Szenarien mit echten Berechnungen. Bedienung und Aufbau: [docs/dashboard.md](../docs/dashboard.md).
 
 ## Was drin ist
 
 - **Kiosk-Rahmen:** Vollbild ohne Fensterrahmen, immer im Vordergrund, kein Zoom, kein Kontextmenü, keine Textauswahl, Browser-Tastenkürzel gesperrt.
 - **Rückkehr zum Start** nach 90 s ohne Berührung (Wert in `src/config.ts`).
-- **Drilldown-Mechanik:** Ebenen-Stapel mit Brotkrumen, Start- und Zurück-Knopf, Übergänge 300 ms. Inhalte sind Platzhalter (AP9).
+- **Drilldown:** Ebenen-Stapel mit Brotkrumen, Start- und Zurück-Knopf, Übergänge 300 ms; Inhalte aus dem Rechenkern (AP9).
 - **Zweisprachig Deutsch/Englisch:** Umschalter oben rechts, alle Texte in `src/i18n/de.ts` und `en.ts` (ein Test prüft, dass beide Dateien dieselben Texte haben). Nach Inaktivität zurück auf Deutsch.
-- **Besucher- und Präsentationsmodus** als Umschalter (Inhalte je Modus ab AP2/AP9).
-- **3D-Platzhalter** mit React Three Fiber (ersetzt durch das Blender-Modell in AP10).
+- **Besucher- und Präsentationsmodus:** Präsentationsmodus per versteckter Geste (3× schnell unten rechts tippen), kein sichtbarer Schalter.
+- **3D-Werk** aus AP7 mit Werten an den Anlagen (Kamerafahrten und Hervorhebungen folgen in AP10).
 - **Bildratenmessung:** 5× schnell oben links in die Ecke tippen blendet die Anzeige ein oder aus (fps, schlechtester Frame, Anteil langsamer Frames, Auflösung). In der Entwicklung ist sie an.
 - **4K-Auslegung:** Alle Größen skalieren mit der Bildschirmbreite, Touch-Ziele mindestens 4,5 rem (72 px bei Full HD, 144 px bei 4K). Die Pixeldichte der 3D-Szene ist auf 1,5 begrenzt.
 

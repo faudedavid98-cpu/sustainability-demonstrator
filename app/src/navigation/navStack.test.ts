@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { initialNavState, navReducer, type NavLevel, type NavState } from './navStack';
 
-const level = (id: string): NavLevel => ({ id, labelKey: 'placeholder.area', labelParams: { n: id } });
+const level = (id: string): NavLevel => ({ id, labelKey: `source.${id}` });
 const a = level('a');
 const b = level('b');
 const c = level('c');

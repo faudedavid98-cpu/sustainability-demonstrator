@@ -65,6 +65,9 @@
 | 2026-12-10 | Schaltbare Maßnahmen (O-16) | Geplante und umgesetzte Maßnahmen sind schaltbar; eine umgesetzte ausschalten zeigt „Was wäre ohne?“ ab 2027 |
 | 2026-12-10 | Ziel-Lücke Scope 1+2 (O-17) | Lücke von Plan 2030 ehrlich zeigen; drei schaltbare Zusatzmaßnahmen (Szenario „Plan 2030 plus“) schließen sie live |
 | 2026-12-10 | Heizwerte (O-13) | Standardwerte der EBeV 2030, Anlage 2, Teil 4 (Diesel, Benzin, Flüssiggas, Erdgas Hi/Hs 0,903) für BAFA-Umrechnung und Energie-Kennzahl VS B3 |
+| 2026-12-10 | Euro-Ansicht (AP9) | Hauptwert sind echte Kosten (Energie, Netz, Brennstoff, CO2-Abgabe); darunter klar markiert der interne CO2-Preis (150 €/t) als Schattenwert, so hat auch Scope 3 einen Euro-Wert (Davids Wahl) |
+| 2026-12-10 | Daten in der App (AP9) | Die App liest einen Schnappschuss der Datenbank (`app/src/data/demo-data.json`, erzeugt mit `db/tools/export-app-data.mjs`) und rechnet Herleitungen und Szenarien selbst mit dem Rechenkern. Ein Test prüft, dass der Schnappschuss zur Datenbank passt. Direkter Datenbankzugriff kommt mit Echtdaten (Phase 3) |
+| 2026-12-10 | Kosten-Zuordnung (AP9) | Kosten einer Quelle zählen nur in ihrer eigenen Kategorie (z. B. Härteofen in Scope 1, nicht zusätzlich in Scope 3 Kat. 3), damit nichts doppelt zählt; PV-Einspeiseerlös erscheint in der Euro-Ansicht als eigene Zeile unter Gesamt |
 
 ## Offene Punkte
 
