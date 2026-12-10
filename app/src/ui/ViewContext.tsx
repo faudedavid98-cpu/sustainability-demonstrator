@@ -22,6 +22,8 @@ export interface ViewContextValue {
   openNode: (nodeId: string) => void;
   /** Opens the scenario screen (presenter mode only). */
   openScenarios: (measureId?: number) => void;
+  /** Opens the factor library, optionally at one factor code (AP17). */
+  openLibrary: (code?: string) => void;
 }
 
 export const ViewContext = createContext<ViewContextValue | null>(null);

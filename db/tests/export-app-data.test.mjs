@@ -11,7 +11,8 @@ import { seedDemoAdjustments } from '../tools/seed-demo-adjustments.mjs';
 import { ensureAssignments, runCalculation } from '../tools/calculate.mjs';
 import { buildAppData, sumRecordsForYear } from '../tools/export-app-data.mjs';
 import { loadScenarioInput } from '../tools/lib/scenario-input.mjs';
-import { calculateScenario } from '../../packages/core/src/index.ts';
+import { calculateScenario, calculateYear, recalculateFactors, yearTotals } from '../../packages/core/src/index.ts';
+import { loadInput } from '../tools/lib/calc-input.mjs';
 
 let db;
 let fresh;
@@ -74,4 +75,43 @@ test('summed records keep the yearly quantity per stream and supplier', () => {
   assert.equal(out.length, 2);
   assert.equal(out.find((r) => r.supplierRef === null).quantity, 15);
   assert.equal(out.find((r) => r.supplierRef === 'S').quantity, 2);
+});
+
+test('library export holds every set, factor, code and adjustment', () => {
+  const lib = fresh.library;
+  assert.equal(lib.sets.length, db.prepare('SELECT count(*) AS n FROM factor_set').get().n);
+  assert.equal(lib.factors.length, db.prepare('SELECT count(*) AS n FROM emission_factor').get().n);
+  assert.ok(lib.sets.some((s) => s.purpose === 'funding'), 'BAFA set marked as funding');
+  assert.ok(lib.codes.some((c) => c.code === 'steel_purchased.cradle_to_gate'));
+  assert.equal(lib.adjustments.length, 1);
+  assert.equal(lib.adjustments[0].status, 'approved');
+  assert.ok(lib.suppliers.some((s) => s.supplierRef === 'supplier.stahlwerk_nord'));
+});
+
+test('a factor adjustment on the snapshot (no records) equals a full calculation on the database (AP17)', () => {
+  const year = 2026;
+  const { input: full } = loadInput(db, year);
+  const snap = fresh.yearData.find((y) => y.year === year);
+  const extra = [
+    {
+      id: 1000001, factorCode: 'electricity_grid.location', boundary: 'combustion', scope2Method: 'location', supplierRef: null,
+      validFromYear: year, validToYear: null, gas: 'CO2e', gasDetail: null, value: 0.25, perUnitCode: 'kWh', gwpBasis: null,
+      reason: 'Test', evidence: null, createdBy: 'A', createdAt: '2026-12-10T12:00:00Z', approvedBy: 'B', approvedAt: '2026-12-10T12:00:00Z',
+    },
+    {
+      id: 1000002, factorCode: 'natural_gas.combustion', boundary: 'combustion', scope2Method: null, supplierRef: null,
+      validFromYear: year, validToYear: null, gas: 'CO2e', gasDetail: null, value: 0.18, perUnitCode: 'kWh', gwpBasis: null,
+      reason: 'Test', evidence: null, createdBy: 'A', createdAt: '2026-12-10T12:00:00Z', approvedBy: 'B', approvedAt: '2026-12-10T12:00:00Z',
+    },
+  ];
+  const expected = calculateYear({ ...full, adjustments: [...full.adjustments, ...extra] });
+  const actual = recalculateFactors({ ...snap.input, adjustments: [...snap.input.adjustments, ...extra] }, snap.output);
+  const close = (a, b, what) => assert.ok(Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b)), `${what}: ${a} vs ${b}`);
+  const te = yearTotals(expected);
+  const ta = yearTotals(actual);
+  for (const k of ['scope1', 'scope2Location', 'scope2Market', 'scope3']) close(ta[k], te[k], k);
+  const sumCost = (o, kind) => o.costs.filter((c) => c.costKind === kind).reduce((s, c) => s + c.amountEur, 0);
+  for (const kind of ['carbon_behg', 'carbon_internal', 'energy_work', 'energy_capacity']) close(sumCost(actual, kind), sumCost(expected, kind), kind);
+  assert.equal(actual.emissions.length, expected.emissions.length);
+  assert.ok(ta.scope2Location < yearTotals(snap.output).scope2Location, 'lower grid factor lowers Scope 2');
 });

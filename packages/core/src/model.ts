@@ -330,6 +330,10 @@ export interface EmissionBucket {
   allocationStreamId: number | null;
   /** True if the quantity is a share of a parent meter (sub-meter or remainder). */
   allocated: boolean;
+  /** Factor assignment that produced the bucket (needed to re-apply factors, AP17). */
+  assignmentId: number;
+  /** Supplier of the records (supplier-specific factor adjustments). */
+  supplierRef: string | null;
 }
 
 export interface CostBucket {

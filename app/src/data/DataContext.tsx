@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Scope2Method } from '@sustainability/core';
 import dataUrl from './demo-data.json?url';
 import { parseAppData, type AppData } from './appData';
@@ -7,9 +7,28 @@ import { DATA_LABELS } from '../i18n/dataLabels';
 import { useLanguage } from '../i18n/LanguageContext';
 import { translate } from '../i18n/translate';
 import type { TextKey } from '../i18n/de';
+import { kioskConfig } from '../config';
+import {
+  approvedForCore,
+  check,
+  loadState,
+  reduce,
+  saveState,
+  type AdjustmentAction,
+  type AdjustmentError,
+  type AdjustmentState,
+} from '../library/adjustments';
+import { applyAdjustments } from '../library/effectiveData';
 
 interface DataContextValue {
+  /** Snapshot with the approved kiosk adjustments applied (latest year recalculated). */
   data: AppData;
+  /** Snapshot as exported, without kiosk adjustments. */
+  baseData: AppData;
+  /** Kiosk factor adjustments and their log (AP17). */
+  adjustments: AdjustmentState;
+  /** Runs an adjustment action; returns why it was refused, or null. */
+  adjust: (action: AdjustmentAction) => AdjustmentError | null;
   /** Drill model of one year and Scope-2 method (built once, then cached). */
   model: (year: number, method: Scope2Method) => YearModel | null;
   /** Label for data keys (source.*, ghg.*, measure.* ...) in the current language. */
@@ -38,7 +57,26 @@ export function DataProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const data = state.status === 'ready' ? state.data : null;
+  const storage = typeof window !== 'undefined' ? window.localStorage : null;
+  const [adjustments, setAdjustments] = useState<AdjustmentState>(() => loadState(storage));
+  const adjRef = useRef(adjustments);
+  adjRef.current = adjustments;
+  const adjust = useCallback(
+    (action: AdjustmentAction) => {
+      const error = check(adjRef.current, action, kioskConfig.adjustmentFourEyes);
+      if (error) return error;
+      const next = reduce(adjRef.current, action, kioskConfig.adjustmentFourEyes);
+      adjRef.current = next;
+      setAdjustments(next);
+      saveState(storage, next);
+      return null;
+    },
+    [storage],
+  );
+
+  const baseData = state.status === 'ready' ? state.data : null;
+  const approved = useMemo(() => approvedForCore(adjustments), [adjustments]);
+  const data = useMemo(() => (baseData ? applyAdjustments(baseData, approved) : null), [baseData, approved]);
   const cache = useMemo(() => new Map<string, YearModel>(), [data]);
   const model = useCallback(
     (year: number, method: Scope2Method) => {
@@ -67,7 +105,10 @@ export function DataProvider({ children }: { children: ReactNode }) {
     [data, language],
   );
 
-  const value = useMemo(() => (data ? { data, model, label } : null), [data, model, label]);
+  const value = useMemo(
+    () => (data && baseData ? { data, baseData, adjustments, adjust, model, label } : null),
+    [data, baseData, adjustments, adjust, model, label],
+  );
 
   if (state.status === 'loading') return <div className="loading">{t('loading')}</div>;
   if (state.status === 'error' || !value)
