@@ -63,10 +63,16 @@ Die Dächer sind eigene Knoten, damit die App sie ausblenden und das Innere zeig
 
 Techniken: Meshopt-Kompression, gleiche Objekte (Bäume, Fahrzeuge, Maschinen, Regale, Paletten, Personen, Laternen, PV-Module) als GPU-Instanzen, je benannter Gruppe ein Netz mit Vertex-Farben. Die Zeichenaufrufe sind mit 124 von 150 die knappste Größe: weitere Objektarten möglichst als Teil eines vorhandenen Netzes anlegen. Bei so wenig Geometrie braucht es keine Detailstufen (LOD). Gemessen wird die echte Bildrate auf der Zielhardware in AP11; die Werte oben kommen aus `npm run scene:check`.
 
-## Übergabe an AP10
+## In der App (AP10)
 
-- Objekt finden: `scene.getObjectByName('hardening_furnace')`, Zuordnung zu Daten über `extras.source`.
-- Beschriftung und Kamerafahrt: Punkte aus `plant.manifest.json` (`anchors`, `attract`).
-- Wärmepumpe nur ab Jahr 2026 zeigen (`extras.activeFrom`).
-- Dach ausblenden: `hall_roof`, `warehouse_roof`, `hardening_roof`, `paint_roof`.
-- Farben kommen als Vertex-Farben (`COLOR_0`); beim Hervorheben das Material klonen, nicht die Farbe des geteilten Materials ändern.
+Code: `app/src/scene/` (Regeln in `focus.ts`, getestet in `focus.test.ts`), Ruhezustand in `app/src/attract/`.
+
+- **Kamerafahrt:** Antippen einer Anlage fährt die Kamera in 900 ms (weich an- und auslaufend) hin. Blick steil von Süden, Abstand aus dem Kamerapunkt im Manifest. Ist das Panel rechts offen, rückt die Bildmitte per View-Offset in den freien linken Teil (40 % der Breite). Scope- und Kategorie-Ebenen zeigen alle betroffenen Objekte auf einmal. Neue Eingabe während der Fahrt: Kamera fährt von der aktuellen Lage direkt zum neuen Ziel.
+- **Hervorhebung:** Objekte der Ebene bekommen ihre Scope-Farbe (S1 `#162f82`, S2 `#027ab6`, S3 `#2bd4bd`), die angetippte Anlage zusätzlich ein leichtes Pulsieren. Je Netz wird das Material einmal geklont; das geteilte Material bleibt unberührt.
+- **Dächer:** fahren weg, sobald eine Anlage im Gebäude hervorgehoben ist. Klimageräte gehen mit, Abluft und Lackier-Abluftgerät werden auf Dachhöhe abgeschnitten (Clipping-Ebene).
+- **Lieferwege:** Punkte fließen auf allen vier Wegen (ein instanziertes Netz, ein Zeichenaufruf); auf Scope-3-Ebenen schneller und größer.
+- **Wärmepumpe:** nur ab Berichtsjahr 2026 sichtbar (`extras.activeFrom`).
+- **Ruhezustand:** Start der App und nach 90 s ohne Berührung (nur Besuchermodus). Fünf Stationen aus dem Manifest, je 12 s (3,5 s Fahrt, dann langsames Kreisen), zusammen 60 s, in Schleife. Je Station eine Kernaussage, Zahlen live aus dem Rechenkern (`statements.ts`). Erste Berührung beendet ihn und wird nicht an das Werk weitergegeben.
+- **Zwei-Finger-Geste:** Zwei Finger nah beieinander (höchstens 25 % der Breite auseinander) auf dem Werk drehen es um bis zu ±55° und zoomen zwischen 0,55× und 1,6× des Abstands der Ebene (`gesture.ts`). Finger weiter auseinander gelten als zwei Personen und werden ignoriert. Die nächste Ebene beginnt wieder mit ihrer eigenen Ansicht; eine Beschriftung unter einem Finger öffnet sich nicht. Am Entwicklungs-PC zoomt das Mausrad.
+- **Beschriftungen:** hinter dem Panel und unter der Kopfleiste ausgeblendet; die geöffnete Anlage behält ihre Beschriftung.
+- **Budget:** +1 Zeichenaufruf (Lieferweg-Punkte), sonst nur Farben, Deckkraft und Sichtbarkeit. Im Entwicklungsmodus liegt `window.__glInfo` (Zeichenaufrufe und Dreiecke des letzten Bilds) für Messungen in AP11 bereit.

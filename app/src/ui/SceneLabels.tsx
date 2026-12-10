@@ -1,6 +1,6 @@
 import { useData } from '../data/DataContext';
 import { assetValueWithin, dominantScope, labelSetFor, nodeValue } from '../model/drill';
-import { LABEL_SETS, assetByAnchor } from '../model/sceneAssets';
+import { LABEL_SETS, SCENE_ASSETS, assetByAnchor } from '../model/sceneAssets';
 import { formatValueText } from '../model/format';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useView } from './ViewContext';
@@ -19,7 +19,10 @@ export function SceneLabels({ elements, hidden }: { elements: Map<string, HTMLEl
   const activeAnchor = current?.kind === 'asset' ? current.id.slice('asset:'.length) : null;
   const activeSource = current?.sourceCode ?? null;
 
-  const labels = LABEL_SETS[set].flatMap((anchor) => {
+  // the opened object always keeps its label, even if it is not part of the level's set (AP10)
+  const opened = activeAnchor ?? (activeSource ? SCENE_ASSETS.find((a) => a.sources.length === 1 && a.sources[0] === activeSource)?.anchor : null);
+  const anchors = opened && !LABEL_SETS[set].includes(opened) ? [...LABEL_SETS[set], opened] : LABEL_SETS[set];
+  const labels = anchors.flatMap((anchor) => {
     const asset = assetByAnchor.get(anchor)!;
     // inside a scope or deeper: only the values within that part of the tree
     const v = assetValueWithin(model, anchor, set === 'overview' ? model.root : context);
