@@ -10,6 +10,7 @@ import { useLanguage } from './i18n/LanguageContext';
 import { DEFAULT_LANGUAGE, LANGUAGES } from './i18n/translate';
 import type { ValueUnit } from './model/drill';
 import { initialNavState, navReducer } from './navigation/navStack';
+import { LibraryView } from './library/LibraryView';
 import { ScenarioView } from './scenario/ScenarioView';
 import { defaultScenarioState, runScenario, type ScenarioState } from './scenario/scenarioRun';
 import { PlantScene } from './scene/PlantScene';
@@ -23,6 +24,7 @@ import { ViewContext, type ViewContextValue } from './ui/ViewContext';
 import brandLogo from './assets/ubineum-logo.svg';
 
 const SCENARIO_LEVEL = 'scenario';
+const LIBRARY_LEVEL = 'library';
 
 export function App() {
   useKioskGuards();
@@ -39,13 +41,16 @@ export function App() {
   const [info, setInfo] = useState<InfoTarget | null>(null);
   const [scenarioState, setScenarioState] = useState<ScenarioState>(() => defaultScenarioState(data));
   const [highlightMeasureId, setHighlightMeasureId] = useState<number | null>(null);
+  const [libraryCode, setLibraryCode] = useState<string | null>(null);
   const labelElements = useRef(new Map<string, HTMLElement>()).current;
 
   const scenario = useMemo(() => runScenario(data, scenarioState), [data, scenarioState]);
   const model = getModel(year, method)!;
   const top = nav.stack[nav.stack.length - 1];
   const onScenario = top?.id === SCENARIO_LEVEL;
-  const current = top && !onScenario ? (model.nodes.get(top.id) ?? null) : null;
+  const onLibrary = top?.id === LIBRARY_LEVEL;
+  const onFull = onScenario || onLibrary;
+  const current = top && !onFull ? (model.nodes.get(top.id) ?? null) : null;
 
   const goHome = useCallback(() => dispatch({ type: 'home' }), []);
 
@@ -108,6 +113,15 @@ export function App() {
     [onScenario],
   );
 
+  const openLibrary = useCallback(
+    (code?: string) => {
+      setInfo(null);
+      setLibraryCode(code ?? null);
+      if (!onLibrary) dispatch({ type: 'push', level: { id: LIBRARY_LEVEL, labelKey: 'lib.title' } });
+    },
+    [onLibrary],
+  );
+
   const view: ViewContextValue = {
     year,
     unit,
@@ -118,6 +132,7 @@ export function App() {
     setYear,
     openNode,
     openScenarios,
+    openLibrary,
     scenario,
     scenarioState,
     setScenarioState,
@@ -131,11 +146,11 @@ export function App() {
         <div
           className="kiosk"
           data-mode={mode}
-          data-level={onScenario ? 'scenario' : depth === 0 ? 'overview' : 'detail'}
+          data-level={onScenario ? 'scenario' : onLibrary ? 'library' : depth === 0 ? 'overview' : 'detail'}
           style={{ '--transition-ms': `${kioskConfig.transitionMs}ms` } as CSSProperties}
         >
           <PlantScene labelElements={labelElements} />
-          <SceneLabels elements={labelElements} hidden={onScenario} />
+          <SceneLabels elements={labelElements} hidden={onFull} />
 
           <header className="topbar">
             <div className="brand-logo">
@@ -145,6 +160,9 @@ export function App() {
               {t('nav.start')}
             </button>
             <Breadcrumb stack={nav.stack} onJump={(d) => dispatch({ type: 'jump', depth: d })} />
+            <button type="button" className={onLibrary ? 'btn active' : 'btn'} onClick={() => openLibrary()}>
+              {t('lib.open')}
+            </button>
             <div className="switch" role="group" aria-label={t('year.label')}>
               {data.years.map((y) => (
                 <button key={y} type="button" className={year === y ? 'btn active' : 'btn'} onClick={() => setYear(y)}>
@@ -196,7 +214,7 @@ export function App() {
 
           <main className="content">
             {depth === 0 && <KpiBar />}
-            {top && !onScenario && (
+            {top && !onFull && (
               <div key={top.id} className={`view view-${nav.direction} view-panel`}>
                 <DrillPanel nodeId={top.id} />
               </div>
@@ -204,6 +222,11 @@ export function App() {
             {onScenario && (
               <div className={`view view-${nav.direction} view-full`}>
                 <ScenarioView highlightMeasureId={highlightMeasureId} />
+              </div>
+            )}
+            {onLibrary && (
+              <div className={`view view-${nav.direction} view-full`}>
+                <LibraryView initialCode={libraryCode} />
               </div>
             )}
           </main>

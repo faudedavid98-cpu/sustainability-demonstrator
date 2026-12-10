@@ -14,6 +14,8 @@ export const kioskConfig = {
   presenterToggleWindowMs: 1_500,
   /** Device pixel ratio range for the 3D canvas. Upper bound limits 4K GPU load. */
   canvasDpr: [1, 1.5] as [number, number],
+  /** Factor adjustments need a second person to approve (decision AP17, four eyes). */
+  adjustmentFourEyes: true,
 } as const;
 
 export type PresentationMode = 'visitor' | 'presenter';

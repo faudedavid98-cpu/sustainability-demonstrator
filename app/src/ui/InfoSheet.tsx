@@ -72,7 +72,10 @@ function NodeInfo({ nodeId, unit }: { nodeId: string; unit: ValueUnit }) {
       <div className="info-value">{formatValueText(value, unit, language)}{unit === 'co2e' ? ' CO₂e' : ''}</div>
 
       {unit === 'co2e' && node.kind === 'line' && (
-        <pre className="derivation">{lineText(node).join('\n')}</pre>
+        <>
+          <pre className="derivation">{lineText(node).join('\n')}</pre>
+          <LibraryLink line={node} />
+        </>
       )}
 
       {children.length + (unit === 'co2e' ? lines.length : 0) > 0 && node.kind !== 'line' && (
@@ -104,9 +107,10 @@ function NodeInfo({ nodeId, unit }: { nodeId: string; unit: ValueUnit }) {
         <>
           <h3 className="eyebrow">{t('panel.calc')}</h3>
           {lines.map((l) => (
-            <pre key={l.id} className="derivation">
-              {lineText(l).join('\n')}
-            </pre>
+            <div key={l.id}>
+              <pre className="derivation">{lineText(l).join('\n')}</pre>
+              <LibraryLink line={l} />
+            </div>
           ))}
         </>
       )}
@@ -128,6 +132,19 @@ function NodeInfo({ nodeId, unit }: { nodeId: string; unit: ValueUnit }) {
 
       <Notes issues={node.emission?.notes ?? []} presenter={presenter} />
     </>
+  );
+}
+
+/** Jump from a calculation line to its factor in the library (AP17). */
+function LibraryLink({ line }: { line: DrillNode }) {
+  const { t } = useLanguage();
+  const { openLibrary } = useView();
+  const f = line.emission?.emissionLine?.factor;
+  if (!f || f.provenance.kind === 'contract') return null;
+  return (
+    <button type="button" className="link-btn" onClick={() => openLibrary(f.code)}>
+      {t('lib.infoLink')}
+    </button>
   );
 }
 

@@ -89,6 +89,8 @@ const de: Labels = {
   'scenario.funding_saving': 'Förderrelevante Einsparung (BAFA)',
   'asset.supplier_steel': 'Stahlwerk',
   'asset.supplier_aluminium': 'Aluminiumhütte',
+  'supplier.stahlwerk_nord': 'Stahlwerk Nord',
+  'supplier.steel_market': 'Stahlhandel (Marktware)',
   'asset.customers': 'Kunden',
   'asset.commuting_town': 'Pendeln und Reisen',
 };
@@ -174,6 +176,8 @@ const en: Labels = {
   'scenario.funding_saving': 'Funding-relevant saving (BAFA)',
   'asset.supplier_steel': 'Steel mill',
   'asset.supplier_aluminium': 'Aluminium smelter',
+  'supplier.stahlwerk_nord': 'Stahlwerk Nord',
+  'supplier.steel_market': 'Steel trader (market goods)',
   'asset.customers': 'Customers',
   'asset.commuting_town': 'Commuting and travel',
 };

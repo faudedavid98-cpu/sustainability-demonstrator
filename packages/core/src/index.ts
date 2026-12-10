@@ -1,5 +1,5 @@
 export { convertMass, UnitTable, type MassUnit } from './units.ts';
-export { calculateYear, ENGINE_VERSION } from './engine.ts';
+export { calculateYear, recalculateFactors, ENGINE_VERSION } from './engine.ts';
 export { deriveAssignments, type FactorCode, type AssignmentDraft } from './assignments.ts';
 export { explainEmissions, explainCosts, findExplanation } from './explain.ts';
 export type { Explanation, EmissionLine, CostLine, GasTerm, MonthValue, EmissionExplainOptions } from './explain.ts';
@@ -10,3 +10,4 @@ export { calculateScenario, gridRatioFor, scopeValue } from './scenario.ts';
 export type * from './scenario.ts';
 export { explainScenarioYear, explainTargetPoint, explainMeasure, renderScenarioExplanation } from './scenario-explain.ts';
 export type { ScenarioExplanation, ScenarioExplanationKind } from './scenario-explain.ts';
+export { factorVersions, yearTotals, type FactorVersion } from './library.ts';

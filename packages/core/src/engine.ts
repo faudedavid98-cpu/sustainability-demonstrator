@@ -23,7 +23,7 @@ import type {
 import { monthKey, overlapShare, parseIsoUtc, yearCalendar, type YearCalendar } from './time.ts';
 import { UnitTable } from './units.ts';
 
-export const ENGINE_VERSION = '0.5.0';
+export const ENGINE_VERSION = '0.6.0';
 
 /** A record (or the share of it) attributed to one target source. */
 interface Slice {
@@ -56,10 +56,10 @@ interface Context {
   contractCache: Map<string, EnergyContract | null>;
 }
 
-export function calculateYear(input: CalculationInput): CalculationOutput {
+function createContext(input: CalculationInput): Context {
   const issues: Issue[] = [];
   const gwp = new GwpTable(input.config.gwpSet, input.gwpValues, input.refrigerantComponents);
-  const ctx: Context = {
+  return {
     input,
     cal: yearCalendar(input.reportingYear, input.config.timeZone),
     units: new UnitTable(input.units),
@@ -75,6 +75,10 @@ export function calculateYear(input: CalculationInput): CalculationOutput {
     contractKwh: new Map(),
     contractCache: new Map(),
   };
+}
+
+export function calculateYear(input: CalculationInput): CalculationOutput {
+  const ctx = createContext(input);
 
   const recordsByStream = groupRecordsInYear(ctx);
   const assignmentsByStream = new Map<number, FactorAssignment[]>();
@@ -146,7 +150,7 @@ export function calculateYear(input: CalculationInput): CalculationOutput {
     factors: [...ctx.resolver.resolved.values(), ...ctx.extraFactors.values()].sort((a, b) => a.key.localeCompare(b.key)),
     emissions: emissionList,
     costs,
-    issues: dedupeIssues(issues),
+    issues: dedupeIssues(ctx.issues),
   };
 }
 
@@ -512,7 +516,8 @@ function addEmission(
   const month = monthKey(ctx.cal, slice.startMs);
   const qFactorUnit = quantity * conv;
   const method = scope === 2 ? scope2Method : null;
-  const prefix = `${month}|${stream.id}|${slice.sourceId}|${slice.allocationStreamId ?? '-'}|${a.resultCategoryCode}|${method ?? '-'}|${f.key}|`;
+  const supplierRef = slice.record.supplierRef ?? null;
+  const prefix = `${month}|${stream.id}|${slice.sourceId}|${slice.allocationStreamId ?? '-'}|${a.resultCategoryCode}|${method ?? '-'}|${a.id}|${supplierRef ?? '-'}|${f.key}|`;
   for (const g of f.gases) {
     const gasKg = qFactorUnit * g.valuePerUnit;
     buckets.add(prefix + g.key, quantity, qFactorUnit, gasKg, g.gwp, slice.record.dataQuality, () => ({
@@ -536,6 +541,8 @@ function addEmission(
       quality: { measured: 0, calculated: 0, estimated: 0 },
       allocationStreamId: slice.allocationStreamId,
       allocated: slice.allocated,
+      assignmentId: a.id,
+      supplierRef,
     }));
   }
 }
@@ -558,8 +565,16 @@ class BucketMap {
     cur.quality[dq] += quantity;
   }
 
-  list(): EmissionBucket[] {
-    return [...this.map.entries()].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map(([, v]) => v);
+  /** Sorted buckets; `recordCounts` (key prefix → count) restores counts after recalculateFactors. */
+  list(recordCounts?: Map<string, number>): EmissionBucket[] {
+    const sorted = [...this.map.entries()].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+    if (recordCounts)
+      for (const [key, b] of sorted) {
+        const prefix = key.slice(0, key.indexOf(`|${b.factorKey}|`) + 1);
+        const n = recordCounts.get(prefix);
+        if (n !== undefined) b.recordCount = n;
+      }
+    return sorted.map(([, v]) => v);
   }
 }
 
@@ -683,7 +698,12 @@ function calculateCosts(ctx: Context, slicesByStream: Map<number, Slice[]>, emis
     }
   }
 
-  // 3. carbon prices on emission buckets
+  addCarbonCosts(ctx, emissions, costs);
+  return costs.list();
+}
+
+/** 3. Carbon prices on emission buckets (market price on fuel combustion, internal shadow price on every tonne). */
+function addCarbonCosts(ctx: Context, emissions: EmissionBucket[], costs: CostMap): void {
   const monthStart = (month: string) => ctx.cal.monthStartsMs[Number(month.slice(5)) - 1]!;
   for (const b of emissions) {
     const t = b.co2eKg / 1000;
@@ -727,7 +747,135 @@ function calculateCosts(ctx: Context, slicesByStream: Map<number, Slice[]>, emis
       isShadow: true,
     });
   }
-  return costs.list();
+}
+
+// ---------------------------------------------------------------------------
+// Re-apply factors (AP17)
+// ---------------------------------------------------------------------------
+
+/** Issues that depend on the factors; recalculateFactors rebuilds them. */
+const FACTOR_ISSUES = new Set<Issue['code']>([
+  'factor_missing',
+  'factor_region_fallback',
+  'factor_year_mismatch',
+  'gwp_basis_ar5',
+  'gwp_missing',
+  'rfi_applied',
+  'market_fallback_location',
+  'contract_missing',
+  'certificates_insufficient',
+]);
+
+const QUALITIES: DataQuality[] = ['measured', 'calculated', 'estimated'];
+const CARBON_KINDS = new Set<PriceKind>(['carbon_behg', 'carbon_ets2', 'carbon_internal']);
+
+/**
+ * Recalculates a year after factors or factor adjustments changed, without
+ * the raw records (the kiosk snapshot has none, AP17).
+ *
+ * The engine is linear in the factors: each emission bucket keeps the
+ * activity quantity it was built from (per assignment, supplier, month and
+ * data quality). This function runs the same factor steps as calculateYear
+ * on those quantities: factor lookup with the adjustments of `input`, RFI,
+ * market-based Scope 2 with certificates and fallback, then the carbon
+ * prices. Quantity-based costs (energy, grid, capacity) do not depend on
+ * factors and are taken over unchanged. Result: the same output as
+ * calculateYear on the full records with the new adjustments.
+ */
+export function recalculateFactors(input: CalculationInput, previous: CalculationOutput): CalculationOutput {
+  if (previous.reportingYear !== input.reportingYear) throw new Error('recalculateFactors: Jahr passt nicht zum Ergebnis');
+  const ctx = createContext(input);
+  const assignmentById = new Map(input.assignments.map((a) => [a.id, a]));
+
+  // 1. activity quantities per origin (one origin = one emitSlice call of calculateYear)
+  interface Origin {
+    first: EmissionBucket;
+    method: Scope2Method | null;
+    factorKeys: Set<string>;
+    quality: Record<DataQuality, number>;
+    recordCount: number;
+  }
+  const origins = new Map<string, Origin>();
+  for (const b of previous.emissions) {
+    const a = assignmentById.get(b.assignmentId);
+    if (!a) throw new Error(`recalculateFactors: Zuordnung ${b.assignmentId} fehlt`);
+    const method = b.scope === 2 ? b.scope2Method : a.scope2Method;
+    const key = `${b.month}|${b.streamId}|${b.sourceId}|${b.allocationStreamId ?? '-'}|${b.categoryCode}|${method ?? '-'}|${b.assignmentId}|${b.supplierRef ?? '-'}|${b.quantityUnit}`;
+    let o = origins.get(key);
+    if (!o) {
+      o = { first: b, method, factorKeys: new Set(), quality: { measured: 0, calculated: 0, estimated: 0 }, recordCount: 0 };
+      origins.set(key, o);
+    }
+    // every gas row of a factor carries the full quantity: count each factor once
+    if (o.factorKeys.has(b.factorKey)) continue;
+    o.factorKeys.add(b.factorKey);
+    for (const q of QUALITIES) o.quality[q] += b.quality[q];
+    o.recordCount = Math.max(o.recordCount, b.recordCount);
+  }
+
+  const monthStartMs = (month: string) => ctx.cal.monthStartsMs[Number(month.slice(5)) - 1]!;
+  const sliceOf = (o: Origin, quality: DataQuality, quantity: number): Slice => {
+    const b = o.first;
+    const startMs = monthStartMs(b.month);
+    const m = Number(b.month.slice(5));
+    const endMs = m < 12 ? monthStartMs(`${b.month.slice(0, 5)}${String(m + 1).padStart(2, '0')}`) : ctx.cal.endMs;
+    return {
+      record: { id: 0, streamId: b.streamId, periodStart: '', periodEnd: '', quantity, unitCode: b.quantityUnit, dataQuality: quality, spendEur: null, supplierRef: b.supplierRef },
+      startMs,
+      endMs,
+      month: b.month,
+      quantity,
+      sourceId: b.sourceId,
+      allocationStreamId: b.allocationStreamId,
+      allocated: b.allocated,
+    };
+  };
+
+  // 2. kWh per contract (certificate coverage), counted once per stream like calculateYear
+  const firstLocation = new Map<number, number>();
+  for (const a of [...input.assignments].sort((x, y) => x.id - y.id))
+    if (a.scope2Method === 'location' && !firstLocation.has(a.streamId)) firstLocation.set(a.streamId, a.id);
+  for (const o of origins.values()) {
+    if (o.method !== 'location' || firstLocation.get(o.first.streamId) !== o.first.assignmentId) continue;
+    const stream = ctx.streamById.get(o.first.streamId)!;
+    const toKwh = ctx.units.factor(stream.unitCode, 'kWh') ?? 0;
+    const c = contractFor(ctx, stream, monthStartMs(o.first.month));
+    const qty = QUALITIES.reduce((s, q) => s + o.quality[q], 0);
+    if (c) ctx.contractKwh.set(c.id, (ctx.contractKwh.get(c.id) ?? 0) + qty * toKwh);
+  }
+
+  // 3. emissions with the current factors
+  const buckets = new BucketMap();
+  const countByPrefix = new Map<string, number>();
+  for (const o of [...origins.values()].sort((x, y) => x.first.streamId - y.first.streamId || x.first.assignmentId - y.first.assignmentId)) {
+    const stream = ctx.streamById.get(o.first.streamId)!;
+    const a = assignmentById.get(o.first.assignmentId)!;
+    const used = QUALITIES.filter((q) => o.quality[q] !== 0);
+    // a zero quantity still makes a (zero) bucket in calculateYear
+    if (used.length === 0) emitSlice(stream, sliceOf(o, 'measured', 0), a, o.method, ctx, buckets);
+    for (const q of used) emitSlice(stream, sliceOf(o, q, o.quality[q]), a, o.method, ctx, buckets);
+    const b = o.first;
+    countByPrefix.set(
+      `${b.month}|${b.streamId}|${b.sourceId}|${b.allocationStreamId ?? '-'}|${b.categoryCode}|${b.scope === 2 ? (o.method ?? '-') : '-'}|${b.assignmentId}|${b.supplierRef ?? '-'}|`,
+      o.recordCount,
+    );
+  }
+  const emissionList = buckets.list(countByPrefix);
+
+  // 4. costs: quantity-based ones unchanged, carbon prices from the new emissions
+  const costs = new CostMap();
+  for (const c of previous.costs) if (!CARBON_KINDS.has(c.costKind)) costs.add(c);
+  addCarbonCosts(ctx, emissionList, costs);
+
+  return {
+    engineVersion: ENGINE_VERSION,
+    reportingYear: input.reportingYear,
+    config: input.config,
+    factors: [...ctx.resolver.resolved.values(), ...ctx.extraFactors.values()].sort((a, b) => a.key.localeCompare(b.key)),
+    emissions: emissionList,
+    costs: costs.list(),
+    issues: dedupeIssues([...previous.issues.filter((i) => !FACTOR_ISSUES.has(i.code)), ...ctx.issues]),
+  };
 }
 
 // ---------------------------------------------------------------------------

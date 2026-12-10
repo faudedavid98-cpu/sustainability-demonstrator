@@ -9,7 +9,7 @@
 // Raw records are dropped (explanations work on monthly buckets); the scenario reference
 // year keeps one summed record per stream and supplier, which is all the scenario needs.
 
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
@@ -17,7 +17,7 @@ import { calculateYear, localMidnightUtcMs } from '../../packages/core/src/index
 import { loadInput, readConfig } from './lib/calc-input.mjs';
 import { loadScenarioInput, readActuals } from './lib/scenario-input.mjs';
 
-export const APP_DATA_VERSION = 1;
+export const APP_DATA_VERSION = 2;
 
 /** One record per stream and supplier covering exactly the local calendar year. */
 export function sumRecordsForYear(input) {
@@ -53,6 +53,52 @@ function readTranslations(db) {
 function readOrgName(db) {
   const r = db.prepare("SELECT name_key AS k FROM org_unit WHERE parent_id IS NULL ORDER BY id LIMIT 1").get();
   return r?.k ?? null;
+}
+
+/**
+ * The whole factor library for the in-app library view (AP17): every imported set
+ * (incl. BAFA funding values), every factor row, the code catalogue, all adjustments
+ * with their status history, and which suppliers deliver which stream.
+ */
+export function readLibrary(db) {
+  const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+  const catalogue = JSON.parse(readFileSync(`${root}/data/factors/codes.json`, 'utf8')).codes;
+  return {
+    sets: db
+      .prepare(
+        `SELECT id, publisher, title, version, url, license, reference_year AS referenceYear, region, purpose, published_on AS publishedOn
+         FROM factor_set ORDER BY id`,
+      )
+      .all()
+      .map((r) => ({ ...r })),
+    factors: db
+      .prepare(
+        `SELECT id, factor_set_id AS factorSetId, code, activity_type AS activityType, region, valid_year AS validYear, gas,
+                gas_detail AS gasDetail, value, per_unit_code AS perUnitCode, boundary, scope2_method AS scope2Method,
+                gwp_basis AS gwpBasis, source_ref AS sourceRef, note
+         FROM emission_factor ORDER BY id`,
+      )
+      .all()
+      .map((r) => ({ ...r })),
+    codes: catalogue.map((c) => ({ code: c.code, activityType: c.activity_type, unit: c.unit, boundary: c.boundary, categoryCode: c.category, descriptionDe: c.de })),
+    adjustments: db
+      .prepare(
+        `SELECT id, factor_code AS factorCode, boundary, scope2_method AS scope2Method, supplier_ref AS supplierRef,
+                valid_from_year AS validFromYear, valid_to_year AS validToYear, gas, gas_detail AS gasDetail, value,
+                per_unit_code AS perUnitCode, gwp_basis AS gwpBasis, reason, evidence, status, created_by AS createdBy,
+                created_at AS createdAt, approved_by AS approvedBy, approved_at AS approvedAt, withdrawn_reason AS withdrawnReason
+         FROM factor_adjustment ORDER BY id`,
+      )
+      .all()
+      .map((r) => ({ ...r })),
+    suppliers: db
+      .prepare(
+        `SELECT DISTINCT stream_id AS streamId, supplier_ref AS supplierRef FROM activity_record
+         WHERE supplier_ref IS NOT NULL AND superseded_by IS NULL ORDER BY 1, 2`,
+      )
+      .all()
+      .map((r) => ({ ...r })),
+  };
 }
 
 export function buildAppData(db) {
@@ -99,6 +145,7 @@ export function buildAppData(db) {
     translations: readTranslations(db),
     yearData,
     scenario,
+    library: readLibrary(db),
   };
 }
 

@@ -69,6 +69,10 @@
 | 2026-12-10 | Daten in der App (AP9) | Die App liest einen Schnappschuss der Datenbank (`app/src/data/demo-data.json`, erzeugt mit `db/tools/export-app-data.mjs`) und rechnet Herleitungen und Szenarien selbst mit dem Rechenkern. Ein Test prüft, dass der Schnappschuss zur Datenbank passt. Direkter Datenbankzugriff kommt mit Echtdaten (Phase 3) |
 | 2026-12-10 | Kosten-Zuordnung (AP9) | Kosten einer Quelle zählen nur in ihrer eigenen Kategorie (z. B. Härteofen in Scope 1, nicht zusätzlich in Scope 3 Kat. 3), damit nichts doppelt zählt; PV-Einspeiseerlös erscheint in der Euro-Ansicht als eigene Zeile unter Gesamt |
 | 2026-12-10 | Werte an Anlagen (AP9) | Ein Wert an einer Anlage im 3D-Werk zählt alle Scopes dieser Anlage zusammen (inkl. Vorkette, z. B. Härteofen = Scope 1 + Scope 3 Kat. 3); die Aufteilung nach Scope zeigt der Drilldown (Davids Wahl) |
+| 2026-12-10 | Faktor-Anpassung am Kiosk (AP17) | Anpassungen aus der App bleiben dauerhaft auf dem Kiosk gespeichert (mit Protokoll), die Zahlen rechnen sofort neu; im Präsentationsmodus setzt ein Knopf alles auf den Demo-Stand zurück. Werte aus der Firmendatenbank bleiben unberührt (Davids Wahl) |
+| 2026-12-10 | Freigabe von Anpassungen (AP17) | Vier-Augen-Prinzip: eine Person legt den Entwurf mit Grund an, eine andere gibt mit ihrem Namen frei; erst dann wirkt der Wert. Ohne Anmeldung sind Namen nur Text, echte Anmeldung kommt mit Echtdaten (Davids Wahl) |
+| 2026-12-10 | Wirkung von Kiosk-Anpassungen (AP17) | Eine Anpassung in der App gilt ab dem jüngsten Berichtsjahr (Demo: 2026); Vorjahre bleiben beim freigegebenen Stand. Ändern heißt: zurückziehen (mit Grund) und neu anlegen |
+| 2026-12-10 | Neuberechnung ohne Rohdaten (AP17) | Der Rechenkern rechnet nach einer Faktor-Änderung aus den gespeicherten Monatsmengen je Zuordnung und Lieferant neu (`recalculateFactors`); ein Test zeigt, dass das Ergebnis der vollen Rechnung auf allen Stundenwerten entspricht |
 
 ## Offene Punkte
 

@@ -201,6 +201,7 @@ function ChildRow({ model, node, parentNode, unit }: { model: YearModel; node: D
 export function EmissionCalc({ line }: { line: DrillNode }) {
   const { t, language } = useLanguage();
   const { label } = useData();
+  const { openLibrary } = useView();
   const el = line.emission!.emissionLine!;
   const q = el.quality;
   const total = q.measured + q.calculated + q.estimated || 1;
@@ -242,6 +243,11 @@ export function EmissionCalc({ line }: { line: DrillNode }) {
           <InfoButton target={{ kind: 'node', nodeId: line.id, unit: 'co2e' }} />
         </div>
       </div>
+      {p.kind !== 'contract' && (
+        <button type="button" className="link-btn" onClick={() => openLibrary(el.factor.code)}>
+          {t('lib.infoLink')}
+        </button>
+      )}
     </div>
   );
 }

@@ -1,6 +1,6 @@
 # Faktor-Bibliothek (AP4)
 
-Stand: 2026-12-10. Daten: [data/factors/](../data/factors/), Werkzeuge: [db/tools/](../db/tools/), Prüfungen: [db/tests/factors.test.mjs](../db/tests/factors.test.mjs).
+Stand: 2026-12-10. Anzeige und Anpassung in der App: [faktor-bibliothek-app.md](faktor-bibliothek-app.md). Daten: [data/factors/](../data/factors/), Werkzeuge: [db/tools/](../db/tools/), Prüfungen: [db/tests/factors.test.mjs](../db/tests/factors.test.mjs).
 
 ## Kurz erklärt
 
