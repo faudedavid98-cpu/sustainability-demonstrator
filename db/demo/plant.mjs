@@ -182,24 +182,126 @@ export const MATERIAL_PRICE_EUR_PER_T = {
 };
 
 // ---------------------------------------------------------------------------
-// Measures (done and planned) and the "Plan 2030" scenario
+// Measures (done and planned) and the "Plan 2030" scenario.
+// Uniform effect format (AP18, packages/core/src/scenario.ts): each effect changes
+// one data stream per full year: relative (% of the reference year), absolute
+// (quantity per year) or supplier_share. opex = running costs WITHOUT energy and
+// CO2 costs (those follow from the effects). Implemented measures are already in
+// the actual data; their effects describe what they changed and are only used to
+// switch them off ("what if we had not done it?", decision 2026-12-10).
 // ---------------------------------------------------------------------------
 export const MEASURES = [
-  { id: 1, key: 'pv_extension_2024', src: 'pv_roof', start: 2024, capex: 520000, opex: -95000, life: 25, change: { stream: 'pv_generation', kwp_from: 400, kwp_to: 950 }, de: 'PV-Erweiterung Dach auf 950 kWp', en: 'Rooftop PV extended to 950 kWp', done: true },
-  { id: 2, key: 'green_power_2025', src: 'electricity_plant', start: 2025, capex: 0, opex: 18000, life: 1, change: { contract: 'Industriestrom Grün', market_factor: 0 }, de: 'Ökostrom mit Herkunftsnachweisen', en: 'Green power with guarantees of origin', done: true },
-  { id: 3, key: 'fleet_ev_2024_2026', src: 'fleet_cars', start: 2024, capex: 60000, opex: -21000, life: 6, change: { cars_electric_from: 4, cars_electric_to: 14 }, de: 'Pkw-Flotte auf E-Autos umstellen (Stufe 1)', en: 'Fleet switch to electric cars (stage 1)', done: true },
-  { id: 4, key: 'heat_pump_2026', src: 'hall_heating', start: 2026, capex: 680000, opex: -42000, life: 20, change: { stream: 'gas_heating', change_pct: -75, add_stream: 'el_heat_pump' }, de: 'Wärmepumpe für die Hallenheizung', en: 'Heat pump for hall heating', done: true },
-  { id: 5, key: 'burner_optimisation_2026', src: 'hardening_furnace', start: 2026, capex: 140000, opex: -38000, life: 12, change: { stream: 'gas_furnace', change_pct: -8 }, de: 'Brenneroptimierung Härteofen', en: 'Hardening furnace burner optimisation', done: true },
-  { id: 6, key: 'compressed_air_leaks_2027', src: 'compressed_air', start: 2027, capex: 45000, opex: -36000, life: 5, change: { stream: 'el_compressed_air', change_kwh_per_year: -180000 }, de: 'Druckluft-Leckagen beseitigen', en: 'Fix compressed air leaks', done: false },
-  { id: 7, key: 'pv_carport_2027', src: 'pv_roof', start: 2027, capex: 690000, opex: -88000, life: 25, change: { stream: 'pv_generation', add_kwp: 600 }, de: 'PV-Carport über dem Ladepark (600 kWp)', en: 'PV carport above charging park (600 kWp)', done: false },
-  { id: 8, key: 'low_carbon_steel_2027', src: 'steel', start: 2027, capex: 0, opex: 160000, life: 1, change: { stream: 'purchase_steel', low_carbon_share: 0.6 }, de: 'Mehr CO2-armer Stahl (60 % Anteil)', en: 'More low-carbon steel (60 % share)', done: false },
-  { id: 9, key: 'fleet_full_ev_2028', src: 'fleet', start: 2028, capex: 180000, opex: -30000, life: 6, change: { cars_combustion_to: 0, vans_electric: 4 }, de: 'Restliche Pkw und 4 Transporter elektrisch', en: 'Remaining cars and 4 vans electric', done: false },
-  { id: 10, key: 'furnace_hybrid_2029', src: 'hardening_furnace', start: 2029, capex: 2400000, opex: 120000, life: 20, change: { stream: 'gas_furnace', change_pct: -60, add_kwh_per_year: 5200000 }, de: 'Hybrid-Härteofen (Strom statt Gas, 60 %)', en: 'Hybrid hardening furnace (60 % electric)', done: false },
+  { id: 1, key: 'pv_extension_2024', src: 'pv_roof', start: 2024, capex: 520000, opex: 5000, life: 25, done: true, story: { stream: 'pv_generation', kwp_from: 400, kwp_to: 950 },
+    effects: [
+      { streamCode: 'pv_generation', change: { kind: 'absolute', quantity: 530000, unitCode: 'kWh' }, sourceCode: 'pv_roof', noteKey: 'measure_note.pv_ext_yield' },
+      { streamCode: 'el_grid_import', change: { kind: 'absolute', quantity: -470000, unitCode: 'kWh' }, sourceCode: 'pv_roof', noteKey: 'measure_note.pv_ext_self' },
+      { streamCode: 'pv_feed_in', change: { kind: 'absolute', quantity: 60000, unitCode: 'kWh' }, sourceCode: 'pv_roof' },
+    ], de: 'PV-Erweiterung Dach auf 950 kWp', en: 'Rooftop PV extended to 950 kWp' },
+  { id: 2, key: 'green_power_2025', src: 'electricity_plant', start: 2025, capex: 0, opex: 18000, life: 1, done: true, story: { contract: 'Industriestrom Grün', market_factor: 0 },
+    effects: [{ streamCode: 'el_grid_import', change: { kind: 'market_factor', withKgPerKwh: 0, withoutKgPerKwh: 0.372 }, sourceCode: 'electricity_plant', noteKey: 'measure_note.green_power' }], de: 'Ökostrom mit Herkunftsnachweisen', en: 'Green power with guarantees of origin' },
+  { id: 3, key: 'fleet_ev_2024_2026', src: 'fleet_cars', start: 2024, capex: 60000, opex: -6000, life: 6, done: true, story: { cars_electric_from: 4, cars_electric_to: 14 },
+    effects: [
+      { streamCode: 'fuel_cars_diesel', change: { kind: 'absolute', quantity: -15200, unitCode: 'l' }, sourceCode: 'fleet_cars', noteKey: 'measure_note.fleet_stage1' },
+      { streamCode: 'fuel_cars_petrol', change: { kind: 'absolute', quantity: -7500, unitCode: 'l' }, sourceCode: 'fleet_cars' },
+      { streamCode: 'el_grid_import', change: { kind: 'absolute', quantity: 68000, unitCode: 'kWh' }, sourceCode: 'charging_park', noteKey: 'measure_note.ev_consumption' },
+    ], de: 'Pkw-Flotte auf E-Autos umstellen (Stufe 1)', en: 'Fleet switch to electric cars (stage 1)' },
+  { id: 4, key: 'heat_pump_2026', src: 'hall_heating', start: 2026, capex: 680000, opex: 4000, life: 20, done: true, story: { stream: 'gas_heating', change_pct: -75, add_stream: 'el_heat_pump' },
+    effects: [
+      { streamCode: 'gas_heating', change: { kind: 'absolute', quantity: -1300000, unitCode: 'kWh' }, sourceCode: 'hall_heating', noteKey: 'measure_note.heat_pump' },
+      { streamCode: 'el_grid_import', change: { kind: 'absolute', quantity: 403000, unitCode: 'kWh' }, sourceCode: 'heat_pump' },
+    ], de: 'Wärmepumpe für die Hallenheizung', en: 'Heat pump for hall heating' },
+  { id: 5, key: 'burner_optimisation_2026', src: 'hardening_furnace', start: 2026, capex: 140000, opex: 2000, life: 12, done: true, story: { stream: 'gas_furnace', change_pct: -8 },
+    effects: [{ streamCode: 'gas_furnace', change: { kind: 'absolute', quantity: -810000, unitCode: 'kWh' }, sourceCode: 'hardening_furnace', noteKey: 'measure_note.burner' }], de: 'Brenneroptimierung Härteofen', en: 'Hardening furnace burner optimisation' },
+  {
+    id: 6, key: 'compressed_air_leaks_2027', src: 'compressed_air', start: 2027, capex: 45000, opex: 3000, life: 5, done: false,
+    effects: [{ streamCode: 'el_grid_import', change: { kind: 'absolute', quantity: -180000, unitCode: 'kWh' }, sourceCode: 'compressed_air', noteKey: 'measure_note.leaks' }],
+    de: 'Druckluft-Leckagen beseitigen', en: 'Fix compressed air leaks',
+  },
+  {
+    id: 7, key: 'pv_carport_2027', src: 'pv_roof', start: 2027, capex: 690000, opex: 6000, life: 25, done: false,
+    // 600 kWp × 950 kWh/kWp = 570 MWh; 80 % self-consumed (2026: 89 % with 950 kWp), 20 % fed in
+    effects: [
+      { streamCode: 'pv_generation', change: { kind: 'absolute', quantity: 570000, unitCode: 'kWh' }, sourceCode: 'pv_roof', noteKey: 'measure_note.pv_yield' },
+      { streamCode: 'el_grid_import', change: { kind: 'absolute', quantity: -456000, unitCode: 'kWh' }, sourceCode: 'pv_roof', noteKey: 'measure_note.pv_self_consumption' },
+      { streamCode: 'pv_feed_in', change: { kind: 'absolute', quantity: 114000, unitCode: 'kWh' }, sourceCode: 'pv_roof', noteKey: 'measure_note.pv_feed_in' },
+    ],
+    de: 'PV-Carport über dem Ladepark (600 kWp)', en: 'PV carport above charging park (600 kWp)',
+  },
+  {
+    id: 8, key: 'low_carbon_steel_2027', src: 'steel', start: 2027, capex: 0, opex: 160000, life: 1, done: false,
+    effects: [{ streamCode: 'purchase_steel', change: { kind: 'supplier_share', supplierRef: 'supplier.stahlwerk_nord', share: 0.6 }, sourceCode: 'steel', noteKey: 'measure_note.steel_premium' }],
+    de: 'Mehr CO2-armer Stahl (60 % Anteil)', en: 'More low-carbon steel (60 % share)',
+  },
+  {
+    id: 9, key: 'fleet_full_ev_2028', src: 'fleet', start: 2028, capex: 180000, opex: -8000, life: 6, done: false,
+    // cars about 200,000 km × 0.2 kWh/km, 4 of 6 vans about 120,000 km × 0.3 kWh/km
+    effects: [
+      { streamCode: 'fuel_cars_diesel', change: { kind: 'relative', pct: -100 }, sourceCode: 'fleet_cars' },
+      { streamCode: 'fuel_cars_petrol', change: { kind: 'relative', pct: -100 }, sourceCode: 'fleet_cars' },
+      { streamCode: 'fuel_vans_diesel', change: { kind: 'relative', pct: -66.7 }, sourceCode: 'fleet_vans' },
+      { streamCode: 'el_grid_import', change: { kind: 'absolute', quantity: 76000, unitCode: 'kWh' }, sourceCode: 'charging_park', noteKey: 'measure_note.ev_consumption' },
+    ],
+    de: 'Restliche Pkw und 4 Transporter elektrisch', en: 'Remaining cars and 4 vans electric',
+  },
+  {
+    id: 10, key: 'furnace_hybrid_2029', src: 'hardening_furnace', start: 2029, capex: 2400000, opex: 20000, life: 20, done: false,
+    // 60 % of the furnace gas (about 5.7 GWh Hs) replaced; gas firing about 55 % efficient, electric heating about 90 %
+    // -> about 3.4 GWh electricity (AP18: earlier 5.2 GWh were too high)
+    effects: [
+      { streamCode: 'gas_furnace', change: { kind: 'relative', pct: -60 }, sourceCode: 'hardening_furnace' },
+      { streamCode: 'el_grid_import', change: { kind: 'absolute', quantity: 3400000, unitCode: 'kWh' }, sourceCode: 'hardening_furnace', noteKey: 'measure_note.furnace_electric' },
+    ],
+    de: 'Hybrid-Härteofen (Strom statt Gas, 60 %)', en: 'Hybrid hardening furnace (60 % electric)',
+  },
+  {
+    id: 11, key: 'drives_efficiency_2027', src: 'machining', start: 2027, capex: 320000, opex: 0, life: 10, done: false,
+    effects: [{ streamCode: 'el_grid_import', change: { kind: 'absolute', quantity: -700000, unitCode: 'kWh' }, sourceCode: 'machining', noteKey: 'measure_note.drives' }],
+    de: 'Effizienzpaket Antriebe und Standby (Zerspanung)', en: 'Efficiency package drives and standby (machining)',
+  },
+  {
+    id: 12, key: 'furnace_heat_recovery_2027', src: 'hardening_furnace', start: 2027, capex: 380000, opex: 3000, life: 15, done: false,
+    effects: [{ streamCode: 'gas_furnace', change: { kind: 'absolute', quantity: -1200000, unitCode: 'kWh' }, sourceCode: 'hardening_furnace', noteKey: 'measure_note.recuperator' }],
+    de: 'Rekuperatorbrenner Härteofen (Abwärme nutzen)', en: 'Recuperative burners hardening furnace (heat recovery)',
+  },
+  {
+    id: 13, key: 'pv_park_direct_line_2028', src: 'pv_roof', start: 2028, capex: 5550000, opex: 60000, life: 25, done: false,
+    // 5 MWp ground-mounted PV next to the plant with a direct line and a 5 MWh battery
+    effects: [
+      { streamCode: 'pv_generation', change: { kind: 'absolute', quantity: 5000000, unitCode: 'kWh' }, sourceCode: 'pv_roof', noteKey: 'measure_note.pv_park_yield' },
+      { streamCode: 'el_grid_import', change: { kind: 'absolute', quantity: -3750000, unitCode: 'kWh' }, sourceCode: 'pv_roof', noteKey: 'measure_note.pv_park_self_consumption' },
+      { streamCode: 'pv_feed_in', change: { kind: 'absolute', quantity: 1250000, unitCode: 'kWh' }, sourceCode: 'pv_roof', noteKey: 'measure_note.pv_feed_in_park' },
+    ],
+    de: 'Solarpark 5 MWp mit Direktleitung und Speicher', en: 'Solar park 5 MWp with direct line and battery',
+  },
 ];
+
+// Assumptions behind measure effects, shown in the derivation (info button)
+export const MEASURE_NOTES = {
+  leaks: { de: 'Annahme: Leckage-Ortung spart rund 20 % der Kompressor-Arbeit', en: 'Assumption: leak detection saves about 20 % of compressor work' },
+  pv_yield: { de: 'Annahme: 950 kWh je kWp und Jahr', en: 'Assumption: 950 kWh per kWp and year' },
+  pv_self_consumption: { de: 'Annahme: 80 % Eigenverbrauch (2026: 89 %)', en: 'Assumption: 80 % self-consumption (2026: 89 %)' },
+  pv_feed_in: { de: 'Annahme: 20 % werden eingespeist', en: 'Assumption: 20 % fed into the grid' },
+  steel_premium: { de: 'Mehrpreis CO2-armer Stahl als laufende Kosten', en: 'Premium for low-carbon steel as running cost' },
+  ev_consumption: { de: 'Annahme: Pkw 0,2 kWh/km, Transporter 0,3 kWh/km', en: 'Assumption: cars 0.2 kWh/km, vans 0.3 kWh/km' },
+  pv_ext_yield: { de: '550 kWp mehr × rund 960 kWh je kWp (Ertrag 2026)', en: '550 kWp more × about 960 kWh per kWp (yield 2026)' },
+  pv_ext_self: { de: 'Annahme: 89 % Eigenverbrauch wie 2026', en: 'Assumption: 89 % self-consumption as in 2026' },
+  green_power: { de: 'Ohne Ökostrom gälte der Lieferantenwert des Graustrom-Vertrags (0,372 kg/kWh)', en: 'Without green power the supplier value of the grey power contract would apply (0.372 kg/kWh)' },
+  fleet_stage1: { de: '10 Diesel- und 4 Benzin-Pkw ersetzt, Verbrauch je Auto wie 2026', en: '10 diesel and 4 petrol cars replaced, consumption per car as in 2026' },
+  heat_pump: { de: '75 % der Hallenheizung; Gas 2025 rund 1,7 GWh, Wärmepumpe 2026 rund 0,4 GWh Strom', en: '75 % of hall heating; gas 2025 about 1.7 GWh, heat pump 2026 about 0.4 GWh electricity' },
+  burner: { de: '8 % des Ofengases, volles Jahr (2026 erst ab März)', en: '8 % of furnace gas, full year (2026 only from March)' },
+  drives: { de: 'Annahme: Frequenzumrichter, Standby-Abschaltung, effiziente Pumpen sparen rund 6 % des Stroms', en: 'Assumption: variable speed drives, standby shutdown and efficient pumps save about 6 % of electricity' },
+  recuperator: { de: 'Annahme: Rekuperatorbrenner sparen rund 13 % des Ofengases', en: 'Assumption: recuperative burners save about 13 % of furnace gas' },
+  pv_park_yield: { de: 'Annahme: 1.000 kWh je kWp (Freifläche)', en: 'Assumption: 1,000 kWh per kWp (ground-mounted)' },
+  pv_park_self_consumption: { de: 'Annahme: 75 % Eigenverbrauch dank 5-MWh-Speicher; Direktleitung zählt physisch (standortbasiert)', en: 'Assumption: 75 % self-consumption thanks to a 5 MWh battery; the direct line counts physically (location-based)' },
+  pv_feed_in_park: { de: 'Annahme: 25 % werden eingespeist', en: 'Assumption: 25 % fed into the grid' },
+  furnace_electric: { de: 'Annahme: Gasbeheizung 55 %, elektrisch 90 % Wirkungsgrad', en: 'Assumption: gas firing 55 %, electric 90 % efficiency' },
+};
 
 export const SCENARIOS = [
   { id: 1, key: 'scenario.actual', measures: [1, 2, 3, 4, 5], de: 'Umgesetzte Maßnahmen', en: 'Measures implemented' },
   { id: 2, key: 'scenario.plan_2030', measures: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], de: 'Plan 2030', en: 'Plan 2030' },
+  // AP18 decision 2026-12-10: show the gap of Plan 2030 and let the presenter close it with additional measures
+  { id: 3, key: 'scenario.plan_2030_plus', measures: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], de: 'Plan 2030 plus Zusatzmaßnahmen', en: 'Plan 2030 plus additional measures' },
 ];
 
 export const TARGETS = [

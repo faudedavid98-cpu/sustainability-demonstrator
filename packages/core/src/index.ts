@@ -6,3 +6,7 @@ export type { Explanation, EmissionLine, CostLine, GasTerm, MonthValue, Emission
 export { renderExplanation, formatNumber, type Lang } from './render.ts';
 export { yearCalendar, localMidnightUtcMs, monthKey } from './time.ts';
 export type * from './model.ts';
+export { calculateScenario, gridRatioFor, scopeValue } from './scenario.ts';
+export type * from './scenario.ts';
+export { explainScenarioYear, explainTargetPoint, explainMeasure, renderScenarioExplanation } from './scenario-explain.ts';
+export type { ScenarioExplanation, ScenarioExplanationKind } from './scenario-explain.ts';

@@ -13,7 +13,7 @@ Jedes Arbeitspaket (AP) hat ein abgeschlossenes Ergebnis, wird separat gestartet
 | AP6 | Demo-Daten | plausibler Datensatz für das Beispielunternehmen (mehrere Jahre, stündliche Stromdaten) | AP1, AP3 | 2 | erledigt |
 | AP7 | 3D-Szene | Blender-Modell, optimierte glTF-Dateien, Leistungsbudget | AP1, AP2 | 2 | offen |
 | AP8 | App-Grundgerüst | Tauri-2-App mit React und React Three Fiber, Kiosk-Rahmen, Bildratenmessung | AP0 | 2 | erledigt |
-| AP9 | Dashboard und Drilldown | alle Ansichten mit echten Berechnungen, Umschalter CO2e/Euro/Jahr | AP2, AP5, AP6, AP8 | 2 | offen |
+| AP9 | Dashboard und Drilldown | alle Ansichten mit echten Berechnungen, Umschalter CO2e/Euro/Jahr | AP2, AP5, AP6, AP8, AP18 | 2 | offen |
 | AP10 | 3D und Animationen | Szene eingebunden, Kamerafahrten, Hervorhebungen, Attract-Modus | AP7, AP8, AP9 | 2 | offen |
 | AP11 | Kiosk-Test | Test auf Zielhardware, Autostart, Absturzschutz, Abnahme Demonstrator 1.0 | AP10, Hardware | 2 | offen |
 | AP12 | Datei-Import | CSV/Excel-Import mit Prüfregeln und Prüfliste | AP5 | 3 | offen |
@@ -22,6 +22,7 @@ Jedes Arbeitspaket (AP) hat ein abgeschlossenes Ergebnis, wird separat gestartet
 | AP15 | KI-Rechtsmonitoring | wöchentliche Prüfung der Quellen, Änderungsvorschläge mit Freigabe | AP3, AP5 | 4 | offen |
 | AP16 | ESRS-Ausbau | vollständige E1-Datenpunkte, Ziele, Übergangsplan, Export | AP5 | 4 | offen |
 | AP17 | Faktor-Bibliothek in der App | Faktoren ansehen und suchen, Anpassung mit Grund und Freigabe anlegen, Info-Button-Verknüpfung | AP5, AP9 | 2 | offen |
+| AP18 | Szenarien und Zielpfad | Szenario-Rechner im Kern (Ist + Maßnahmen), Zielpfad 2030, Maßnahmen-Rechner (Amortisation, Vermeidungskosten, BAFA), Rechenweg für den Info-Button | AP5, AP6 | 2 | erledigt |
 
 **Reihenfolge:** AP0 und AP1 laufen parallel. Danach AP2, AP3 und AP8 parallel. Kritischer Pfad zum Demonstrator 1.0: AP1 → AP3 → AP4 → AP5 → AP9 → AP10 → AP11.
 
@@ -56,6 +57,9 @@ flowchart LR
   AP5 --> AP16[AP16 ESRS-Ausbau]
   AP5 --> AP17[AP17 Faktor-Bibliothek in der App]
   AP9 --> AP17
+  AP5 --> AP18[AP18 Szenarien und Zielpfad]
+  AP6 --> AP18
+  AP18 --> AP9
 
   classDef krit stroke-width:3px;
   class AP1,AP3,AP4,AP5,AP9,AP10,AP11 krit;
