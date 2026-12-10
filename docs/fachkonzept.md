@@ -88,7 +88,7 @@ Entschieden 2026-12-10: Deutsch und Englisch umschaltbar, alle Texte von Anfang 
 
 ## 7. 3D-Inhalte
 
-Szenen: Werk-Übersicht (Halle, Dach mit PV, Ladepark, Lager, Fuhrpark), je Quelle eine hervorhebbare Anlage. **Offen:** wer modelliert (David selbst mit Blender, Claude über Blender-MCP, Freelancer, gekaufte Modelle).
+Szenen: Werk-Übersicht (Halle, Dach mit PV, Ladepark, Lager, Fuhrpark), je Quelle eine hervorhebbare Anlage. Entschieden 2026-12-10: Claude baut über Blender auf Davids Rechner, Basis sind lizenzfreie oder gekaufte Modelle (Lizenz je Modell dokumentieren). Einzelne Hingucker können später von einem Freelancer nachgebessert werden.
 
 ## 8. Corporate Design
 
