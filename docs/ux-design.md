@@ -2,6 +2,8 @@
 
 Stand: 2026-12-10. Grundlage: [fachkonzept.md](fachkonzept.md), Entscheidungen in [entscheidungen.md](entscheidungen.md). Design ist ein neutraler Platzhalter; Davids Firmen-CD (Logo, Farben, Schrift) wird später über die Design-Tokens eingesetzt, ohne Bildschirme umzubauen.
 
+Klickbarer Prototyp: [ux/prototyp.html](ux/prototyp.html) (im Browser öffnen; Präsentationsmodus: dreimal schnell unten rechts tippen). Werte und Faktoren sind Platzhalter.
+
 Entwürfe (4K, Werte fiktiv):
 
 | Bildschirm | Bild |
@@ -80,4 +82,3 @@ Regeln: Bewegung erklärt immer, woher etwas kommt (Panel gleitet von der Anlage
 
 - Firmen-CD von David (Logo, Farben, Schrift) einsetzen.
 - Hell oder dunkel: Entwürfe sind dunkel; Wirkung in einer hellen Messehalle auf dem Zielbildschirm prüfen (AP11).
-- Klickbarer Prototyp: entsteht direkt in der App (AP9) auf Basis dieser Abläufe, nicht als separates Werkzeug.
