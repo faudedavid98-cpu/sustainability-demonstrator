@@ -21,7 +21,7 @@ Stand: 2026-12-10. Generator: [db/demo/](../db/demo/), Prüfungen: [db/tests/dem
 | Notstrom, Kältemittel | Betriebsbuch, Wartungsprotokoll | Monat / Ereignis |
 | Scope 3 | Stahl (2 Lieferanten), Aluminium, Lacke, Verpackung, Transporte rein/raus (tkm), Abfall, Geschäftsreisen, Pendeln (Umfrage), Entsorgung verkaufter Teile | Monat / Jahr |
 | Verträge und Preise | Stromvertrag grau bis 2024, Ökostrom mit Herkunftsnachweisen ab 2025; Energie-, Netz-, Leistungs- und CO2-Preise je Jahr | Jahr |
-| Steuerung | 5 umgesetzte und 5 geplante Maßnahmen, Szenarien „Umgesetzt“ und „Plan 2030“, Klimaziele 2030: Scope 1+2 minus 42 %, Scope 3 minus 25 % (Basis 2023) | – |
+| Steuerung | 5 umgesetzte und 5 geplante Maßnahmen (Wirkung im einheitlichen Format aus AP18, siehe [szenarien.md](szenarien.md)), Szenarien „Umgesetzt“ und „Plan 2030“, Klimaziele 2030: Scope 1+2 minus 42 %, Scope 3 minus 25 % (Basis 2023) | – |
 | Texte | alle Namen Deutsch und Englisch | – |
 
 ## Geschichte 2023 bis 2026 (entschieden 2026-12-10: Fortschritt mit Rückschlag)

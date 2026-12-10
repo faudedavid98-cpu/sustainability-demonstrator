@@ -15,7 +15,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { rng, gauss, HOUR_MS, DAY_MS, iso, utc, berlinOffset, local, holidays, dayKind, solarSine, round } from './lib.mjs';
 import {
   YEARS, STORY, ORG_UNITS, FLOOR_AREA_M2, SOURCES, STREAMS, CONTRACTS, PRICES,
-  MATERIAL_PRICE_EUR_PER_T, MEASURES, SCENARIOS, TARGETS,
+  MATERIAL_PRICE_EUR_PER_T, MEASURES, MEASURE_NOTES, SCENARIOS, TARGETS,
 } from './plant.mjs';
 
 export const GENERATOR_VERSION = '1.0.0';
@@ -474,9 +474,10 @@ export function generateDemo(db, { seed = DEFAULT_SEED } = {}) {
     const insMeasure = db.prepare(`INSERT INTO measure (id, name_key, source_id, start_year, capex_eur, opex_delta_eur_per_year, activity_change_json, lifetime_years)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`);
     for (const m of MEASURES) {
-      insMeasure.run(m.id, `measure.${m.key}`, srcId[m.src], m.start, m.capex, m.opex, JSON.stringify({ ...m.change, implemented: m.done }), m.life);
+      insMeasure.run(m.id, `measure.${m.key}`, srcId[m.src], m.start, m.capex, m.opex, JSON.stringify({ implemented: m.done, effects: m.effects, ...(m.story ? { story: m.story } : {}) }), m.life);
       translations.push(t(`measure.${m.key}`, m.de, m.en));
     }
+    for (const [k, n] of Object.entries(MEASURE_NOTES)) translations.push(t(`measure_note.${k}`, n.de, n.en));
     const insScenario = db.prepare('INSERT INTO scenario (id, name_key, config_set_id) VALUES (?, ?, 1)');
     const insSm = db.prepare('INSERT INTO scenario_measure (scenario_id, measure_id) VALUES (?, ?)');
     for (const sc of SCENARIOS) {

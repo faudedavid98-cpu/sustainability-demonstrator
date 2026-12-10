@@ -54,6 +54,6 @@ Mit der Demo-Anpassung für CO2-armen Stahl ([data/demo/factor-adjustments.json]
 
 ## Noch nicht im Kern
 
-- Szenarien mit Maßnahmen und Zielpfad (Paketvorschlag offen).
+- Szenarien, Zielpfad und Maßnahmen-Rechner: eigenes Modul `scenario.ts` (AP18), siehe [szenarien.md](szenarien.md).
 - Energie-Kennzahlen für VS B3 bei Brennstoffen in Litern (Heizwerte fehlen als Quelle).
 - Oberfläche der Faktor-Bibliothek: AP17.
