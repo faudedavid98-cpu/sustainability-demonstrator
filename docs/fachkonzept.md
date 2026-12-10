@@ -6,6 +6,7 @@ Stand: 2026-12-10. Status: **Entwurf**, offene Punkte sind mit „offen“ marki
 
 - Zweck: zeigen, wie CO2e (Scope 1, 2, 3) und Kosten eines Unternehmens nachvollziehbar berechnet, aufgeschlüsselt und gesteuert werden können.
 - Zielgruppe: **Mittelstand (entschieden 2026-12-10)**, also Unternehmen mit etwa 100 bis 1.000 Beschäftigten. Hintergrund: Nach Omnibus I sind nur Unternehmen mit mehr als 1.000 Beschäftigten und mehr als 450 Mio. € Umsatz CSRD-pflichtig. Die meisten Besucher sind also nicht selbst berichtspflichtig, bekommen aber Datenanfragen von Kunden, Banken und Versicherern (VSME-Umfang).
+- Berichtsstandard: **VSME zuerst, ESRS später (entschieden 2026-12-10)**. Kennzahlen und Herleitungen werden auf die VSME-Angaben bezogen (Basismodul B3: Energie und Treibhausgase, Scope 1 und 2 Pflicht, Scope 3 empfohlen; umfassendes Modul für Ziele und Übergangsplan). ESRS E1 bleibt Ausbau in AP16, das Datenmodell referenziert Datenpunkte deshalb generisch (Standard, Version, Datenpunkt-ID).
 - Einsatz: Besuchermodus (Messe, selbsterklärend, 1 bis 3 Minuten Verweildauer) und Präsentationsmodus (Kundentermin, Moderator, volle Tiefe bis zur Herleitung).
 
 ## 2. Beispielunternehmen (fiktiv)
@@ -36,7 +37,7 @@ Zugeschnitten auf die Zielgruppe Mittelstand, ein Unternehmen ohne Konzernebene:
 
 ## 3. Scope-3-Kategorien
 
-Vorschlag für den Demonstrator (übrige Kategorien als „nicht relevant, begründet“ angezeigt, wie es ESRS verlangt):
+Vorschlag für den Demonstrator (übrige Kategorien als „nicht relevant, begründet“ angezeigt). Scope 3 ist bei VSME nur empfohlen; im Demo zeigt es den Mehrwert gegenüber einer reinen Scope-1/2-Bilanz:
 
 | Kat. | Inhalt | Methode im Demo |
 | --- | --- | --- |
@@ -69,9 +70,9 @@ Bewusst weggelassen: Kat. 11 (Nutzung verkaufter Produkte) ist für Zulieferer o
 | --- | --- |
 | CO2e gesamt, je Scope, je Standort, je Quelle | t CO2e |
 | Scope 2 standort- und marktbasiert | t CO2e |
-| Emissionsintensität je Umsatz | t CO2e / Mio. € (ESRS E1-6) |
+| Emissionsintensität je Umsatz | t CO2e / Mio. € (VSME B3) |
 | Emissionsintensität je Produktionsmenge | kg CO2e / t Produkt |
-| Energieverbrauch gesamt und Anteil erneuerbar | MWh, % (ESRS E1-5) |
+| Energieverbrauch gesamt und Anteil erneuerbar | MWh, % (VSME B3) |
 | Eigenerzeugung PV, Eigenverbrauchsquote | MWh, % |
 | Energie- und CO2-Kosten | €, € je t Produkt |
 | Veränderung zum Basisjahr und Zielpfad | %, t CO2e |
