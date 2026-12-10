@@ -7,7 +7,7 @@ import { useKioskGuards } from './kiosk/useKioskGuards';
 import { useLanguage } from './i18n/LanguageContext';
 import { DEFAULT_LANGUAGE, LANGUAGES } from './i18n/translate';
 import { initialNavState, navReducer } from './navigation/navStack';
-import { PlaceholderScene } from './scene/PlaceholderScene';
+import { PlantScene } from './scene/PlantScene';
 import { Breadcrumb } from './ui/Breadcrumb';
 import { PlaceholderView } from './ui/PlaceholderView';
 
@@ -37,7 +37,7 @@ export function App() {
       data-mode={mode}
       style={{ '--transition-ms': `${kioskConfig.transitionMs}ms` } as CSSProperties}
     >
-      <PlaceholderScene />
+      <PlantScene />
 
       <header className="topbar">
         <button type="button" className="btn btn-home" onClick={goHome} disabled={depth === 0}>
