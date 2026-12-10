@@ -1,0 +1,18 @@
+{
+  "description": "Beispiel-Anpassungen für das fiktive Musterwerk (Entscheidung 2026-12-10). Alle Werte sind Demo-Annahmen, keine echten Lieferantenangaben.",
+  "adjustments": [
+    {
+      "factor_code": "steel_purchased.cradle_to_gate",
+      "boundary": "lifecycle",
+      "supplier_ref": "supplier.stahlwerk_nord",
+      "valid_from_year": 2025,
+      "gas": "CO2e",
+      "value": 700,
+      "per_unit_code": "t",
+      "reason": "Demo: CO2-armer Elektrostahl aus Schrott, Wert laut (fiktiver) Umwelt-Produktdeklaration des Lieferanten Stahlwerk Nord",
+      "evidence": "Demo-EPD Stahlwerk Nord 2025 (fiktiv)",
+      "created_by": "Demo-Daten",
+      "approved_by": "Demo-Daten"
+    }
+  ]
+}

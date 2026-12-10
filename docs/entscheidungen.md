@@ -45,13 +45,19 @@
 | 2026-12-10 | Geschichte Demo-Daten | „Fortschritt mit Rückschlag“: Maßnahmen wirken (PV-Ausbau 2024, Ökostrom 2025, E-Autos, Wärmepumpe und Brenneroptimierung 2026), 2024 frisst ein Produktionsplus einen Teil der Einsparung |
 | 2026-12-10 | Klimaziel Musterwerk | Scope 1+2 minus 42 % und Scope 3 minus 25 % bis 2030, Basisjahr 2023 (Scope 1+2 orientiert am SBTi-Weg für KMU) |
 | 2026-12-10 | Zielpfad Scope 2 | Zielerreichung wird standortbasiert (physisch, ohne Ökostrom-Zertifikate) gemessen; marktbasiert wird weiterhin als Zusatzwert gezeigt (`config_value.target_scope2_method = location`) |
+| 2026-12-10 | Faktor-Anpassung | Je Faktor eigener Datensatz mit Wert, Grund, Beleg, Person und Freigabe (optional nur für einen Lieferanten); Original bleibt, nur neue Rechenläufe nutzen ihn, Info-Button zeigt beides (AP5) |
+| 2026-12-10 | Faktor-Bibliothek in der App | Ansehen, Suchen und Anpassen als eigenes Paket AP17 nach AP9 |
+| 2026-12-10 | Info-Button | An jeder Summe und jedem Ergebnis; der Rechenkern liefert dafür zu jedem Wert die Herleitung (Menge × Faktor × GWP, Quelle, Version, Teilsummen) |
+| 2026-12-10 | Strom marktbasiert (O-11) | Lieferantenwert aus der Stromkennzeichnung des Vertrags; Herkunftsnachweise decken ihren Anteil; fehlt ein Wert, gilt der UBA-Standortwert als gekennzeichneter Ersatz |
+| 2026-12-10 | Flugreisen (O-12) | Mit Höhenwirkung (RFI) in der Summe; CO2 × 1,7 (DESNZ), als eigene Zeile sichtbar, Faktor in der Konfiguration |
+| 2026-12-10 | Demo-Anpassung Stahl | CO2-armer Stahl von Stahlwerk Nord zählt ab 2025 mit 0,7 t CO2e je t (fiktive EPD) als Beispiel einer Faktor-Anpassung |
+| 2026-12-10 | Ergebnis-Speicherung | Freigegebene Läufe je Monat gespeichert, plus Schnappschuss aller benutzten Faktoren; Stundenwerte rechnet der Kern bei Bedarf identisch nach (AP5) |
 
 ## Offene Punkte
 
 | Nr. | Frage | Wann zu klären | Auswirkung |
 | --- | --- | --- | --- |
 | O-10 | Kostenlose Faktoren für Lacke und gefährliche Abfälle (ProBas; BAFA-Ressourcentabelle hätte Lack, ist aber nur Förderwert) | ProBas-Nachtrag | Scope 3 Kat. 1 und 5 unvollständig |
-| O-11 | Residualmix für marktbasierten Strom ohne Nachweis (AIB, nicht in freigegebener Quellenliste) | AP5 | Scope 2 marktbasiert |
-| O-12 | Flugreisen mit oder ohne Nicht-CO2-Effekte (RFI) | AP5 | Scope 3 Kat. 6 |
+| O-13 | Heizwerte (kWh je Liter/kg) für Diesel, Benzin, Flüssiggas aus freier Quelle, für die Energie-Kennzahl VS B3 | AP18 oder AP16 | Gesamtenergieverbrauch nur für Strom und Gas |
 
 Ist ein Punkt geklärt, wandert er als Entscheidung in die Tabelle oben.
