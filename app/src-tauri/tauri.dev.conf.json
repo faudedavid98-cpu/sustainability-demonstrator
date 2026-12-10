@@ -4,6 +4,7 @@
     "windows": [
       {
         "label": "main",
+        "visible": false,
         "title": "Sustainability Demonstrator (Entwicklung)",
         "width": 1920,
         "height": 1080,

@@ -82,11 +82,16 @@
 | 2026-12-10 | Beschriftung im Ruhezustand (David) | Während der Kamerafahrt bleiben die wichtigsten Orte beschriftet (Härteofen, Strom Hauptwerk, Logistiklager, Stahlwerk, Aluminiumhütte, Kunden); Wert wechselt ruhig alle 6 s zwischen t CO₂e und Euro (ohne Kostendaten: interner CO₂-Preis, als "intern" markiert). Auswahl in `LABEL_SETS.attract` |
 | 2026-12-10 | Scope-3-Kosten in den Demo-Daten (Davids Wahl) | Fiktive, plausible Preise je Menge: Materialeinkauf (Stahl, Aluminium, Lack, Verpackung je t), Fracht je tkm, Reisekosten je km/pkm, Entsorgung je t, Schrotterlös je t (Erlös). Pendeln und Lebensende verkaufter Produkte haben keine Firmenkosten ("keine Kostendaten"). Szenario-Kosten bleiben Energie und CO₂-Preis. Neue Preisarten per Migration 0005 |
 | 2026-12-10 | Scope-3-Kategorie folgt der Quelle | Ein Scope-3-Faktor zählt in der Kategorie seiner Quelle: derselbe Lkw-Faktor ist Kat. 4 bei der Anlieferung und Kat. 9 bei der Auslieferung (vorher stand die Auslieferung fälschlich in Kat. 4). Vorkette bleibt Kat. 3. Kosten einer Quelle ohne Faktor (Lack) stehen trotzdem in ihrer Kategorie |
+| 2026-12-10 | Kiosk-Test auf Davids PC (AP11) | Nur testen und messen; Windows bleibt unverändert. Autostart, Absturzschutz und Windows-Sperren liegen als Skripte in `tools/kiosk/` und laufen erst auf dem Kiosk-Rechner (Davids Wahl A) |
+| 2026-12-10 | Testbildschirm (AP11) | Beim Testen öffnet der Kiosk nur auf Davids Bildschirm 2 (`SD_KIOSK_DISPLAY=2`, Davids Wunsch) |
+| 2026-12-10 | Absturzschutz (AP11) | Watchdog-Skript startet die App nach jedem Ende neu; eine hängende Seite (30 s ohne Lebenszeichen) beendet die App, damit der Watchdog neu startet. Nur der Wartungs-Ausgang (Code 10) beendet den Watchdog |
+| 2026-12-10 | Wartungs-Ausgang (AP11) | In der Service-Anzeige (5× oben links): „Kiosk beenden“ mit Rückfrage; die Service-Anzeige schließt beim Rücksprung nach 90 s |
 
 ## Offene Punkte
 
 | Nr. | Frage | Wann zu klären | Auswirkung |
 | --- | --- | --- | --- |
 | O-10 | Kostenlose Faktoren für Lacke und gefährliche Abfälle (ProBas; BAFA-Ressourcentabelle hätte Lack, ist aber nur Förderwert) | ProBas-Nachtrag | Scope 3 Kat. 1 und 5 unvollständig |
+| O-18 | Bildschirmtastatur für die Faktor-Eingabe (AP17): Windows-Touch-Tastatur oder eigene Tastatur in der App | vor Merge AP17 bzw. Test auf Zielhardware | Eingabe am Kiosk ohne Hardware-Tastatur |
 
 Ist ein Punkt geklärt, wandert er als Entscheidung in die Tabelle oben.

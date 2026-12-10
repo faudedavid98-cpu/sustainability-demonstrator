@@ -1888,3 +1888,17 @@ input[type='range'] {
   align-items: center;
   padding: 0 0.2rem;
 }
+
+/* Maintenance exit next to the FPS meter (AP11) */
+.service-exit {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 13rem;
+  z-index: 6;
+}
+
+.service-exit.armed {
+  background: #b42318;
+  border-color: #b42318;
+  color: #fff;
+}

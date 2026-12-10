@@ -1,10 +1,12 @@
-import { useCallback, useMemo, useReducer, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties } from 'react';
 import type { Scope2Method } from '@sustainability/core';
 import { AttractOverlay } from './attract/AttractOverlay';
 import { attractStatements } from './attract/statements';
 import { kioskConfig, type PresentationMode } from './config';
 import { useData } from './data/DataContext';
 import { FpsMeter } from './kiosk/FpsMeter';
+import { startHeartbeat } from './kiosk/native';
+import { ServiceExit } from './kiosk/ServiceExit';
 import { useCornerTaps } from './kiosk/useCornerTaps';
 import { useIdleTimer } from './kiosk/useIdleTimer';
 import { useKioskGuards } from './kiosk/useKioskGuards';
@@ -31,6 +33,7 @@ const LIBRARY_LEVEL = 'library';
 
 export function App() {
   useKioskGuards();
+  useEffect(() => startHeartbeat(), []);
   const { language, setLanguage, t } = useLanguage();
   const { data, model: getModel } = useData();
 
@@ -83,6 +86,8 @@ export function App() {
   useIdleTimer(kioskConfig.idleTimeoutSeconds * 1000, () => {
     if (mode !== 'visitor') return;
     resetAll();
+    // the service overlay (FPS meter, maintenance exit) must not stay open for visitors
+    if (!import.meta.env.DEV) setShowFps(false);
     setAttractSince(performance.now());
   });
   const exitAttract = useCallback(() => setAttractSince(null), []);
@@ -275,6 +280,7 @@ export function App() {
           {/* Hidden presenter corner bottom-right: tap 3× quickly (decision AP2). */}
           <div className="presenter-corner" onPointerDown={onPresenterCorner} aria-hidden />
           {showFps && <FpsMeter />}
+          {showFps && <ServiceExit />}
         </div>
       </InfoContext.Provider>
     </ViewContext.Provider>
