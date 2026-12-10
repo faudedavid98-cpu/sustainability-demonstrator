@@ -1,9 +1,9 @@
 {
-  "$comment": "Marke ubineum (Ubiverse-Farbcodes 09/2025), Variante dunkel. brand.palette exakt aus der CD; color.* sind ergänzte Neutraltöne (in der CD nicht enthalten). Scope-Farben noch Platzhalter. Größen in rem (1 rem = 1/120 Bildschirmbreite).",
+  "$comment": "Marke ubineum (Ubiverse-Farbcodes 09/2025), Variante hell. brand.palette exakt aus der CD; color.* sind ergänzte Neutraltöne (in der CD nicht enthalten). Scope-Farben noch Platzhalter. Größen in rem (1 rem = 1/120 Bildschirmbreite).",
   "brand": {
     "name": "ubineum",
     "logo": "app/src/assets/ubineum-logo.svg",
-    "logoOnDark": "white plate (no recolouring)",
+    "logoOnDark": "white plate (no recolouring), only if a dark area is ever needed",
     "fontFamily": "Inter, 'Segoe UI', system-ui, sans-serif",
     "palette": {
       "blue800": "#162f82",
@@ -14,17 +14,19 @@
       "lime300": "#baf15b",
       "yellow100": "#fcff8d"
     },
-    "accent": "#91d624",
-    "accentInk": "#162f82"
+    "accent": "#162f82",
+    "accentInk": "#ffffff",
+    "highlight": "#91d624",
+    "textUsage": "Als Schrift nur blue800 und skyBlue600 (auf Weiß); lime, teal, yellow nur als Fläche"
   },
   "color": {
-    "bg": "#0b1638",
-    "bgRaised": "#162f82",
-    "panel": "rgba(14, 28, 72, 0.82)",
-    "line": "rgba(255, 255, 255, 0.12)",
-    "text": "#f3f6fc",
-    "textMuted": "#a9b6d6",
-    "positive": "#91d624",
+    "bg": "#f4f6fa",
+    "bgRaised": "#ffffff",
+    "panel": "rgba(255, 255, 255, 0.9)",
+    "line": "rgba(22, 47, 130, 0.16)",
+    "text": "#162f82",
+    "textMuted": "#4f5f8a",
+    "positive": "#027ab6",
     "warning": "#F2A447"
   },
   "scope": {

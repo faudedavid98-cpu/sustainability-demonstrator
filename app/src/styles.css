@@ -17,14 +17,16 @@
   --ubi-lime-300: #baf15b;
   --ubi-yellow-100: #fcff8d;
 
-  --bg: #0b1638;
-  --bg-glow: var(--ubi-blue-800);
-  --panel: rgb(14 28 72 / 0.82);
-  --text: #f3f6fc;
-  --muted: #a9b6d6;
-  --accent: var(--ubi-lime-400);
-  --accent-ink: var(--ubi-blue-800);
-  --border: rgb(255 255 255 / 0.12);
+  /* Light layout: only Blue 800 (11:1) and Sky Blue 600 (4.7:1 on white)
+     are readable as text; lime, teal and yellow are used as fills only. */
+  --bg: #f4f6fa;
+  --panel: rgb(255 255 255 / 0.9);
+  --text: var(--ubi-blue-800);
+  --muted: #4f5f8a;
+  --accent: var(--ubi-blue-800);
+  --accent-ink: #fff;
+  --highlight: var(--ubi-lime-400);
+  --border: rgb(22 47 130 / 0.16);
   --touch: 4.5rem;
   --radius: 1rem;
   --transition-ms: 300ms;
@@ -33,7 +35,7 @@
   font-family: Inter, 'Segoe UI', system-ui, sans-serif;
   color: var(--text);
   background: var(--bg);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 *,
@@ -90,7 +92,7 @@ button {
   align-items: center;
   gap: 1.5rem;
   padding: 1.5rem 2rem;
-  background: linear-gradient(to bottom, rgb(11 22 56 / 0.9), transparent);
+  background: linear-gradient(to bottom, rgb(244 246 250 / 0.92), transparent);
 }
 
 .btn {
@@ -123,13 +125,9 @@ button {
 }
 
 .brand-logo {
-  /* The logo wordmark is Ubi Blue 800 and vanishes on the dark background
-     (1.5:1), so the original logo sits on a white plate instead of being recoloured. */
+  /* Original logo, never recoloured. On a dark background it would need a white plate. */
   flex: none;
   height: var(--touch);
-  padding: 0.4rem 0.8rem;
-  border-radius: var(--radius);
-  background: #fff;
 }
 
 .brand-logo img {
@@ -244,7 +242,7 @@ button {
   min-height: 10rem;
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) * 1.25);
-  background: rgb(15 158 225 / 0.14);
+  background: rgb(15 158 225 / 0.1);
   font-size: 2rem;
   font-weight: 600;
   transition: transform 150ms ease;

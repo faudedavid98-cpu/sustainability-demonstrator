@@ -18,7 +18,7 @@ function Site() {
     <group ref={group}>
       <mesh position={[0, -0.05, 0]} receiveShadow>
         <boxGeometry args={[9, 0.1, 6]} />
-        <meshStandardMaterial color="#1a2b66" />
+        <meshStandardMaterial color="#dde3ee" />
       </mesh>
       {/* production hall */}
       <mesh position={[-1.5, 0.75, -0.5]} castShadow>
@@ -55,8 +55,8 @@ export function PlaceholderScene() {
       camera={{ position: [7, 5.5, 8], fov: 40 }}
       gl={{ antialias: true, powerPreference: 'high-performance' }}
     >
-      <color attach="background" args={['#0b1638']} />
-      <hemisphereLight args={['#dfeee7', '#0e1c48', 0.8]} />
+      <color attach="background" args={['#f4f6fa']} />
+      <hemisphereLight args={['#dfeee7', '#c9d2e6', 0.8]} />
       <directionalLight position={[6, 10, 4]} intensity={1.6} castShadow shadow-mapSize={[2048, 2048]} />
       <Site />
     </Canvas>
