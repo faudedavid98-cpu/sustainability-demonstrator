@@ -1,0 +1,13 @@
+# Entscheidungen
+
+| Datum | Thema | Entscheidung |
+| --- | --- | --- |
+| 2026-12-10 | Daten | Erst Demo-Daten eines fiktiven Unternehmens, ab Phase 3 echte Verbräuche über Importe und Schnittstellen |
+| 2026-12-10 | Betriebssystem | Windows-Kiosk, daher Tauri 2 mit WebView2 |
+| 2026-12-10 | Emissionsfaktoren | Nur kostenlose Quellen (UBA, BAFA, DESNZ, ProBas/GEMIS), versioniert importiert, kein Live-Abruf |
+| 2026-12-10 | KI-Automatisierung | KI macht nur Vorschläge, jede Übernahme gibt ein Mensch frei; KI rechnet nie selbst |
+| 2026-12-10 | KI-Betrieb | Cloud-KI (z. B. Claude) mit EU-Verarbeitung, nicht im Offline-Kiosk; EU-Datenresidenz vor Echtbetrieb prüfen |
+| 2026-12-10 | Repository | Privates GitHub-Repo `sustainability-demonstrator` |
+| 2026-12-10 | Branche | Beispielunternehmen aus dem produzierenden Gewerbe (Werk, Prozesswärme, Fuhrpark, Ladepark) |
+| 2026-12-10 | Einsatz | Zwei Modi: Besuchermodus (Messe, selbsterklärend) und Präsentationsmodus (Kundentermin, mehr Tiefe) |
+| 2026-12-10 | Bildschirm | Noch offen; Entwicklung für 4K, Hardware-Empfehlung mit Preisrahmen in AP1 |
