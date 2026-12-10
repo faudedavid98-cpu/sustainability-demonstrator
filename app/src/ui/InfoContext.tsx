@@ -6,7 +6,7 @@ import type { ValueUnit } from '../model/drill';
 export type InfoTarget =
   | { kind: 'node'; nodeId: string; unit: ValueUnit }
   | { kind: 'shadow'; nodeId: string }
-  | { kind: 'scenario'; explanation: ScenarioExplanation; title?: string }
+  | { kind: 'scenario'; explanation: ScenarioExplanation; title?: string; note?: string }
   | { kind: 'scenarioCosts'; year: number };
 
 export interface InfoContextValue {

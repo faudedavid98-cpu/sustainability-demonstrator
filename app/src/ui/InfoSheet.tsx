@@ -2,8 +2,8 @@ import { renderExplanation, renderScenarioExplanation, type Issue, type Scenario
 import { useData } from '../data/DataContext';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { TextKey } from '../i18n/de';
-import { directLines, nodeValue, visibleChildren, type DrillNode, type ValueUnit } from '../model/drill';
-import { formatNumberPlain, formatPercent, formatValueText } from '../model/format';
+import { directLines, hasRealCost, nodeValue, visibleChildren, type DrillNode, type ValueUnit } from '../model/drill';
+import { chem, formatNumberPlain, formatPercent, formatValueText } from '../model/format';
 import type { InfoTarget } from './InfoContext';
 import { useView } from './ViewContext';
 
@@ -26,7 +26,7 @@ export function InfoSheet({ target, onClose }: { target: InfoTarget; onClose: ()
         <div className="info-body">
           {target.kind === 'node' && <NodeInfo nodeId={target.nodeId} unit={target.unit} />}
           {target.kind === 'shadow' && <ShadowInfo nodeId={target.nodeId} />}
-          {target.kind === 'scenario' && <ScenarioInfo explanation={target.explanation} title={target.title} />}
+          {target.kind === 'scenario' && <ScenarioInfo explanation={target.explanation} title={target.title} note={target.note} />}
           {target.kind === 'scenarioCosts' && <ScenarioCostInfo year={target.year} />}
         </div>
         <p className="info-foot muted">{t('info.deterministic')}</p>
@@ -56,20 +56,28 @@ function NodeInfo({ nodeId, unit }: { nodeId: string; unit: ValueUnit }) {
   // derivation text of the core for a single line
   const lineText = (n: DrillNode): string[] => {
     if (!n.emission) return [];
-    const all = renderExplanation(n.emission, language, label);
+    const all = renderExplanation(n.emission, language, label).map(chem);
     if (presenter) return all;
     // visitor: quantity, factor and result, without gas details
     const gasHead = language === 'de' ? 'Treibhausgase:' : 'Greenhouse gases:';
     const resultHead = language === 'de' ? 'Ergebnis:' : 'Result:';
     const gi = all.findIndex((l) => l === gasHead);
     const ri = all.findIndex((l) => l.startsWith(resultHead));
-    return gi >= 0 && ri > gi ? [...all.slice(0, gi), ...all.slice(ri)] : all;
+    const short = gi >= 0 && ri > gi ? [...all.slice(0, gi), ...all.slice(ri)] : all;
+    // visitor: source without the list of database ids (they stay in the presenter mode and the library)
+    return short.map((l) => l.replace(/\s*\((?:[^()]*\bID\b[^()]*)\)\s*$/, ''));
   };
+  const count = children.length + (unit === 'co2e' ? lines.length : 0);
+  const noCost = unit === 'eur' && !hasRealCost(node);
 
   return (
     <>
       <h2 className="info-title">{titleOf(node, label, parent)}</h2>
-      <div className="info-value">{formatValueText(value, unit, language)}{unit === 'co2e' ? ' CO₂e' : ''}</div>
+      <div className="info-value">
+        {noCost ? t(node.costState === 'elsewhere' ? 'cost.elsewhere' : 'cost.none') : formatValueText(value, unit, language)}
+        {unit === 'co2e' ? ' CO₂e' : ''}
+      </div>
+      {noCost && <p className="muted">{t(node.costState === 'elsewhere' ? 'cost.elsewhereNote' : 'cost.noneNote')}</p>}
 
       {unit === 'co2e' && node.kind === 'line' && (
         <>
@@ -78,15 +86,17 @@ function NodeInfo({ nodeId, unit }: { nodeId: string; unit: ValueUnit }) {
         </>
       )}
 
-      {children.length + (unit === 'co2e' ? lines.length : 0) > 0 && node.kind !== 'line' && (
+      {count > 0 && node.kind !== 'line' && !noCost && (
         <>
-          <h3 className="eyebrow">{t('info.sum', { n: children.length + (unit === 'co2e' ? lines.length : 0) })}</h3>
+          <h3 className="eyebrow">{count === 1 ? t('info.sum1') : t('info.sum', { n: count })}</h3>
           <table className="info-table">
             <tbody>
               {children.map((c) => (
                 <tr key={c.id}>
                   <td>{node.kind === 'asset' ? `Scope ${c.scope} · ${label(`ghg.${c.categoryCode}`)}` : label(c.labelKey)}</td>
-                  <td className="num">{formatValueText(nodeValue(c, unit), unit, language)}</td>
+                  <td className="num">
+                    {unit === 'eur' && !hasRealCost(c) ? t(c.costState === 'elsewhere' ? 'cost.elsewhere' : 'cost.none') : formatValueText(nodeValue(c, unit), unit, language)}
+                  </td>
                   <td className="num muted">{value !== 0 ? formatPercent(nodeValue(c, unit) / value, language, 1) : ''}</td>
                 </tr>
               ))}
@@ -119,7 +129,7 @@ function NodeInfo({ nodeId, unit }: { nodeId: string; unit: ValueUnit }) {
         <>
           <h3 className="eyebrow">{t('panel.calcCost')}</h3>
           <pre className="derivation">
-            {node.costLines.map((l) => `${label(l.labelKey)}: ${renderExplanation(l, language, label).join(' ')}`).join('\n')}
+            {node.costLines.map((l) => chem(`${label(l.labelKey)}: ${renderExplanation(l, language, label).join(' ')}`)).join('\n')}
           </pre>
         </>
       )}
@@ -172,12 +182,12 @@ function ShadowInfo({ nodeId }: { nodeId: string }) {
   );
 }
 
-function ScenarioInfo({ explanation, title }: { explanation: ScenarioExplanation; title?: string }) {
+function ScenarioInfo({ explanation, title, note }: { explanation: ScenarioExplanation; title?: string; note?: string }) {
   const { language } = useLanguage();
   const { label } = useData();
   const lines: string[] = [];
   const walk = (e: ScenarioExplanation, depth: number) => {
-    const own = renderScenarioExplanation(e, language, label);
+    const own = renderScenarioExplanation(e, language, label).map(chem);
     // aggregate nodes list their children themselves; show them one level deeper
     lines.push(...own.map((l) => `${'  '.repeat(depth)}${l}`));
     if (depth < 2) for (const c of e.children) if (c.children.length > 0 || c.line || c.costLine) walk(c, depth + 1);
@@ -196,6 +206,7 @@ function ScenarioInfo({ explanation, title }: { explanation: ScenarioExplanation
     <>
       <h2 className="info-title">{title ?? label(explanation.labelKey)}</h2>
       <div className="info-value">{v}</div>
+      {note && <p className="muted">{note}</p>}
       <pre className="derivation">{lines.join('\n')}</pre>
     </>
   );
@@ -251,7 +262,7 @@ function Notes({ issues, presenter }: { issues: Issue[]; presenter: boolean }) {
     if (typeof params.code === 'string') params.code = label(`factor.${params.code}`);
     const textKey = `issue.${i.code}` as TextKey;
     const text = t(textKey, params);
-    texts.push(text === undefined ? t('issue.other', { code: i.code }) : text);
+    texts.push(chem(text === undefined ? t('issue.other', { code: i.code }) : text));
   }
   if (texts.length === 0) return null;
   return (

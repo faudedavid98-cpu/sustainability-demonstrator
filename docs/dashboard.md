@@ -42,3 +42,11 @@ npm run export:app-data
 ## Offen für AP10
 
 Kamerafahrt zur angetippten Anlage, Hervorhebung im 3D-Werk, fließende Punkte auf den Lieferwegen, Ruhezustand mit Kamerafahrt. Werte von Objekten hinter dem Panel sind heute verdeckt, bis die Kamera mitfährt.
+
+## Korrekturen nach dem Rundgang (2026-12-10)
+
+- Euro ohne Kostendaten: statt "0 €" steht "keine Kostendaten" (Kostenzustand je Knoten: `costState` in `app/src/model/drill.ts`), bei Vorkette Energie "in Scope 1 und 2 enthalten".
+- Maßnahmen, die Emissionen erhöhen, stehen mit Plus und Hinweis; die Zielkurve erklärt den Anstieg. Ökostrom zeigt standortbasiert den Hinweis "wirkt nur marktbasiert".
+- Gesamt nennt die Positionen ohne freien Faktor (O-10).
+- Ruhezustand: wichtigste Orte bleiben beschriftet, t CO₂e und Euro im Wechsel (`LABEL_SETS.attract`).
+- Beschriftungen ohne Platz nach oben hängen unter dem Punkt; Kopf- und Präsentationsleiste werden ausgespart (`LabelProjector`).

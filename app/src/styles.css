@@ -1742,3 +1742,149 @@ input[type='range'] {
   font-size: 1.15rem;
   font-weight: 600;
 }
+
+/* ---------- Rundgang-Korrekturen (2026-12-10) ---------- */
+
+/* Path in the top bar: earlier steps shrink with "…", the current step stays readable. */
+.topbar .btn {
+  padding: 0 1.4rem;
+}
+
+.topbar .crumb {
+  flex: 0 1 auto;
+  min-width: 3.2rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 0.6rem;
+}
+
+.topbar .crumb:disabled {
+  /* the current step keeps its full name; the earlier steps make room */
+  flex: none;
+}
+
+.topbar .crumb-sep {
+  flex: none;
+}
+
+/* Values without cost data: a short text instead of "0 €". */
+.value-note {
+  font-size: 0.5em;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+.kpi-value.value-note {
+  display: block;
+  font-size: 2rem;
+  padding: 1.1rem 0 0.4rem;
+}
+
+.drill-value.value-note {
+  display: block;
+  font-size: 2.6rem;
+  padding: 0.6rem 0;
+}
+
+.kpi-missing {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+/* Measures that raise emissions or count only market-based. */
+.is-increase {
+  color: #a24a00;
+}
+
+.measure-hint {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.measure-hint.is-increase {
+  color: #a24a00;
+  font-weight: 600;
+}
+
+.target-note {
+  margin: 0.6rem 0 0;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  background: #fff3e3;
+  font-size: 1.2rem;
+}
+
+/* Scene labels that hang below their pin (no room above, e.g. suppliers at the top edge). */
+.scene-label-anchor[data-flip] .scene-label {
+  bottom: auto;
+  top: calc(1.2rem + var(--lift, 0px));
+}
+
+.scene-label-anchor[data-flip] .scene-label::after {
+  top: auto;
+  bottom: 100%;
+}
+
+/* Idle tour: labels of the main places stay, CO2e and Euro take turns calmly. */
+.scene-labels.is-attract .scene-label {
+  pointer-events: none;
+}
+
+.scene-label-alt {
+  display: inline-grid;
+}
+
+.scene-label-alt > span {
+  grid-area: 1 / 1;
+  text-align: left;
+  animation: label-alt 12s ease-in-out infinite;
+}
+
+.scene-label-alt > .alt-eur {
+  animation-delay: -6s;
+}
+
+@keyframes label-alt {
+  0%,
+  42% {
+    opacity: 1;
+  }
+  50%,
+  92% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.stat-note {
+  white-space: normal;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.25;
+}
+
+.stat-tile strong {
+  white-space: nowrap;
+}
+
+/* The path stays readable when the camera is close to a roof. */
+.topbar .crumb,
+.topbar .crumb-sep {
+  background: rgb(244 246 250 / 0.88);
+}
+
+.topbar .crumb-sep {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 0 0.2rem;
+}
