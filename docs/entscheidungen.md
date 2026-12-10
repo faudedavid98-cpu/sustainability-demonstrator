@@ -10,20 +10,27 @@
 | 2026-12-10 | Repository | Privates GitHub-Repo `sustainability-demonstrator` |
 | 2026-12-10 | Branche | Beispielunternehmen aus dem produzierenden Gewerbe (Werk, Prozesswärme, Fuhrpark, Ladepark) |
 | 2026-12-10 | Einsatz | Zwei Modi: Besuchermodus (Messe, selbsterklärend) und Präsentationsmodus (Kundentermin, mehr Tiefe) |
-| 2026-12-10 | Bildschirm | Noch offen; Entwicklung für 4K, Hardware-Empfehlung mit Preisrahmen in AP1 |
+| 2026-12-10 | Bildschirm | Entwicklung für 4K; Hardware-Klasse siehe Zeile Hardware |
+| 2026-12-10 | Zielgruppe | Mittelstand (VSME-Umfang): Beispielwerk ca. 400 Beschäftigte, ein Werk plus Lager, keine Konzernebene |
+| 2026-12-10 | Berichtsstandard | VSME zuerst, ESRS E1 später als Ausbau (AP16); Datenpunkte generisch referenziert |
+| 2026-12-10 | Scope 3 | 8 wesentliche Kategorien (1, 3, 4, 5, 6, 7, 9, 12) mit Daten, übrige begründet nicht relevant |
+| 2026-12-10 | Produkt Beispielwerk | Metallteile-Zulieferer (Zerspanung, Härteofen mit Gas, Lackierung, Montage) |
+| 2026-12-10 | Emissionsquellen | Alle 9 Quellen: Härteofen, Heizung, Notstrom, Kältemittel, Fuhrpark, Strombezug, PV, Ladepark, Druckluft/Lackieranlage |
+| 2026-12-10 | Kosten | Energiekosten, CO2-Preis (BEHG, ETS 2), interner CO2-Preis und Maßnahmen-Rechner (Investition, Einsparung, Amortisation) |
+| 2026-12-10 | Kennzahlen | VSME-Pflicht plus CO2e je t Produkt, Veränderung zum Basisjahr, Zielpfad, Datenqualität; kein Benchmark |
+| 2026-12-10 | Sprachen | Deutsch und Englisch umschaltbar, Texte in Sprachdateien |
+| 2026-12-10 | 3D-Modelle | Claude baut über Blender auf Davids Rechner aus lizenzfreien oder gekauften Modellen |
+| 2026-12-10 | Design | Davids eigenes Firmen-CD; Logo, Farben und Schrift liefert David bis AP2 |
+| 2026-12-10 | Hardware | Einstiegsklasse ca. 4.000–6.000 € netto: 65 Zoll 4K PCAP-Touch, Mini-PC mit GPU, Rollständer; ein Gerät für Messe und Kundentermin |
+| 2026-12-10 | Name Beispielwerk | Musterwerk Metall GmbH |
+| 2026-12-10 | Zeitraum Demo-Daten | 2023 bis 2026, Basisjahr 2023, Zielpfad bis 2030 |
+| 2026-12-10 | Netzbetrieb | Kiosk läuft offline; Updates und neue Faktoren automatisch, sobald er im WLAN ist (Tauri-Updater, signierte Pakete) |
 
 ## Offene Punkte
 
 | Nr. | Frage | Wann zu klären | Auswirkung |
 | --- | --- | --- | --- |
-| O-01 | Konkreter Bildschirm: Größe, Multitouch-Punkte, Rechner und Grafikkarte | AP1 (Empfehlung), spätestens vor AP11 | Leistungsbudget, Bedienelemente, Kiosk-Test |
-| O-02 | Welche Scope-3-Kategorien zeigt die Demo? | AP1 | Demo-Daten, Faktoren, Drilldown |
-| O-03 | Welche Kostenarten zeigt die Demo (Energie, CO2-Abgabe, Maßnahmen, interner CO2-Preis)? | AP1 | Rechenkern, Ansichten |
-| O-04 | Sprachen am Bildschirm: nur Deutsch oder auch Englisch? | AP1 | Texte, Übersetzbarkeit der Oberfläche von Anfang an |
-| O-05 | Betrieb dauerhaft offline oder gelegentlich vernetzt (Updates, Faktor-Importe)? | AP1 | Update-Weg, Fernwartung |
-| O-06 | Branding / Corporate Design vorhanden? | AP2 | Designsystem |
 | O-07 | Mehrere Personen gleichzeitig am Bildschirm? | AP2 | Gesten, Bedienkonzept |
-| O-08 | Wer erstellt die 3D-Modelle (David, Agentur oder Claude über Blender)? | vor AP7 | Zeitplan, Qualität |
 | O-09 | Große Binärdateien (Blender, glTF): Git LFS oder getrennte Ablage? Git LFS ist im kostenlosen GitHub-Plan auf wenige GB begrenzt. | vor AP7 | Repo-Größe, Kosten |
 
 Ist ein Punkt geklärt, wandert er als Entscheidung in die Tabelle oben.
