@@ -18,7 +18,7 @@
     "tauri:build": "npm run tauri:build -w app",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "vitest run && npm run test:db",
-    "test:db": "node --test db/tests/",
+    "test:db": "node --test \"db/tests/*.test.mjs\"",
     "test:watch": "vitest"
   },
   "devDependencies": {
