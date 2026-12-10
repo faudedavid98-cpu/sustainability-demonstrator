@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Sustainability Demonstrator (Entwicklung)",
+        "width": 1920,
+        "height": 1080,
+        "fullscreen": false,
+        "decorations": true,
+        "resizable": true,
+        "alwaysOnTop": false,
+        "skipTaskbar": false,
+        "zoomHotkeysEnabled": false,
+        "dragDropEnabled": false,
+        "additionalBrowserArgs": "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --disable-pinch --overscroll-history-navigation=0"
+      }
+    ]
+  }
+}
