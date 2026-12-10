@@ -1,6 +1,6 @@
-# Fachkonzept (AP1) – Entwurf
+# Fachkonzept (AP1)
 
-Stand: 2026-12-10. Status: **Entwurf**, offene Punkte sind mit „offen“ markiert und werden per Entscheidung geklärt. Grundlage: [konzept.md](konzept.md), [entscheidungen.md](entscheidungen.md).
+Stand: 2026-12-10. Status: alle Punkte von David per Entscheidung festgelegt. Grundlage: [konzept.md](konzept.md), [entscheidungen.md](entscheidungen.md).
 
 ## 1. Zweck und Zielgruppe
 
@@ -18,8 +18,8 @@ Zugeschnitten auf die Zielgruppe Mittelstand, ein Unternehmen ohne Konzernebene:
 | Name | Musterwerk Metall GmbH (entschieden 2026-12-10) |
 | Branche | Metallteile-Zulieferer (Zerspanung, Härterei, Lackierung, Montage), entschieden 2026-12-10 |
 | Größe | ca. 400 Beschäftigte, ca. 90 Mio. € Umsatz |
-| Standorte | Hauptwerk (Produktion, Verwaltung), Logistiklager, optional Vertriebsbüro |
-| Berichtsjahre | 2023 bis 2026 (Basisjahr 2023, Verlauf und Zielpfad sichtbar) |
+| Standorte | Hauptwerk (Produktion, Verwaltung), Logistiklager |
+| Berichtsjahre | 2023 bis 2026, Basisjahr 2023, Zielpfad bis 2030 (entschieden 2026-12-10) |
 
 ### Anlagen und Emissionsquellen
 
