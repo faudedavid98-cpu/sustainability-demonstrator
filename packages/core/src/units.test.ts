@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { convertMass } from './units';
+import { convertMass } from './units.ts';
 
 describe('convertMass', () => {
   it('converts kg to t', () => {

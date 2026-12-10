@@ -10,6 +10,7 @@ import { initialNavState, navReducer } from './navigation/navStack';
 import { PlantScene } from './scene/PlantScene';
 import { Breadcrumb } from './ui/Breadcrumb';
 import { PlaceholderView } from './ui/PlaceholderView';
+import brandLogo from './assets/ubineum-logo.svg';
 
 export function App() {
   useKioskGuards();
@@ -40,6 +41,9 @@ export function App() {
       <PlantScene />
 
       <header className="topbar">
+        <div className="brand-logo">
+          <img src={brandLogo} alt="ubineum" draggable={false} />
+        </div>
         <button type="button" className="btn btn-home" onClick={goHome} disabled={depth === 0}>
           {t('nav.start')}
         </button>

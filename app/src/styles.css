@@ -3,23 +3,47 @@
  * 1rem = 1/120 of the screen width, i.e. 16 px at 1920 and 32 px at 3840.
  * Touch targets are at least 4.5rem (72 px at 1080p, 144 px at 4K).
  */
+/*
+ * Brand: ubineum (Ubiverse colour codes 09/2025). Brand hex values are used
+ * unchanged. Background, panel, text and muted greys are not part of the
+ * brand sheet; they are neutral tones derived from Ubi Blue 800.
+ */
 :root {
-  --bg: #0f1a17;
-  --panel: rgb(18 30 26 / 0.78);
-  --text: #eef5f1;
-  --muted: #a9bdb4;
-  --accent: #5fd39a;
-  --accent-ink: #062016;
-  --border: rgb(255 255 255 / 0.12);
+  --ubi-blue-800: #162f82;
+  --ubi-sky-blue-600: #027ab6;
+  --ubi-sky-blue-500: #0f9ee1;
+  --ubi-teal-400: #2bd4bd;
+  --ubi-lime-400: #91d624;
+  --ubi-lime-300: #baf15b;
+  --ubi-yellow-100: #fcff8d;
+
+  /* Light layout: only Blue 800 (11:1) and Sky Blue 600 (4.7:1 on white)
+     are readable as text; lime, teal and yellow are used as fills only. */
+  --bg: #f4f6fa;
+  --panel: rgb(255 255 255 / 0.9);
+  --text: var(--ubi-blue-800);
+  --muted: #4f5f8a;
+  --accent: var(--ubi-blue-800);
+  --accent-ink: #fff;
+  --highlight: var(--ubi-lime-400);
+  --border: rgb(22 47 130 / 0.16);
+
+  /* Scope colours: ubineum blue steps (lightness, not hue, separates them).
+     Teal 400 is only 1.9:1 on white, so scope fills always get --scope-edge. */
+  --scope-1: var(--ubi-blue-800);
+  --scope-2: var(--ubi-sky-blue-600);
+  --scope-3: var(--ubi-teal-400);
+  --scope-edge: rgb(22 47 130 / 0.35);
   --touch: 4.5rem;
   --radius: 1rem;
   --transition-ms: 300ms;
 
   font-size: calc(100vw / 120);
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  /* Inter (OFL-1.1) is bundled so the offline kiosk looks the same on every PC. */
+  font-family: 'Inter Variable', Inter, 'Segoe UI', system-ui, sans-serif;
   color: var(--text);
   background: var(--bg);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 *,
@@ -76,7 +100,7 @@ button {
   align-items: center;
   gap: 1.5rem;
   padding: 1.5rem 2rem;
-  background: linear-gradient(to bottom, rgb(15 26 23 / 0.9), transparent);
+  background: linear-gradient(to bottom, rgb(244 246 250 / 0.92), transparent);
 }
 
 .btn {
@@ -106,6 +130,18 @@ button {
   background: var(--accent);
   color: var(--accent-ink);
   border-color: transparent;
+}
+
+.brand-logo {
+  /* Original logo, never recoloured. On a dark background it would need a white plate. */
+  flex: none;
+  height: var(--touch);
+}
+
+.brand-logo img {
+  display: block;
+  height: 100%;
+  width: auto;
 }
 
 .switch {
@@ -214,7 +250,7 @@ button {
   min-height: 10rem;
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) * 1.25);
-  background: rgb(95 211 154 / 0.12);
+  background: rgb(15 158 225 / 0.1);
   font-size: 2rem;
   font-weight: 600;
   transition: transform 150ms ease;

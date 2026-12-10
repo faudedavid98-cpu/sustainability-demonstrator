@@ -49,9 +49,9 @@ export function PlantScene({ idleSpin = false }: { idleSpin?: boolean }) {
       onCreated={({ camera }) => camera.lookAt(...target)}
       gl={{ antialias: true, powerPreference: 'high-performance' }}
     >
-      <color attach="background" args={['#0e1714']} />
-      <fog attach="fog" args={['#0e1714', 80, 160]} />
-      <hemisphereLight args={['#eaf5ef', '#2a3833', 2.2]} />
+      <color attach="background" args={['#f4f6fa']} />
+      <fog attach="fog" args={['#f4f6fa', 90, 180]} />
+      <hemisphereLight args={['#ffffff', '#c9d2e6', 1.6]} />
       <directionalLight
         position={[-20, 40, 18]}
         intensity={2.8}

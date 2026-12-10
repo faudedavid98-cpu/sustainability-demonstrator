@@ -21,6 +21,10 @@
 | 2026-12-10 | Sprachen | Deutsch und Englisch umschaltbar, Texte in Sprachdateien |
 | 2026-12-10 | 3D-Modelle | Claude baut über Blender auf Davids Rechner aus lizenzfreien oder gekauften Modellen |
 | 2026-12-10 | Design | Davids eigenes Firmen-CD; Logo, Farben und Schrift liefert David bis AP2 |
+| 2026-12-10 | Marke | Im Programm erscheint die Marke **ubineum** (Untermarke der Dachmarke Ubiverse); Farben exakt nach „Ubiverse Farbcodes 09/2025“, Logo als Vektor aus dieser Datei, Schrift Inter |
+| 2026-12-10 | Hell/Dunkel | Helles Layout (weißer Grund, Text in Ubi Blue 800, Logo im Original); Grün-, Türkis- und Gelbtöne nur als Flächen, nicht als Schrift. Ersetzt das dunkle Platzhalter-Design aus AP2 |
+| 2026-12-10 | Scope-Farben | ubineum-Blautreppe: Scope 1 Ubi Blue 800, Scope 2 Ubi Sky Blue 600, Scope 3 Ubi Teal 400; Flächen mit feinem blauem Rand, nie als Schriftfarbe |
+| 2026-12-10 | Schrift | Inter (Schrift der CD-Datei, freie Lizenz OFL) wird in der App mitgeliefert, damit der Offline-Kiosk überall gleich aussieht |
 | 2026-12-10 | Hardware | Einstiegsklasse ca. 4.000–6.000 € netto: 65 Zoll 4K PCAP-Touch, Mini-PC mit GPU, Rollständer; ein Gerät für Messe und Kundentermin |
 | 2026-12-10 | Name Beispielwerk | Musterwerk Metall GmbH |
 | 2026-12-10 | Zeitraum Demo-Daten | 2023 bis 2026, Basisjahr 2023, Zielpfad bis 2030 |
@@ -41,13 +45,31 @@
 | 2026-12-10 | Faktor-Hauptquelle | UBA-Liste „Emissionsfaktoren für die THG-Bilanzierung von Organisationen“ (CC0), v1.1 für 2023, v2.1 ab 2024; Originaldateien mit Prüfsumme im Repo |
 | 2026-12-10 | Treibhauspotenziale | Gase einzeln speichern (CO2, CH4, N2O), Rechenkern rechnet mit AR6; nur-CO2e-Werte (z. B. DESNZ) werden als AR5 gekennzeichnet übernommen |
 | 2026-12-10 | Faktor-Prüfung | Plausibilitätsprüfung Einzelgase gegen CO2e der Quelle (±1,5 %); bei Widerspruch nur CO2e der Quelle, mit Vermerk |
+| 2026-12-10 | Material- und Abfallfaktoren | DESNZ 2026 (UK, OGL) jetzt, als UK-Werte gekennzeichnet; ProBas (DE) später als neue Version unter denselben Faktor-Codes |
+| 2026-12-10 | BAFA-Faktoren | Nur im Maßnahmen-Rechner (förderrelevante CO2-Einsparung nach EEW), nie in der Bilanz; eigener Satz mit `purpose = funding` |
+| 2026-12-10 | Geschichte Demo-Daten | „Fortschritt mit Rückschlag“: Maßnahmen wirken (PV-Ausbau 2024, Ökostrom 2025, E-Autos, Wärmepumpe und Brenneroptimierung 2026), 2024 frisst ein Produktionsplus einen Teil der Einsparung |
+| 2026-12-10 | Klimaziel Musterwerk | Scope 1+2 minus 42 % und Scope 3 minus 25 % bis 2030, Basisjahr 2023 (Scope 1+2 orientiert am SBTi-Weg für KMU) |
+| 2026-12-10 | Zielpfad Scope 2 | Zielerreichung wird standortbasiert (physisch, ohne Ökostrom-Zertifikate) gemessen; marktbasiert wird weiterhin als Zusatzwert gezeigt (`config_value.target_scope2_method = location`) |
+| 2026-12-10 | Faktor-Anpassung | Je Faktor eigener Datensatz mit Wert, Grund, Beleg, Person und Freigabe (optional nur für einen Lieferanten); Original bleibt, nur neue Rechenläufe nutzen ihn, Info-Button zeigt beides (AP5) |
+| 2026-12-10 | Faktor-Bibliothek in der App | Ansehen, Suchen und Anpassen als eigenes Paket AP17 nach AP9 |
+| 2026-12-10 | Info-Button | An jeder Summe und jedem Ergebnis; der Rechenkern liefert dafür zu jedem Wert die Herleitung (Menge × Faktor × GWP, Quelle, Version, Teilsummen) |
+| 2026-12-10 | Strom marktbasiert (O-11) | Lieferantenwert aus der Stromkennzeichnung des Vertrags; Herkunftsnachweise decken ihren Anteil; fehlt ein Wert, gilt der UBA-Standortwert als gekennzeichneter Ersatz |
+| 2026-12-10 | Flugreisen (O-12) | Mit Höhenwirkung (RFI) in der Summe; CO2 × 1,7 (DESNZ), als eigene Zeile sichtbar, Faktor in der Konfiguration |
+| 2026-12-10 | Demo-Anpassung Stahl | CO2-armer Stahl von Stahlwerk Nord zählt ab 2025 mit 0,7 t CO2e je t (fiktive EPD) als Beispiel einer Faktor-Anpassung |
+| 2026-12-10 | Ergebnis-Speicherung | Freigegebene Läufe je Monat gespeichert, plus Schnappschuss aller benutzten Faktoren; Stundenwerte rechnet der Kern bei Bedarf identisch nach (AP5) |
+| 2026-12-10 | Szenario-Methode (AP18) | Szenario-Jahr = Ist-Jahr 2026 aus dem Rechenkern + Änderung je Maßnahme (Menge × Faktor des Ist-Jahres) + gekennzeichnete Annahmen; alles andere bleibt auf Stand 2026; jede Zahl mit Rechenweg |
+| 2026-12-10 | Maßnahmen-Format (AP18) | Einheitliche Effekte je Datenstrom: relativ (%), absolut (Menge/Jahr) oder Lieferantenanteil; laufende Kosten ohne Energie und CO2-Preis, die folgen aus den Effekten |
+| 2026-12-10 | Hybrid-Härteofen Demo (AP18) | Strombedarf von 5,2 auf 3,4 GWh korrigiert (60 % des Ofengases, Wirkungsgrad Gas 55 %, elektrisch 90 %) |
+| 2026-12-10 | Strommix im Szenario (O-14) | Standortbasierter Netzstrom-Faktor bleibt 2027–2030 konstant (Wert 2026); im Präsentationsmodus zeigt ein Regler einen sinkenden Faktor, klar als Annahme markiert |
+| 2026-12-10 | CO2-Preis-Regler (O-15) | Regler setzt den Markt-CO2-Preis auf Brennstoffe ab 2027 (2027 BEHG, ab 2028 ETS 2); interner Preis 150 €/t bleibt fest als Schattenpreis daneben |
+| 2026-12-10 | Schaltbare Maßnahmen (O-16) | Geplante und umgesetzte Maßnahmen sind schaltbar; eine umgesetzte ausschalten zeigt „Was wäre ohne?“ ab 2027 |
+| 2026-12-10 | Ziel-Lücke Scope 1+2 (O-17) | Lücke von Plan 2030 ehrlich zeigen; drei schaltbare Zusatzmaßnahmen (Szenario „Plan 2030 plus“) schließen sie live |
+| 2026-12-10 | Heizwerte (O-13) | Standardwerte der EBeV 2030, Anlage 2, Teil 4 (Diesel, Benzin, Flüssiggas, Erdgas Hi/Hs 0,903) für BAFA-Umrechnung und Energie-Kennzahl VS B3 |
 
 ## Offene Punkte
 
 | Nr. | Frage | Wann zu klären | Auswirkung |
 | --- | --- | --- | --- |
-| O-10 | Kostenlose Faktoren für Lacke und gefährliche Abfälle (ProBas?) | AP4-Nachtrag | Scope 3 Kat. 1 und 5 unvollständig |
-| O-11 | Residualmix für marktbasierten Strom ohne Nachweis (AIB, nicht in freigegebener Quellenliste) | AP5 | Scope 2 marktbasiert |
-| O-12 | Flugreisen mit oder ohne Nicht-CO2-Effekte (RFI) | AP5 | Scope 3 Kat. 6 |
+| O-10 | Kostenlose Faktoren für Lacke und gefährliche Abfälle (ProBas; BAFA-Ressourcentabelle hätte Lack, ist aber nur Förderwert) | ProBas-Nachtrag | Scope 3 Kat. 1 und 5 unvollständig |
 
 Ist ein Punkt geklärt, wandert er als Entscheidung in die Tabelle oben.
