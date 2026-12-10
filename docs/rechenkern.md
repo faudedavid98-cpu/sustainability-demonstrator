@@ -13,7 +13,16 @@ Stand: 2026-12-10. Code: [packages/core/](../packages/core/), Speichern: [db/too
 node db/tools/calculate.mjs <db-datei> <jahr|alle> [--approve <name> [--reason <text>]]
 ```
 
-Legt fehlende Faktor-Zuordnungen an, rechnet und speichert einen Rechenlauf. Mit `--approve` wird er eingefroren; ein Jahr mit freigegebenem Lauf braucht für einen neuen Lauf `--reason`, der alte bleibt als „superseded“ sichtbar.
+Komplette Demo von null:
+
+```
+node db/demo/generate.mjs
+node db/tools/import-factors.mjs data/demo/musterwerk-metall.sqlite
+node db/tools/seed-demo-adjustments.mjs data/demo/musterwerk-metall.sqlite
+node db/tools/calculate.mjs data/demo/musterwerk-metall.sqlite alle --approve Demo
+```
+
+`calculate.mjs` legt fehlende Faktor-Zuordnungen an, rechnet und speichert einen Rechenlauf. Mit `--approve` wird er eingefroren; ein Jahr mit freigegebenem Lauf braucht für einen neuen Lauf `--reason`, der alte bleibt als „superseded“ sichtbar.
 
 ## Rechenregeln
 
