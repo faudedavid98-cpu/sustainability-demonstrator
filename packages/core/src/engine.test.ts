@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { deriveAssignments, type FactorCode } from './assignments.ts';
 import { calculateYear } from './engine.ts';
 import type { CalculationOutput, EmissionBucket } from './model.ts';
-import { fixture } from './test-fixture.ts';
+import { fixture, iso } from './test-fixture.ts';
 
 const kg = (out: CalculationOutput, pred: (b: EmissionBucket) => boolean) => out.emissions.filter(pred).reduce((s, b) => s + b.co2eKg, 0);
 const qty = (out: CalculationOutput, pred: (b: EmissionBucket) => boolean) =>
@@ -124,6 +124,15 @@ describe('calculateYear: costs', () => {
     expect(cost(out, 'fuel')).toBeCloseTo(1000 * 0.05 + 0.5 * 1000, 9);
   });
 
+  it('prices scope 3 services by quantity (travel per pkm)', () => {
+    const input = fixture();
+    input.prices.push({ id: 99, kind: 'travel', activityType: 'business_travel_air', contractId: null, validFrom: iso(2025, 1, 1), validTo: null, valueEur: 0.15, perUnitCode: 'pkm', isScenario: false, sourceNote: null });
+    const o = calculateYear(input);
+    const pkm = o.costs.filter((c) => c.costKind === 'travel').reduce((a, c) => a + c.basisQuantity, 0);
+    expect(pkm).toBeGreaterThan(0);
+    expect(cost(o, 'travel')).toBeCloseTo(pkm * 0.15, 9);
+  });
+
   it('charges the capacity price on the yearly peak load', () => {
     expect(cost(out, 'energy_capacity')).toBeCloseTo(100 * 120, 9);
   });
@@ -179,6 +188,23 @@ describe('deriveAssignments', () => {
 
   it('never assigns funding factors (BAFA)', () => {
     expect(drafts.some((d) => d.factorCode.includes('funding'))).toBe(false);
+  });
+
+  it('books a scope 3 factor in the category of its source (outbound freight = Kat. 9)', () => {
+    const freight: FactorCode[] = [
+      { code: 'tkm_road.well_to_wheel', activity_type: 'tkm_road', unit: 'tkm', boundary: 'well_to_wheel', category: 's3_c04' },
+    ];
+    const src = [
+      { ...f.sources[0]!, id: 70, code: 'inbound', ghgCategoryCode: 's3_c04', parentId: null },
+      { ...f.sources[0]!, id: 74, code: 'outbound', ghgCategoryCode: 's3_c09', parentId: null },
+    ];
+    const st = [
+      { ...f.streams[0]!, id: 60, sourceId: 70, code: 'tkm_in', activityType: 'tkm_road', unitCode: 'tkm' },
+      { ...f.streams[0]!, id: 61, sourceId: 74, code: 'tkm_out', activityType: 'tkm_road', unitCode: 'tkm' },
+    ];
+    const d = deriveAssignments(st, src, freight, '2022-12-31T23:00:00Z');
+    expect(d.map((x) => x.resultCategoryCode)).toEqual(['s3_c04', 's3_c09']);
+    expect(drafts.find((x) => x.factorCode === 'diesel.stationary.upstream')!.resultCategoryCode).toBe('s3_c03');
   });
 
   it('marks grid electricity as location-based and skips sub-meters', () => {

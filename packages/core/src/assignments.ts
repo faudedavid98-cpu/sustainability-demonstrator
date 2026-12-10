@@ -46,13 +46,19 @@ export function deriveAssignments(
       );
       if (chosen.length !== 1) continue; // ambiguous: needs a manual assignment
     }
+    const sourceCategory = sourceById.get(stream.sourceId)?.ghgCategoryCode ?? null;
     for (const c of candidates.filter((c) => chosen.includes(family(c.code)))) {
       const scope2Method: Scope2Method | null = c.category.startsWith('s2_') ? 'location' : null;
+      // A Scope 3 factor counts in the category of its source: the same road
+      // freight factor is Kat. 4 for inbound and Kat. 9 for outbound transport.
+      // Upstream parts (Kat. 3) keep the factor's category.
+      const resultCategoryCode =
+        c.category.startsWith('s3_') && c.boundary !== 'upstream' && sourceCategory?.startsWith('s3_') ? sourceCategory : c.category;
       out.push({
         streamId: stream.id,
         factorCode: c.code,
         boundary: c.boundary,
-        resultCategoryCode: c.category,
+        resultCategoryCode,
         scope2Method,
         validFrom,
         validTo: null,

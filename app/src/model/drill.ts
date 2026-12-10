@@ -147,23 +147,33 @@ export function buildYearModel(data: AppData, yd: YearData, method: Scope2Method
   };
   const root = build(emissionRoot, null, null, null);
 
-  // Costs of sources without emissions in the tree (e.g. PV feed-in revenue): own nodes under total.
+  // Costs of sources without emissions in the tree: own nodes. A source whose
+  // parent source or category is in the tree (e.g. paint under purchased goods
+  // while its factor is missing) sits there; others (e.g. PV feed-in) under total.
+  const categoryNodes = new Map<string, DrillNode>();
+  const sourceNodes = new Map<number, DrillNode>();
+  for (const n of nodes.values()) {
+    if (n.kind === 'category' && n.categoryCode) categoryNodes.set(n.categoryCode, n);
+    if (n.kind === 'source' && n.sourceId !== null && !sourceNodes.has(n.sourceId)) sourceNodes.set(n.sourceId, n);
+  }
   for (const [sourceId, lines] of costLinesBySource) {
     if (attributed.has(sourceId)) continue;
     const src = sourceById.get(sourceId);
     const value = lines.reduce((s, l) => s + l.value, 0);
+    const parentSource = src?.parentId != null ? sourceNodes.get(src.parentId) : undefined;
+    const parent = parentSource ?? (src?.ghgCategoryCode ? categoryNodes.get(src.ghgCategoryCode) : undefined) ?? root;
     const extra: DrillNode = {
       id: `extra:source:${sourceId}`,
       kind: 'extra',
       labelKey: src?.nameKey ?? `source.${sourceId}`,
-      scope: null,
-      categoryCode: null,
+      scope: parent.scope,
+      categoryCode: parent.categoryCode,
       sourceId,
       sourceCode: src?.code ?? null,
       co2eKg: 0,
       realEur: value,
       shadowEur: 0,
-      parentId: root.id,
+      parentId: parent.id,
       childIds: [],
       euroOnlyChildIds: [],
       emission: null,
@@ -171,8 +181,11 @@ export function buildYearModel(data: AppData, yd: YearData, method: Scope2Method
       costState: 'own',
     };
     nodes.set(extra.id, extra);
-    root.euroOnlyChildIds.push(extra.id);
-    root.realEur += value;
+    parent.euroOnlyChildIds.push(extra.id);
+    for (let n: DrillNode | undefined = parent; n; n = n.parentId ? nodes.get(n.parentId) : undefined) {
+      n.realEur += value;
+      n.costState = 'own';
+    }
   }
 
   // Assets: objects of the 3D plant, each with the source nodes it represents.
@@ -281,7 +294,7 @@ export function monthlyCo2e(model: YearModel, node: DrillNode): { month: string;
 
 /** The level of the scene labels for a node: overview, a scope, or that scope's labels. */
 export function labelSetFor(model: YearModel, node: DrillNode | null): 'overview' | 'scope1' | 'scope2' | 'scope3' {
-  if (!node || node.kind === 'total' || node.kind === 'extra') return 'overview';
+  if (!node || node.kind === 'total' || (node.kind === 'extra' && node.scope === null)) return 'overview';
   const scope = scopeOf(model, node);
   if (scope === null) return 'overview';
   return `scope${scope}`;

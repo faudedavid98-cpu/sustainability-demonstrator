@@ -8,6 +8,9 @@ export interface Formatted {
   unit: string;
 }
 
+/** Typographic minus (U+2212) instead of the hyphen Intl uses. */
+const typoMinus = (s: string) => s.replace(/-/g, '\u2212');
+
 const nf = (lang: Language, digits: number) =>
   new Intl.NumberFormat(LOCALES[lang], { minimumFractionDigits: 0, maximumFractionDigits: digits });
 
@@ -23,9 +26,9 @@ export function formatTonnes(kg: number, lang: Language): Formatted {
 export function formatEuro(eur: number, lang: Language): Formatted {
   const abs = Math.abs(eur);
   if (abs >= 1_000_000) {
-    return { number: nf(lang, 2).format(eur / 1_000_000), unit: lang === 'de' ? 'Mio €' : '€m' };
+    return { number: typoMinus(nf(lang, 2).format(eur / 1_000_000)), unit: lang === 'de' ? 'Mio €' : '€m' };
   }
-  return { number: nf(lang, 0).format(Math.round(eur)), unit: '€' };
+  return { number: typoMinus(nf(lang, 0).format(Math.round(eur))), unit: '€' };
 }
 
 export function formatValue(v: number, unit: ValueUnit, lang: Language): Formatted {
@@ -36,9 +39,6 @@ export function formatValueText(v: number, unit: ValueUnit, lang: Language): str
   const f = formatValue(v, unit, lang);
   return `${f.number} ${f.unit}`;
 }
-
-/** Typographic minus (U+2212) instead of the hyphen Intl uses. */
-const typoMinus = (s: string) => s.replace(/-/g, '\u2212');
 
 /** Percent in the language's style: "42 %" (de, with no-break space) and "42%" (en). Negative values get a real minus. */
 export function formatPercent(share: number, lang: Language, digits = 0): string {

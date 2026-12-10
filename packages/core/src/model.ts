@@ -164,7 +164,13 @@ export type PriceKind =
   | 'carbon_ets2'
   | 'carbon_internal'
   | 'feed_in'
-  | 'charging_revenue';
+  | 'charging_revenue'
+  // Scope 3 purchases and services (demo data 2026-12-10): quantity × unit price
+  | 'material'
+  | 'freight'
+  | 'travel'
+  | 'waste_disposal'
+  | 'scrap_revenue';
 
 export interface Price {
   id: number;

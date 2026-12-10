@@ -16,13 +16,32 @@ describe('cost state: no "0 €" where cost data are missing', () => {
     expect(model.nodes.get('scope:2')!.costState).toBe('own');
     expect(model.root.costState).toBe('own');
   });
-  it('purchased goods have no cost data, energy upstream is paid in scope 1 and 2', () => {
-    expect(model.nodes.get('scope:3/category:s3_c01')!.costState).toBe('none');
+  it('scope 3 carries real purchase costs; commuting has none, energy upstream is paid in scope 1 and 2', () => {
+    expect(model.nodes.get('scope:3/category:s3_c01')!.costState).toBe('own');
+    expect(model.nodes.get('scope:3/category:s3_c01')!.realEur).toBeGreaterThan(10_000_000);
     expect(model.nodes.get('scope:3/category:s3_c03')!.costState).toBe('elsewhere');
-    expect(hasRealCost(model.nodes.get('scope:3')!)).toBe(false);
+    expect(model.nodes.get('scope:3/category:s3_c07')!.costState).toBe('none');
+    expect(hasRealCost(model.nodes.get('scope:3')!)).toBe(true);
   });
-  it('suppliers in the scene have no real costs, the furnace has', () => {
-    expect(hasRealCost(assetValueWithin(model, 'supplier_steel', model.root)!)).toBe(false);
+  it('scrap is revenue, so waste costs less than disposal alone', () => {
+    const waste = model.nodes.get('scope:3/category:s3_c05')!;
+    expect(waste.costState).toBe('own');
+    expect(waste.realEur).toBeLessThan(0);
+  });
+  it('paint costs stay in Kat. 1 although its factor is missing; outbound freight is Kat. 9', () => {
+    const paint = [...model.nodes.values()].find((n) => n.kind === 'extra' && n.sourceCode === 'paint')!;
+    expect(model.nodes.get(paint.parentId!)!.sourceCode).toBe('purchased_goods');
+    expect(model.nodes.get('scope:3/category:s3_c01')!.realEur).toBeGreaterThan(17_900_000);
+    expect(model.nodes.get('scope:3/category:s3_c09')!.realEur).toBeGreaterThan(400_000);
+    const s3 = model.nodes.get('scope:3')!;
+    const sumCats = s3.childIds.map((id) => model.nodes.get(id)!).reduce((a, c) => a + c.realEur, 0);
+    expect(sumCats).toBeCloseTo(s3.realEur, 3);
+    const scopes = model.root.childIds.map((id) => model.nodes.get(id)!).reduce((a, c) => a + c.realEur, 0);
+    const extras = model.root.euroOnlyChildIds.map((id) => model.nodes.get(id)!).reduce((a, c) => a + c.realEur, 0);
+    expect(scopes + extras).toBeCloseTo(model.root.realEur, 3);
+  });
+  it('suppliers and the furnace in the scene have real costs', () => {
+    expect(hasRealCost(assetValueWithin(model, 'supplier_steel', model.root)!)).toBe(true);
     expect(hasRealCost(assetValueWithin(model, 'hardening_furnace', model.root)!)).toBe(true);
   });
 });

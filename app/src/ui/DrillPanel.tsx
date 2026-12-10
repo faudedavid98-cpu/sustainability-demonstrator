@@ -282,7 +282,9 @@ function CostCalc({ model, node }: { model: YearModel; node: DrillNode }) {
   const lines = parts.flatMap((p) => p.costLines);
   return (
     <>
-      {lines.length === 0 && <p className="muted">{t('calc.noCost')}</p>}
+      {lines.length === 0 && (
+        <p className="muted">{t(node.costState === 'own' && Math.abs(node.realEur) >= 0.5 ? 'calc.costBelow' : 'calc.noCost')}</p>
+      )}
       {lines.map((l) => {
         const c = l.costLine!;
         return (
