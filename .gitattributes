@@ -1,0 +1,20 @@
+# Zeilenenden einheitlich halten (Entwicklung unter Windows und Linux)
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binärdateien nie als Text behandeln
+*.blend binary
+*.glb binary
+*.gltf -diff
+*.ktx2 binary
+*.hdr binary
+*.exr binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.xlsx binary
+*.pdf binary

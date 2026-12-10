@@ -4,7 +4,7 @@ Jedes Arbeitspaket (AP) hat ein abgeschlossenes Ergebnis, wird separat gestartet
 
 | AP | Paket | Ergebnis | hängt ab von | Phase | Status |
 | --- | --- | --- | --- | --- | --- |
-| AP0 | Projekt-Setup | Repo, Ordnerstruktur, Konzept und Arbeitspakete im Repo, Arbeitsregeln | – | 1 | in Arbeit |
+| AP0 | Projekt-Setup | Repo, Ordnerstruktur, Konzept und Arbeitspakete im Repo, Arbeitsregeln | – | 1 | erledigt |
 | AP1 | Fachkonzept festzurren | Beispielunternehmen, Standorte, Scope-3-Kategorien, Kostenarten, Kennzahlen, Hardware-Empfehlung | – | 1 | in Review |
 | AP2 | UX und Design | Bildschirmabläufe, Drilldown-Pfade, Besucher- und Präsentationsmodus, Designsystem, klickbarer Prototyp | AP1 | 1 | offen |
 | AP3 | Datenmodell | Datenbankschema (SQLite), ESRS-E1-Datenpunktkatalog, versionierte Konfiguration | AP1 | 1 | offen |
@@ -23,3 +23,39 @@ Jedes Arbeitspaket (AP) hat ein abgeschlossenes Ergebnis, wird separat gestartet
 | AP16 | ESRS-Ausbau | vollständige E1-Datenpunkte, Ziele, Übergangsplan, Export | AP5 | 4 | offen |
 
 **Reihenfolge:** AP0 und AP1 laufen parallel. Danach AP2, AP3 und AP8 parallel. Kritischer Pfad zum Demonstrator 1.0: AP1 → AP3 → AP4 → AP5 → AP9 → AP10 → AP11.
+
+## Abhängigkeiten als Grafik
+
+```mermaid
+flowchart LR
+  AP0[AP0 Setup] --> AP8[AP8 App-Grundgerüst]
+  AP1[AP1 Fachkonzept] --> AP2[AP2 UX und Design]
+  AP1 --> AP3[AP3 Datenmodell]
+  AP1 --> AP6[AP6 Demo-Daten]
+  AP1 --> AP7[AP7 3D-Szene]
+  AP2 --> AP7
+  AP3 --> AP4[AP4 Faktor-Bibliothek]
+  AP3 --> AP5[AP5 Rechenkern]
+  AP4 --> AP5
+  AP3 --> AP6
+  AP2 --> AP9[AP9 Dashboard und Drilldown]
+  AP5 --> AP9
+  AP6 --> AP9
+  AP8 --> AP9
+  AP7 --> AP10[AP10 3D und Animationen]
+  AP8 --> AP10
+  AP9 --> AP10
+  AP10 --> AP11[AP11 Kiosk-Test]
+  HW([Zielhardware]) --> AP11
+  AP5 --> AP12[AP12 Datei-Import]
+  AP12 --> AP13[AP13 KI-Datenzuordnung]
+  AP12 --> AP14[AP14 Geräteschnittstellen]
+  AP3 --> AP15[AP15 KI-Rechtsmonitoring]
+  AP5 --> AP15
+  AP5 --> AP16[AP16 ESRS-Ausbau]
+
+  classDef krit stroke-width:3px;
+  class AP1,AP3,AP4,AP5,AP9,AP10,AP11 krit;
+```
+
+Dick umrandet: kritischer Pfad.

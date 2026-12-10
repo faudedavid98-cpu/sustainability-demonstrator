@@ -10,7 +10,7 @@
 | 2026-12-10 | Repository | Privates GitHub-Repo `sustainability-demonstrator` |
 | 2026-12-10 | Branche | Beispielunternehmen aus dem produzierenden Gewerbe (Werk, Prozesswärme, Fuhrpark, Ladepark) |
 | 2026-12-10 | Einsatz | Zwei Modi: Besuchermodus (Messe, selbsterklärend) und Präsentationsmodus (Kundentermin, mehr Tiefe) |
-| 2026-12-10 | Bildschirm | Noch offen; Entwicklung für 4K, Hardware-Empfehlung mit Preisrahmen in AP1 |
+| 2026-12-10 | Bildschirm | Entwicklung für 4K; Hardware-Klasse siehe Zeile Hardware |
 | 2026-12-10 | Zielgruppe | Mittelstand (VSME-Umfang): Beispielwerk ca. 400 Beschäftigte, ein Werk plus Lager, keine Konzernebene |
 | 2026-12-10 | Berichtsstandard | VSME zuerst, ESRS E1 später als Ausbau (AP16); Datenpunkte generisch referenziert |
 | 2026-12-10 | Scope 3 | 8 wesentliche Kategorien (1, 3, 4, 5, 6, 7, 9, 12) mit Daten, übrige begründet nicht relevant |
@@ -24,3 +24,13 @@
 | 2026-12-10 | Hardware | Einstiegsklasse ca. 4.000–6.000 € netto: 65 Zoll 4K PCAP-Touch, Mini-PC mit GPU, Rollständer; ein Gerät für Messe und Kundentermin |
 | 2026-12-10 | Name Beispielwerk | Musterwerk Metall GmbH |
 | 2026-12-10 | Zeitraum Demo-Daten | 2023 bis 2026, Basisjahr 2023, Zielpfad bis 2030 |
+
+## Offene Punkte
+
+| Nr. | Frage | Wann zu klären | Auswirkung |
+| --- | --- | --- | --- |
+| O-05 | Betrieb dauerhaft offline oder gelegentlich vernetzt (Updates, Faktor-Importe)? | AP1 | Update-Weg, Fernwartung |
+| O-07 | Mehrere Personen gleichzeitig am Bildschirm? | AP2 | Gesten, Bedienkonzept |
+| O-09 | Große Binärdateien (Blender, glTF): Git LFS oder getrennte Ablage? Git LFS ist im kostenlosen GitHub-Plan auf wenige GB begrenzt. | vor AP7 | Repo-Größe, Kosten |
+
+Ist ein Punkt geklärt, wandert er als Entscheidung in die Tabelle oben.
