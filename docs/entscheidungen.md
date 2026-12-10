@@ -21,6 +21,7 @@
 | 2026-12-10 | Sprachen | Deutsch und Englisch umschaltbar, Texte in Sprachdateien |
 | 2026-12-10 | 3D-Modelle | Claude baut über Blender auf Davids Rechner aus lizenzfreien oder gekauften Modellen |
 | 2026-12-10 | Design | Davids eigenes Firmen-CD; Logo, Farben und Schrift liefert David bis AP2 |
+| 2026-12-10 | Marke | Im Programm erscheint die Marke **ubineum** (Untermarke der Dachmarke Ubiverse); Farben exakt nach „Ubiverse Farbcodes 09/2025“, Logo als Vektor aus dieser Datei, Schrift Inter |
 | 2026-12-10 | Hardware | Einstiegsklasse ca. 4.000–6.000 € netto: 65 Zoll 4K PCAP-Touch, Mini-PC mit GPU, Rollständer; ein Gerät für Messe und Kundentermin |
 | 2026-12-10 | Name Beispielwerk | Musterwerk Metall GmbH |
 | 2026-12-10 | Zeitraum Demo-Daten | 2023 bis 2026, Basisjahr 2023, Zielpfad bis 2030 |

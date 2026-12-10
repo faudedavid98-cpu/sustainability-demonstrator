@@ -1,19 +1,30 @@
 {
-  "$comment": "Platzhalter-Design AP2. brand.* wird durch Davids Firmen-CD ersetzt. Größen in rem (1 rem = 1/120 Bildschirmbreite).",
+  "$comment": "Marke ubineum (Ubiverse-Farbcodes 09/2025), Variante dunkel. brand.palette exakt aus der CD; color.* sind ergänzte Neutraltöne (in der CD nicht enthalten). Scope-Farben noch Platzhalter. Größen in rem (1 rem = 1/120 Bildschirmbreite).",
   "brand": {
-    "logo": "placeholder",
+    "name": "ubineum",
+    "logo": "app/src/assets/ubineum-logo.svg",
+    "logoOnDark": "white plate (no recolouring)",
     "fontFamily": "Inter, 'Segoe UI', system-ui, sans-serif",
-    "accent": "#5fd39a",
-    "accentInk": "#062016"
+    "palette": {
+      "blue800": "#162f82",
+      "skyBlue600": "#027ab6",
+      "skyBlue500": "#0f9ee1",
+      "teal400": "#2bd4bd",
+      "lime400": "#91d624",
+      "lime300": "#baf15b",
+      "yellow100": "#fcff8d"
+    },
+    "accent": "#91d624",
+    "accentInk": "#162f82"
   },
   "color": {
-    "bg": "#0e1714",
-    "bgRaised": "#131f1b",
-    "panel": "rgba(20, 33, 29, 0.82)",
-    "line": "rgba(255, 255, 255, 0.10)",
-    "text": "#eef5f1",
-    "textMuted": "#9fb3aa",
-    "positive": "#5fd39a",
+    "bg": "#0b1638",
+    "bgRaised": "#162f82",
+    "panel": "rgba(14, 28, 72, 0.82)",
+    "line": "rgba(255, 255, 255, 0.12)",
+    "text": "#f3f6fc",
+    "textMuted": "#a9b6d6",
+    "positive": "#91d624",
     "warning": "#F2A447"
   },
   "scope": {
@@ -29,21 +40,59 @@
   "size": {
     "touchMin": "4.5rem",
     "radius": "1.125rem",
-    "space": { "xs": "0.5rem", "s": "1rem", "m": "1.5rem", "l": "2.5rem", "xl": "4rem" }
+    "space": {
+      "xs": "0.5rem",
+      "s": "1rem",
+      "m": "1.5rem",
+      "l": "2.5rem",
+      "xl": "4rem"
+    }
   },
   "type": {
-    "hero": { "size": "11rem", "weight": 800 },
-    "kpi": { "size": "4rem", "weight": 700 },
-    "title": { "size": "3.25rem", "weight": 700 },
-    "body": { "size": "1.5rem", "weight": 400 },
-    "label": { "size": "0.95rem", "weight": 500, "letterSpacing": "0.06em", "transform": "uppercase" }
+    "hero": {
+      "size": "11rem",
+      "weight": 800
+    },
+    "kpi": {
+      "size": "4rem",
+      "weight": 700
+    },
+    "title": {
+      "size": "3.25rem",
+      "weight": 700
+    },
+    "body": {
+      "size": "1.5rem",
+      "weight": 400
+    },
+    "label": {
+      "size": "0.95rem",
+      "weight": 500,
+      "letterSpacing": "0.06em",
+      "transform": "uppercase"
+    }
   },
   "motion": {
-    "feedback": { "ms": 120, "easing": "ease-out" },
-    "panel": { "ms": 320, "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)" },
-    "countUp": { "ms": 600, "easing": "ease-out" },
-    "camera": { "ms": 900, "easing": "ease-in-out" },
-    "attractStationS": [8, 12],
+    "feedback": {
+      "ms": 120,
+      "easing": "ease-out"
+    },
+    "panel": {
+      "ms": 320,
+      "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)"
+    },
+    "countUp": {
+      "ms": 600,
+      "easing": "ease-out"
+    },
+    "camera": {
+      "ms": 900,
+      "easing": "ease-in-out"
+    },
+    "attractStationS": [
+      8,
+      12
+    ],
     "idleReturnS": 60
   }
 }

@@ -3,20 +3,34 @@
  * 1rem = 1/120 of the screen width, i.e. 16 px at 1920 and 32 px at 3840.
  * Touch targets are at least 4.5rem (72 px at 1080p, 144 px at 4K).
  */
+/*
+ * Brand: ubineum (Ubiverse colour codes 09/2025). Brand hex values are used
+ * unchanged. Background, panel, text and muted greys are not part of the
+ * brand sheet; they are neutral tones derived from Ubi Blue 800.
+ */
 :root {
-  --bg: #0f1a17;
-  --panel: rgb(18 30 26 / 0.78);
-  --text: #eef5f1;
-  --muted: #a9bdb4;
-  --accent: #5fd39a;
-  --accent-ink: #062016;
+  --ubi-blue-800: #162f82;
+  --ubi-sky-blue-600: #027ab6;
+  --ubi-sky-blue-500: #0f9ee1;
+  --ubi-teal-400: #2bd4bd;
+  --ubi-lime-400: #91d624;
+  --ubi-lime-300: #baf15b;
+  --ubi-yellow-100: #fcff8d;
+
+  --bg: #0b1638;
+  --bg-glow: var(--ubi-blue-800);
+  --panel: rgb(14 28 72 / 0.82);
+  --text: #f3f6fc;
+  --muted: #a9b6d6;
+  --accent: var(--ubi-lime-400);
+  --accent-ink: var(--ubi-blue-800);
   --border: rgb(255 255 255 / 0.12);
   --touch: 4.5rem;
   --radius: 1rem;
   --transition-ms: 300ms;
 
   font-size: calc(100vw / 120);
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-family: Inter, 'Segoe UI', system-ui, sans-serif;
   color: var(--text);
   background: var(--bg);
   color-scheme: dark;
@@ -76,7 +90,7 @@ button {
   align-items: center;
   gap: 1.5rem;
   padding: 1.5rem 2rem;
-  background: linear-gradient(to bottom, rgb(15 26 23 / 0.9), transparent);
+  background: linear-gradient(to bottom, rgb(11 22 56 / 0.9), transparent);
 }
 
 .btn {
@@ -106,6 +120,22 @@ button {
   background: var(--accent);
   color: var(--accent-ink);
   border-color: transparent;
+}
+
+.brand-logo {
+  /* The logo wordmark is Ubi Blue 800 and vanishes on the dark background
+     (1.5:1), so the original logo sits on a white plate instead of being recoloured. */
+  flex: none;
+  height: var(--touch);
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.brand-logo img {
+  display: block;
+  height: 100%;
+  width: auto;
 }
 
 .switch {
@@ -214,7 +244,7 @@ button {
   min-height: 10rem;
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) * 1.25);
-  background: rgb(95 211 154 / 0.12);
+  background: rgb(15 158 225 / 0.14);
   font-size: 2rem;
   font-weight: 600;
   transition: transform 150ms ease;
