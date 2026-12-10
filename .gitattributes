@@ -6,9 +6,6 @@
 
 # Binärdateien nie als Text behandeln
 *.blend binary
-*.glb binary
-*.gltf -diff
-*.ktx2 binary
 *.hdr binary
 *.exr binary
 *.png binary
@@ -19,3 +16,10 @@
 *.xlsx binary
 *.pdf binary
 *.zip binary
+
+# Fertige 3D-Modelle und Texturen über Git LFS (Entscheidung O-09).
+# Blender-Quelldateien (.blend) liegen außerhalb des Repos.
+*.glb filter=lfs diff=lfs merge=lfs -text
+*.gltf filter=lfs diff=lfs merge=lfs -text
+*.bin filter=lfs diff=lfs merge=lfs -text
+*.ktx2 filter=lfs diff=lfs merge=lfs -text
