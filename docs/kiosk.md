@@ -37,7 +37,7 @@ Intel Core Ultra 5 225U mit integrierter Grafik, Bildschirm 1920×1080, Release-
 | Übersicht nach Bedienung, Full HD | 54 fps | 11 % |
 | Ruhezustand, 4K-Auflösung nachgestellt (3840×2160 Renderfläche) | 52–54 fps | 11–14 % |
 
-Zeichenaufrufe je Frame: rund 220–230 (Modell 124 plus Schattenpass, Fließpunkte und Hervorhebungen). Das Budget von 150 in `docs/3d-szene.md` gilt für das Modell allein. Schon die integrierte Grafik erreicht fast 60 fps; mit der empfohlenen eigenen Grafikkarte ist 4K mit 60 fps zu erwarten. Die Abnahme der Bildrate erfolgt auf der Zielhardware.
+Zeichenaufrufe je Frame: rund 220–230 (Modell 124 plus Schattenpass, Fließpunkte und Hervorhebungen). Das Budget von 150 in `docs/3d-szene.md` gilt für das Modell allein. Schon die integrierte Grafik erreicht fast 60 fps; mit der empfohlenen eigenen Grafikkarte sind 4K mit 60 fps zu erwarten (Einschätzung, nicht gemessen). Die Abnahme der Bildrate erfolgt auf der Zielhardware.
 
 Die Service-Anzeige (5× oben links) zeigt fps, schlechtesten Frame, Anteil langsamer Frames, Auflösung und Zeichenaufrufe auch im Release-Build.
 

@@ -1,6 +1,6 @@
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::sync::Arc;
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::sync::{Arc, OnceLock};
+use std::time::{Duration, Instant};
 
 use tauri::{Manager, WindowEvent};
 
@@ -17,15 +17,15 @@ const CHECK_INTERVAL: Duration = Duration::from_secs(5);
 struct KioskState {
     /// Set right before the maintenance exit, so the close guard lets the window go.
     allow_close: AtomicBool,
-    /// Unix time in ms of the last heartbeat of the page; 0 until the first one.
+    /// Time of the last heartbeat in ms since app start (monotonic clock); 0 until the first one.
     last_heartbeat_ms: AtomicU64,
 }
 
+/// Milliseconds since app start on a monotonic clock, so clock changes (NTP at boot)
+/// neither disable the hang detection nor trigger it. Never 0 once read.
 fn now_ms() -> u64 {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_millis() as u64)
-        .unwrap_or(0)
+    static START: OnceLock<Instant> = OnceLock::new();
+    START.get_or_init(Instant::now).elapsed().as_millis() as u64 + 1
 }
 
 /// Called by the page every few seconds while it is alive (renderer crash detection).
@@ -104,10 +104,14 @@ pub fn run() {
             }
         })
         .setup(move |app| {
+            let _ = now_ms(); // start the monotonic clock
             if let Some(window) = app.get_webview_window("main") {
                 place_on_display(&window);
             }
-            spawn_heartbeat_monitor(app.handle().clone(), state);
+            // release only: in development a breakpoint or a throttled window must not end the app
+            if !cfg!(debug_assertions) {
+                spawn_heartbeat_monitor(app.handle().clone(), state);
+            }
             Ok(())
         })
         .run(tauri::generate_context!())
