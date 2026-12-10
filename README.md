@@ -12,6 +12,7 @@ Konzeptphase. Code folgt ab AP8 (App-Grundgerüst).
 - [Arbeitspakete](docs/arbeitspakete.md): AP0 bis AP16 mit Ergebnis, Abhängigkeiten und Phase.
 - [Entscheidungen](docs/entscheidungen.md): Protokoll aller getroffenen Festlegungen und offenen Punkte.
 - [Arbeitsregeln](docs/arbeitsregeln.md): Branches, Pull Requests, Freigaben, Sprache.
+- [Demo-Daten](docs/demo-daten.md): Inhalt und Regeln der Demo-Datenbank (AP6).
 
 ## Geplanter Tech-Stack
 
