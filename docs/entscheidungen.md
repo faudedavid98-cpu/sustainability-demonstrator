@@ -27,6 +27,10 @@
 | 2026-12-10 | Netzbetrieb | Kiosk läuft offline; Updates und neue Faktoren automatisch, sobald er im WLAN ist (Tauri-Updater, signierte Pakete) |
 | 2026-12-10 | Datenbank-Aufteilung | Eine SQLite-Datei je Unternehmen (Demo und jedes echte Unternehmen getrennt); Kundendaten kommen so nie versehentlich auf den Messe-Kiosk |
 | 2026-12-10 | Faktor-Versionen | Vorjahre bleiben mit ihren damaligen Faktoren eingefroren; Neuberechnung nur auf Knopfdruck mit Freigabe und Begründung (neuer Rechenlauf, alter bleibt sichtbar) |
+| 2026-12-10 | Code-Aufteilung | App unter `app/`, Rechenkern als eigenes Paket `packages/core` ohne Oberflächen-Abhängigkeit, damit er getrennt testbar ist (AP8) |
+| 2026-12-10 | Paketverwaltung | npm-Workspaces statt pnpm: unter Windows ohne Zusatzwerkzeug nutzbar; Wechsel später ohne Aufwand möglich (AP8) |
+| 2026-12-10 | 3D-Dateien | Fertige glTF-Modelle und Texturen über Git LFS im Repo (`assets/3d/`), Blender-Quelldateien extern in einem Cloud-Ordner; schont das LFS-Kontingent (O-09, AP8) |
+| 2026-12-10 | Tests und CI | Vitest für Rechenkern und App; GitHub Actions prüft jeden PR (Typen, Tests, Build). Windows-Installer nur auf Knopfdruck, um Actions-Minuten zu sparen (AP8) |
 | 2026-12-10 | Hauptbildschirm | Layout A „Werk im Zentrum“: 3D-Werk bildschirmfüllend, Werte an den Anlagen, Scope-Leiste unten; gilt für beide Modi |
 | 2026-12-10 | Scope 3 im 3D-Bild | Lieferwege am Szenenrand: stilisierte Lieferanten, Kunden und Pendelwege führen ins Werk, alles in einer Szene |
 | 2026-12-10 | Bedienung (O-07) | Eine Person bedient; Berührungen weiterer Personen lösen nichts Ungewolltes aus (Störung abfangen) |
@@ -36,8 +40,6 @@
 
 ## Offene Punkte
 
-| Nr. | Frage | Wann zu klären | Auswirkung |
-| --- | --- | --- | --- |
-| O-09 | Große Binärdateien (Blender, glTF): Git LFS oder getrennte Ablage? Git LFS ist im kostenlosen GitHub-Plan auf wenige GB begrenzt. | vor AP7 | Repo-Größe, Kosten |
+Derzeit keine.
 
 Ist ein Punkt geklärt, wandert er als Entscheidung in die Tabelle oben.
