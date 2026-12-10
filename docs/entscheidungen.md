@@ -25,6 +25,8 @@
 | 2026-12-10 | Name Beispielwerk | Musterwerk Metall GmbH |
 | 2026-12-10 | Zeitraum Demo-Daten | 2023 bis 2026, Basisjahr 2023, Zielpfad bis 2030 |
 | 2026-12-10 | Netzbetrieb | Kiosk läuft offline; Updates und neue Faktoren automatisch, sobald er im WLAN ist (Tauri-Updater, signierte Pakete) |
+| 2026-12-10 | Datenbank-Aufteilung | Eine SQLite-Datei je Unternehmen (Demo und jedes echte Unternehmen getrennt); Kundendaten kommen so nie versehentlich auf den Messe-Kiosk |
+| 2026-12-10 | Faktor-Versionen | Vorjahre bleiben mit ihren damaligen Faktoren eingefroren; Neuberechnung nur auf Knopfdruck mit Freigabe und Begründung (neuer Rechenlauf, alter bleibt sichtbar) |
 | 2026-12-10 | Hauptbildschirm | Layout A „Werk im Zentrum“: 3D-Werk bildschirmfüllend, Werte an den Anlagen, Scope-Leiste unten; gilt für beide Modi |
 | 2026-12-10 | Scope 3 im 3D-Bild | Lieferwege am Szenenrand: stilisierte Lieferanten, Kunden und Pendelwege führen ins Werk, alles in einer Szene |
 | 2026-12-10 | Bedienung (O-07) | Eine Person bedient; Berührungen weiterer Personen lösen nichts Ungewolltes aus (Störung abfangen) |
