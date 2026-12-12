@@ -27,6 +27,16 @@ Nur auf dem eigenen Kiosk-Rechner ausführen, nicht auf einem Arbeitsrechner. Al
 
 Empfohlene Einrichtung: eigenes Windows-Konto für den Kiosk mit automatischer Anmeldung, App installieren (NSIS-Installer), `lockdown.ps1` als Admin, dann `install-autostart.ps1` im Kiosk-Konto, Neustart.
 
+## Testrechner: immer den aktuellen Stand starten
+
+Für Davids Laptop (und jeden anderen Testrechner): `tools/kiosk/install-starter-shortcut.ps1` legt einmalig die Desktop-Verknüpfung „Demonstrator aktualisieren und starten“ an. Ein Doppelklick darauf
+
+1. holt den neuesten Stand von `main` von GitHub,
+2. baut die App nur neu, wenn sich `main` geändert hat (eigene Bau-Kopie unter `%USERPROFILE%\SustainabilityDemonstrator-Kiosk\build`, der Arbeitsordner und sein Branch bleiben unberührt; das erste Bauen dauert einige Minuten),
+3. startet den Kiosk nur auf Bildschirm 2. Ist Bildschirm 2 nicht angeschlossen, startet nichts, damit der Hauptbildschirm frei bleibt.
+
+Ohne Internet startet der zuletzt gebaute Stand. Windows wird sonst nicht verändert (kein Autostart, keine Sperren). Die `.exe` im Arbeitsordner (`app/src-tauri/target/release`) zeigt dagegen nur den Stand, der dort zuletzt gebaut wurde, oft ein Branch in Arbeit. Für den Messe-PC folgt ein eigener Updater (separates Paket).
+
 ## Messung (Vortest 2026-12-10, Davids Laptop)
 
 Intel Core Ultra 5 225U mit integrierter Grafik, Bildschirm 1920×1080, Release-Build in WebView2, Messung über 10 s mit `requestAnimationFrame`.

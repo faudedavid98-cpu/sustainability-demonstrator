@@ -86,6 +86,7 @@
 | 2026-12-10 | Testbildschirm (AP11) | Beim Testen öffnet der Kiosk nur auf Davids Bildschirm 2 (`SD_KIOSK_DISPLAY=2`, Davids Wunsch) |
 | 2026-12-10 | Absturzschutz (AP11) | Watchdog-Skript startet die App nach jedem Ende neu; eine hängende Seite (30 s ohne Lebenszeichen) beendet die App, damit der Watchdog neu startet. Nur der Wartungs-Ausgang (Code 10) beendet den Watchdog |
 | 2026-12-10 | Wartungs-Ausgang (AP11) | In der Service-Anzeige (5× oben links): „Kiosk beenden“ mit Rückfrage; die Service-Anzeige schließt beim Rücksprung nach 90 s |
+| 2026-12-10 | Aktueller Stand auf dem Testrechner (Davids Wahl „Beides“) | Jetzt: Desktop-Verknüpfung „Demonstrator aktualisieren und starten“ (holt `main`, baut nur bei Änderungen in eigener Bau-Kopie, startet nur auf Bildschirm 2). Später: eigener Updater für den Messe-PC |
 
 ## Offene Punkte
 
