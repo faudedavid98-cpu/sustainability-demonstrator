@@ -73,8 +73,8 @@ export function PlantScene({
         camera.lookAt(...(OVERVIEW_POSE.target as [number, number, number]));
         // roofs away: parts of the roof technology are cut off at roof height
         gl.localClippingEnabled = true;
-        // development only: draw calls and triangles of the last frame for budget checks (docs/3d-szene.md)
-        if (import.meta.env.DEV) (window as unknown as { __glInfo?: unknown }).__glInfo = gl.info;
+        // draw calls and triangles of the last frame for budget checks (docs/3d-szene.md, FPS meter, AP11)
+        (window as unknown as { __glInfo?: unknown }).__glInfo = gl.info;
       }}
       gl={{ antialias: true, powerPreference: 'high-performance' }}
     >

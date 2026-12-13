@@ -14,6 +14,7 @@ export function FpsMeter() {
   const { t } = useLanguage();
   const [stats, setStats] = useState<FrameStats | null>(null);
   const [resolution, setResolution] = useState('');
+  const [calls, setCalls] = useState<number | null>(null);
   const windowRef = useRef(new FrameWindow(WINDOW_MS, 1000 / TARGET_FPS + 2));
 
   useEffect(() => {
@@ -26,6 +27,8 @@ export function FpsMeter() {
       if (now - lastUpdate >= UPDATE_MS) {
         lastUpdate = now;
         setStats(windowRef.current.stats());
+        const info = (window as unknown as { __glInfo?: { render: { calls: number } } }).__glInfo;
+        setCalls(info ? info.render.calls : null);
         const dpr = window.devicePixelRatio;
         setResolution(
           `${Math.round(window.innerWidth * dpr)}×${Math.round(window.innerHeight * dpr)} @${dpr.toFixed(2)}x`,
@@ -53,6 +56,11 @@ export function FpsMeter() {
         {t('fps.slow')} {(stats.slowShare * 100).toFixed(0)} %
       </span>
       <span>{resolution}</span>
+      {calls !== null && (
+        <span>
+          {t('fps.calls')} {calls}
+        </span>
+      )}
     </div>
   );
 }
