@@ -27,6 +27,8 @@ npm test             # Tests für Rechenkern und App
 
 Der Windows-Installer lässt sich auch in GitHub Actions bauen: am Pull Request das Label `windows-build` setzen oder den Workflow „CI“ manuell starten und „Windows-Installer bauen“ anhaken. Die .exe liegt danach unter den Artefakten des Laufs.
 
+Nach jedem Merge auf `main` baut der Workflow „Release“ eine Version mit Selbst-Update und legt sie ins öffentliche Release-Repo. Einrichtung und Ablauf: [docs/updates.md](../docs/updates.md).
+
 ## Kiosk-Betrieb (AP11)
 
 Alt+F4-Sperre, Neustart bei hängender Seite, Wartungs-Ausgang, Wahl des Bildschirms sowie Skripte für Autostart, Watchdog und Windows-Sperren: [docs/kiosk.md](../docs/kiosk.md).

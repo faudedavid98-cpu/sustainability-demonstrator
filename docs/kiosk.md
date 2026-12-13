@@ -12,6 +12,7 @@ Wie der Demonstrator als Kiosk läuft, was geschützt ist und wie man ihn einric
 | Rücksprung in den Ruhezustand nach 90 s | `app/src/config.ts`; schließt auch die Service-Anzeige |
 | Hängende oder abgestürzte Seite | Die Seite meldet sich alle 5 s. Bleibt die Meldung 30 s aus, beendet sich die App mit Code 3, der Watchdog startet sie neu |
 | Wartungs-Ausgang | 5× schnell oben links tippen (Service-Anzeige), dann „Kiosk beenden“ und „Wirklich beenden?“. Die App endet mit Code 10, der Watchdog startet sie nicht neu |
+| Update (AP19) | Für ein Update endet die App mit Code 0, der Installer startet die neue Version selbst. Der Watchdog wartet bis zu 3 Minuten darauf und übernimmt sie, statt eine zweite App zu starten. Siehe [updates.md](updates.md) |
 | Bildschirm wählen | Umgebungsvariable `SD_KIOSK_DISPLAY` = Windows-Bildschirmnummer (z. B. `2`). Ohne sie startet die App auf dem Hauptbildschirm |
 
 ## Skripte für den Kiosk-Rechner (`tools/kiosk/`)

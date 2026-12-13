@@ -86,11 +86,17 @@
 | 2026-12-10 | Testbildschirm (AP11) | Beim Testen öffnet der Kiosk nur auf Davids Bildschirm 2 (`SD_KIOSK_DISPLAY=2`, Davids Wunsch) |
 | 2026-12-10 | Absturzschutz (AP11) | Watchdog-Skript startet die App nach jedem Ende neu; eine hängende Seite (30 s ohne Lebenszeichen) beendet die App, damit der Watchdog neu startet. Nur der Wartungs-Ausgang (Code 10) beendet den Watchdog |
 | 2026-12-10 | Wartungs-Ausgang (AP11) | In der Service-Anzeige (5× oben links): „Kiosk beenden“ mit Rückfrage; die Service-Anzeige schließt beim Rücksprung nach 90 s |
+| 2026-12-13 | Ablage der Updates (AP19) | Installer und `latest.json` liegen in einem zweiten, öffentlichen Repo `sustainability-demonstrator-releases`; der Code bleibt privat. Ein Schlüssel in der App für das private Repo wäre auslesbar gewesen (Davids Wahl) |
+| 2026-12-13 | Windows-Signierung (AP19) | Vorerst kein Authenticode-Zertifikat: kostenlos, Windows warnt einmal bei der Erstinstallation. Updates sind über die Updater-Signatur trotzdem gegen Fälschung geschützt. Nachrüstbar (Davids Wahl) |
+| 2026-12-13 | Update-Schlüssel (AP19) | Der Signierschlüssel wird einmalig in GitHub Actions erzeugt und nur als Secret gespeichert; der Workflow verweigert einen zweiten Lauf, weil installierte Kiosks nur dem ersten Schlüssel vertrauen |
+| 2026-12-13 | Versionsnummer (AP19) | Release-Builds heißen `0.1.<Laufnummer>` und steigen automatisch; lokale Builds bleiben `0.1.0` ohne Updater |
+| 2026-12-14 | Update und Watchdog (AP19) | Für ein Update beendet sich die App mit Code 0, der Installer startet sie danach selbst neu. Der Watchdog wartet nach Code 0 bis zu 3 Minuten auf diese neue App und übernimmt sie, statt eine zweite zu starten |
 
 ## Offene Punkte
 
 | Nr. | Frage | Wann zu klären | Auswirkung |
 | --- | --- | --- | --- |
+| O-19 | Wann spielt der Kiosk Updates ein? Umgesetzt ist vorläufig die Empfehlung: beim Start still prüfen, installieren nur per Knopf im Präsentationsmodus | AP19 | Schalter `updateCheckOnStart` in `app/src/config.ts` |
 | O-10 | Kostenlose Faktoren für Lacke und gefährliche Abfälle (ProBas; BAFA-Ressourcentabelle hätte Lack, ist aber nur Förderwert) | ProBas-Nachtrag | Scope 3 Kat. 1 und 5 unvollständig |
 | O-18 | Bildschirmtastatur für die Faktor-Eingabe (AP17): Windows-Touch-Tastatur oder eigene Tastatur in der App | vor Merge AP17 bzw. Test auf Zielhardware | Eingabe am Kiosk ohne Hardware-Tastatur |
 

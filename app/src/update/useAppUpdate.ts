@@ -1,0 +1,62 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { Update } from '@tauri-apps/plugin-updater';
+import { kioskConfig } from '../config';
+import { inTauri, progressPercent, type UpdateState } from './updateState';
+
+/**
+ * Self-update (decision "Auto-Updates"): check quietly at start, install only when the
+ * presenter presses the button. Release builds only; elsewhere the state stays "unavailable".
+ */
+export function useAppUpdate() {
+  const [state, setState] = useState<UpdateState>({ kind: 'unavailable' });
+  const [version, setVersion] = useState<string | null>(null);
+  const update = useRef<Update | null>(null);
+
+  const check = useCallback(async () => {
+    if (!inTauri()) return;
+    setState({ kind: 'checking' });
+    try {
+      const { check: checkForUpdate } = await import('@tauri-apps/plugin-updater');
+      const found = await checkForUpdate({ timeout: kioskConfig.updateCheckTimeoutMs });
+      update.current = found;
+      setState(found ? { kind: 'available', version: found.version } : { kind: 'current' });
+    } catch (err) {
+      // Local builds have no updater plugin: hide everything. Offline etc.: show quietly as error.
+      const message = String(err);
+      setState(/not allowed|not found|plugin/i.test(message) ? { kind: 'unavailable' } : { kind: 'error', message });
+    }
+  }, []);
+
+  const install = useCallback(async () => {
+    const found = update.current;
+    if (!found) return;
+    let total: number | undefined;
+    let downloaded = 0;
+    setState({ kind: 'installing', version: found.version, percent: null });
+    try {
+      await found.downloadAndInstall((event) => {
+        if (event.event === 'Started') total = event.data.contentLength;
+        if (event.event === 'Progress') {
+          downloaded += event.data.chunkLength;
+          setState({ kind: 'installing', version: found.version, percent: progressPercent(downloaded, total) });
+        }
+      });
+      // Windows closes the app for the installer; restart covers the other cases.
+      const { relaunch } = await import('@tauri-apps/plugin-process');
+      await relaunch();
+    } catch (err) {
+      setState({ kind: 'error', message: String(err) });
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!inTauri()) return;
+    import('@tauri-apps/api/app')
+      .then(({ getVersion }) => getVersion())
+      .then(setVersion)
+      .catch(() => setVersion(null));
+    if (kioskConfig.updateCheckOnStart) void check();
+  }, [check]);
+
+  return { state, version, check, install };
+}
