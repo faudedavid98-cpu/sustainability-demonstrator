@@ -1,0 +1,81 @@
+name: Release
+
+# Builds the signed Windows installer after every merge to main and publishes it
+# in the public release repository. The kiosk's self-updater reads latest.json from there.
+# Setup (once): docs/updates.md
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  RELEASES_REPO: ${{ vars.RELEASES_REPO || 'faudedavid98-cpu/sustainability-demonstrator-releases' }}
+
+jobs:
+  release:
+    name: Windows-Installer veröffentlichen
+    runs-on: windows-latest
+    # Without the one-time setup, skip quietly instead of failing every merge.
+    if: vars.TAURI_UPDATER_PUBKEY != ''
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app/src-tauri
+
+      - name: Version festlegen
+        id: version
+        # 0.1.<run number>: always rising, so the updater recognises every release as newer.
+        run: echo "version=0.1.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+
+      # Typecheck and tests already run in the CI workflow on the same push (cheaper on Linux).
+      - run: npm ci
+
+      - name: Updater-Konfiguration schreiben
+        env:
+          TAURI_UPDATER_PUBKEY: ${{ vars.TAURI_UPDATER_PUBKEY }}
+        run: node app/scripts/write-release-config.mjs "${{ steps.version.outputs.version }}" "$RELEASES_REPO"
+
+      - name: Installer bauen und signieren
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: npm run tauri -- build --features updater --config src-tauri/tauri.release.conf.json
+
+      - name: Release-Dateien vorbereiten
+        run: |
+          version="${{ steps.version.outputs.version }}"
+          mkdir -p release
+          src=$(ls app/src-tauri/target/release/bundle/nsis/*-setup.exe | head -n 1)
+          name="sustainability-demonstrator_${version}_x64-setup.exe"
+          cp "$src" "release/$name"
+          cp "$src.sig" "release/$name.sig"
+          node app/scripts/write-latest-json.mjs "$version" "$RELEASES_REPO" "release/$name" release/latest.json
+
+      - name: Im öffentlichen Release-Repo veröffentlichen
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          version="${{ steps.version.outputs.version }}"
+          gh release create "v$version" release/*.exe release/latest.json \
+            --repo "$RELEASES_REPO" \
+            --title "Version $version" \
+            --notes "Automatisch gebaut aus ${GITHUB_SHA::7} (main)." \
+            --latest
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer-${{ steps.version.outputs.version }}
+          path: release/*.exe

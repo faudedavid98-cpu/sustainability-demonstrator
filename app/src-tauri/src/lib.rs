@@ -92,7 +92,18 @@ pub fn run() {
     let state = Arc::new(KioskState::default());
     let guard_state = state.clone();
 
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+
+    // Self-update (release builds only): checks the public release repository,
+    // installs only when the presenter presses the button (see app/src/update).
+    // On Windows the updater ends the app with exit code 0 and the installer starts it
+    // again; the watchdog (tools/kiosk/watchdog.ps1) waits for that instead of restarting.
+    #[cfg(feature = "updater")]
+    let builder = builder
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_process::init());
+
+    builder
         .manage(state.clone())
         .invoke_handler(tauri::generate_handler![kiosk_heartbeat, kiosk_exit])
         .on_window_event(move |_window, event| {

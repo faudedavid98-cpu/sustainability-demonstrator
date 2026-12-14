@@ -963,6 +963,13 @@ button {
   color: var(--text);
 }
 
+/* Version and self-update in the presenter bar (release builds only) */
+.update-control {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
 .badge.ok {
   background: var(--ubi-lime-300);
   color: var(--text);

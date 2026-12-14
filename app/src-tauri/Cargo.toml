@@ -14,6 +14,14 @@ tauri-build = { version = "2.8", features = [] }
 
 [dependencies]
 tauri = { version = "2.13", features = [] }
+# Updater only in release builds from GitHub Actions (feature "updater"), so local builds stay unchanged.
+tauri-plugin-updater = { version = "2.14", optional = true }
+tauri-plugin-process = { version = "2.4", optional = true }
+# generate_context! needs serde_json once plugin settings are in the config
+serde_json = { version = "1", optional = true }
+
+[features]
+updater = ["dep:tauri-plugin-updater", "dep:tauri-plugin-process", "dep:serde_json"]
 
 [profile.release]
 codegen-units = 1

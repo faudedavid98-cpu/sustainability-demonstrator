@@ -1,0 +1,41 @@
+name: Updater einrichten (einmalig)
+
+# Creates the updater signing key once and stores it in this repository:
+# private key and password as secrets, public key as variable TAURI_UPDATER_PUBKEY.
+# Needs the secret RELEASES_TOKEN (see docs/updates.md). Refuses to run twice,
+# because a new key would lock out every kiosk that is already installed.
+on:
+  workflow_dispatch:
+
+jobs:
+  setup:
+    name: Signierschlüssel erzeugen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Nicht doppelt einrichten
+        if: vars.TAURI_UPDATER_PUBKEY != ''
+        run: |
+          echo "::error::Der Updater ist schon eingerichtet. Ein neuer Schlüssel würde installierte Kiosks von Updates abschneiden."
+          exit 1
+
+      - run: npm ci
+
+      - name: Schlüssel erzeugen und speichern
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          password=$(openssl rand -base64 32)
+          echo "::add-mask::$password"
+          dir=$(mktemp -d)
+          (cd app && npx tauri signer generate --ci -p "$password" -w "$dir/updater.key" > /dev/null)
+          gh secret set TAURI_SIGNING_PRIVATE_KEY --repo "$GITHUB_REPOSITORY" < "$dir/updater.key"
+          printf '%s' "$password" | gh secret set TAURI_SIGNING_PRIVATE_KEY_PASSWORD --repo "$GITHUB_REPOSITORY"
+          gh variable set TAURI_UPDATER_PUBKEY --repo "$GITHUB_REPOSITORY" --body "$(cat "$dir/updater.key.pub")"
+          rm -rf "$dir"
+          echo "Fertig. Der nächste Merge auf main baut die erste Version mit Updater."
