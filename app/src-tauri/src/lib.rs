@@ -41,6 +41,12 @@ fn kiosk_exit(app: tauri::AppHandle, state: tauri::State<'_, Arc<KioskState>>) {
     app.exit(MAINTENANCE_EXIT_CODE);
 }
 
+/// True in release builds with the self-updater (feature "updater"), false in local builds.
+#[tauri::command]
+fn updater_enabled() -> bool {
+    cfg!(feature = "updater")
+}
+
 /// Watches the heartbeat. A hung or crashed page cannot be relied on to recover
 /// (a reload waits for the busy renderer), so the app ends and the watchdog
 /// (tools/kiosk/watchdog.ps1) starts a fresh one.
@@ -105,7 +111,7 @@ pub fn run() {
 
     builder
         .manage(state.clone())
-        .invoke_handler(tauri::generate_handler![kiosk_heartbeat, kiosk_exit])
+        .invoke_handler(tauri::generate_handler![kiosk_heartbeat, kiosk_exit, updater_enabled])
         .on_window_event(move |_window, event| {
             // Alt+F4 and other close requests are ignored in release builds (kiosk).
             if let WindowEvent::CloseRequested { api, .. } = event {

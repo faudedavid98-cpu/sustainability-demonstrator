@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { invoke } from '@tauri-apps/api/core';
 import type { Update } from '@tauri-apps/plugin-updater';
 import { kioskConfig } from '../config';
-import { inTauri, progressPercent, type UpdateState } from './updateState';
+import { errorText, inTauri, progressPercent, type UpdateState } from './updateState';
 
 /**
  * Self-update (decision "Auto-Updates"): check quietly at start, install only when the
@@ -14,6 +15,12 @@ export function useAppUpdate() {
 
   const check = useCallback(async () => {
     if (!inTauri()) return;
+    // Local builds have no updater: show only the version.
+    const enabled = await invoke<boolean>('updater_enabled').catch(() => false);
+    if (!enabled) {
+      setState({ kind: 'unavailable' });
+      return;
+    }
     setState({ kind: 'checking' });
     try {
       const { check: checkForUpdate } = await import('@tauri-apps/plugin-updater');
@@ -21,9 +28,8 @@ export function useAppUpdate() {
       update.current = found;
       setState(found ? { kind: 'available', version: found.version } : { kind: 'current' });
     } catch (err) {
-      // Local builds have no updater plugin: hide everything. Offline etc.: show quietly as error.
-      const message = String(err);
-      setState(/not allowed|not found|plugin/i.test(message) ? { kind: 'unavailable' } : { kind: 'error', message });
+      // Shown in the presenter bar, so the cause is visible on the kiosk.
+      setState({ kind: 'error', message: errorText(err) });
     }
   }, []);
 
@@ -45,7 +51,7 @@ export function useAppUpdate() {
       const { relaunch } = await import('@tauri-apps/plugin-process');
       await relaunch();
     } catch (err) {
-      setState({ kind: 'error', message: String(err) });
+      setState({ kind: 'error', message: errorText(err) });
     }
   }, []);
 
