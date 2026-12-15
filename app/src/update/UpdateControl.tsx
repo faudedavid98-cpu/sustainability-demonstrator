@@ -6,7 +6,7 @@ type Props = ReturnType<typeof useAppUpdate>;
 /** Version and update button in the presenter bar. Visitors never see it. */
 export function UpdateControl({ state, version, check, install }: Props) {
   const { t } = useLanguage();
-  if (state.kind === 'unavailable') return null;
+  if (state.kind === 'unavailable' && !version) return null;
 
   return (
     <div className="update-control">
@@ -23,10 +23,11 @@ export function UpdateControl({ state, version, check, install }: Props) {
       )}
       {state.kind === 'checking' && <span className="switch-label">{t('update.checking')}</span>}
       {(state.kind === 'current' || state.kind === 'error') && (
-        <button type="button" className="btn btn-small" onClick={() => void check()} title={state.kind === 'error' ? state.message : undefined}>
+        <button type="button" className="btn btn-small" onClick={() => void check()}>
           {state.kind === 'error' ? t('update.failed') : t('update.check')}
         </button>
       )}
+      {state.kind === 'error' && <span className="update-error">{state.message.slice(0, 160)}</span>}
     </div>
   );
 }

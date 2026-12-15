@@ -970,6 +970,17 @@ button {
   gap: 0.6rem;
 }
 
+.update-control .switch-label {
+  white-space: nowrap;
+}
+
+.update-error {
+  max-width: 28rem;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  color: var(--muted);
+}
+
 .badge.ok {
   background: var(--ubi-lime-300);
   color: var(--text);

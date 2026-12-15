@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { inTauri, progressPercent } from './updateState';
+import { errorText, inTauri, progressPercent } from './updateState';
 
 describe('progressPercent', () => {
   it('is null while the size is unknown', () => {
@@ -15,5 +15,13 @@ describe('progressPercent', () => {
 describe('inTauri', () => {
   it('is false in the test environment', () => {
     expect(inTauri()).toBe(false);
+  });
+});
+
+describe('errorText', () => {
+  it('reads strings, errors and objects', () => {
+    expect(errorText('offline')).toBe('offline');
+    expect(errorText(new Error('boom'))).toBe('boom');
+    expect(errorText({ code: 1 })).toBe('{"code":1}');
   });
 });
