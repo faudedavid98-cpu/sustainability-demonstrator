@@ -29,6 +29,7 @@ Ohne Einrichtung überspringt der Release-Workflow sich still, nichts schlägt f
 
 ## Gut zu wissen
 
+- **3D-Modell über Git LFS.** `assets/3d/*.glb` liegt in Git LFS. Der Release-Workflow lädt es mit (`lfs: true`) und bricht ab, wenn nur der LFS-Zeiger da ist. Version 0.1.6 war ohne Modell gebaut: weißes Bild, dann Neustart durch die Hänger-Erkennung (behoben ab 0.1.7).
 - **Schlüssel nicht neu erzeugen.** Installierte Kiosks vertrauen nur dem ersten Schlüssel. Der Einrichtungs-Workflow verweigert deshalb einen zweiten Lauf. Geht der Schlüssel doch verloren: neuen erzeugen (Variable `TAURI_UPDATER_PUBKEY` löschen, Workflow erneut starten) und den Kiosk einmal von Hand neu installieren.
 - **Öffentlich ist nur der Installer.** Er enthält die App mit fiktiven Demo-Daten und das ubineum-Logo. Wer den Link kennt, kann ihn herunterladen. Sobald echte Firmendaten in die App kommen, muss das neu bewertet werden.
 - **Kosten:** GitHub Free hat 12 USD Actions-Guthaben im Monat für private Repos; ein Windows-Lauf (ca. 15–20 min) kostet etwa 0,15–0,20 USD. Das reicht für rund 60–80 Releases im Monat.
