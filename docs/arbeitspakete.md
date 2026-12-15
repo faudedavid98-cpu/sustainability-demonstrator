@@ -23,7 +23,7 @@ Jedes Arbeitspaket (AP) hat ein abgeschlossenes Ergebnis, wird separat gestartet
 | AP16 | ESRS-Ausbau | vollständige E1-Datenpunkte, Ziele, Übergangsplan, Export | AP5 | 4 | offen |
 | AP17 | Faktor-Bibliothek in der App | Faktoren ansehen und suchen, Anpassung mit Grund und Freigabe anlegen, Info-Button-Verknüpfung | AP5, AP9 | 2 | erledigt |
 | AP18 | Szenarien und Zielpfad | Szenario-Rechner im Kern (Ist + Maßnahmen), Zielpfad 2030, Maßnahmen-Rechner (Amortisation, Vermeidungskosten, BAFA), Rechenweg für den Info-Button | AP5, AP6 | 2 | erledigt |
-| AP19 | Automatische Updates | Release-Bau bei Merge auf main, Installer im öffentlichen Release-Repo, Tauri-Updater mit Knopf im Präsentationsmodus ([updates.md](updates.md)) | AP8, AP11 | 2 | in Arbeit |
+| AP19 | Automatische Updates | Release-Bau bei Merge auf main, Installer im öffentlichen Release-Repo, Tauri-Updater mit Knopf im Präsentationsmodus ([updates.md](updates.md)) | AP8, AP11 | 2 | erledigt |
 
 **Reihenfolge:** AP0 und AP1 laufen parallel. Danach AP2, AP3 und AP8 parallel. Kritischer Pfad zum Demonstrator 1.0: AP1 → AP3 → AP4 → AP5 → AP9 → AP10 → AP11.
 
