@@ -17,7 +17,7 @@ Die Datei unter `app\src-tauri\target\release\` ist nur ein lokales Bau-Ergebnis
 
 1. **Öffentliches Repo anlegen:** github.com → „New repository“ → Name `sustainability-demonstrator-releases`, **Public**, Haken bei „Add a README“.
 2. **Zugangsschlüssel anlegen:** github.com → Profilbild → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → „Generate new token“.
-   - Name: `releases`, Ablauf: 1 Jahr (danach neu anlegen und in Schritt 3 ersetzen).
+   - Name: `releases`, Ablauf: 1 Jahr (danach neu erzeugen und in Schritt 3 ersetzen). Aktueller Token läuft um den 16.12.2027 ab.
    - Repository access: „Only select repositories“ → beide Repos (`sustainability-demonstrator` und `sustainability-demonstrator-releases`).
    - Permissions → Repository: **Contents: Read and write**, **Secrets: Read and write**, **Variables: Read and write**.
    - Token kopieren.
