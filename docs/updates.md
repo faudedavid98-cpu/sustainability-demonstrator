@@ -5,7 +5,7 @@ Der Kiosk-PC holt neue Versionen selbst. So läuft es:
 1. Ein Pull Request wird auf `main` gemergt.
 2. GitHub Actions (Workflow „Release“) baut den Windows-Installer, signiert ihn mit dem Updater-Schlüssel und legt ihn als neue Version ins **öffentliche** Repo `sustainability-demonstrator-releases`. Der Code bleibt im privaten Repo. Versionsnummer: `0.1.<Laufnummer>`, steigt bei jedem Lauf.
 3. Die App prüft beim Start still, ob es eine neuere Version gibt (höchstens 15 s, ohne Internet passiert nichts).
-4. Im Präsentationsmodus (3× unten rechts tippen) steht die laufende Version. Gibt es ein Update, erscheint der Knopf „Update auf … installieren“. Erst der Knopf lädt und installiert; die App startet danach neu (etwa eine Minute). Besucher sehen davon nichts.
+4. Im Präsentationsmodus (3× unten rechts tippen) und im Wartungsmenü (5× oben links) steht die laufende Version. Gibt es ein Update, erscheint der Knopf „Update auf … installieren“. Erst der Knopf lädt und installiert; die App startet danach neu (etwa eine Minute). Besucher sehen davon nichts.
 
 Lokale Builds (`npm run tauri:build`) enthalten keinen Updater und bleiben wie bisher.
 

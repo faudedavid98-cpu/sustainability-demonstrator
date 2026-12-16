@@ -92,12 +92,12 @@
 | 2026-12-13 | Versionsnummer (AP19) | Release-Builds heißen `0.1.<Laufnummer>` und steigen automatisch; lokale Builds bleiben `0.1.0` ohne Updater |
 | 2026-12-14 | Update und Watchdog (AP19) | Für ein Update beendet sich die App mit Code 0, der Installer startet sie danach selbst neu. Der Watchdog wartet nach Code 0 bis zu 3 Minuten auf diese neue App und übernimmt sie, statt eine zweite zu starten |
 | 2026-12-15 | Erste Versionen (AP19) | Release-Bau läuft: 0.1.6 war ohne 3D-Modell (LFS-Zeiger, weißes Bild), 0.1.7 mit Modell läuft auf Davids PC. Release-Token läuft am 13.01.2027 ab und muss dann neu ins Secret `RELEASES_TOKEN` |
+| 2026-12-16 | Update-Zeitpunkt (O-19, AP19) | Die App sucht beim Start still nach Updates; installiert wird nur per Knopf im Präsentationsmodus (unten rechts) oder im Wartungsmenü (oben links). Nie automatisch, damit keine Vorführung unterbrochen wird (Davids Wahl). Live-Test 0.1.9 → 0.1.10 per Knopf bestanden |
 
 ## Offene Punkte
 
 | Nr. | Frage | Wann zu klären | Auswirkung |
 | --- | --- | --- | --- |
-| O-19 | Wann spielt der Kiosk Updates ein? Umgesetzt ist vorläufig die Empfehlung: beim Start still prüfen, installieren nur per Knopf im Präsentationsmodus | AP19 | Schalter `updateCheckOnStart` in `app/src/config.ts` |
 | O-10 | Kostenlose Faktoren für Lacke und gefährliche Abfälle (ProBas; BAFA-Ressourcentabelle hätte Lack, ist aber nur Förderwert) | ProBas-Nachtrag | Scope 3 Kat. 1 und 5 unvollständig |
 | O-18 | Bildschirmtastatur für die Faktor-Eingabe (AP17): Windows-Touch-Tastatur oder eigene Tastatur in der App | vor Merge AP17 bzw. Test auf Zielhardware | Eingabe am Kiosk ohne Hardware-Tastatur |
 
