@@ -16,6 +16,8 @@ export const de = {
   'update.installing': 'Update wird geladen …',
   'update.progress': 'Update wird geladen … {percent} %',
   'update.failed': 'Update nicht erreichbar, erneut suchen',
+  'update.none': 'Dieses Programm hat keine Update-Funktion.',
+  'update.localBuild': 'Lokaler Bau aus target\\release: bekommt keine Updates. Bitte die installierte App über das Startmenü starten.',
   'language.label': 'Sprache',
   'year.label': 'Jahr',
   'unit.label': 'Einheit',

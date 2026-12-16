@@ -11,6 +11,7 @@ import { errorText, inTauri, progressPercent, type UpdateState } from './updateS
 export function useAppUpdate() {
   const [state, setState] = useState<UpdateState>({ kind: 'unavailable' });
   const [version, setVersion] = useState<string | null>(null);
+  const [exePath, setExePath] = useState<string | null>(null);
   const update = useRef<Update | null>(null);
 
   const check = useCallback(async () => {
@@ -61,8 +62,11 @@ export function useAppUpdate() {
       .then(({ getVersion }) => getVersion())
       .then(setVersion)
       .catch(() => setVersion(null));
+    invoke<string>('exe_path')
+      .then((path) => setExePath(path || null))
+      .catch(() => setExePath(null));
     if (kioskConfig.updateCheckOnStart) void check();
   }, [check]);
 
-  return { state, version, check, install };
+  return { state, version, exePath, check, install };
 }

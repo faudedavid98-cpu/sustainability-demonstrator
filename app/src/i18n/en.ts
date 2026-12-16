@@ -17,6 +17,8 @@ export const en: Dictionary = {
   'update.installing': 'Downloading update …',
   'update.progress': 'Downloading update … {percent} %',
   'update.failed': 'Update not reachable, check again',
+  'update.none': 'This program has no self-update.',
+  'update.localBuild': 'Local build from target\\release: gets no updates. Please start the installed app from the Start menu.',
   'language.label': 'Language',
   'year.label': 'Year',
   'unit.label': 'Unit',
