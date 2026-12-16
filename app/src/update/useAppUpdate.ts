@@ -11,6 +11,7 @@ import { errorText, inTauri, progressPercent, type UpdateState } from './updateS
 export function useAppUpdate() {
   const [state, setState] = useState<UpdateState>({ kind: 'unavailable' });
   const [version, setVersion] = useState<string | null>(null);
+  const [exePath, setExePath] = useState<string | null>(null);
   const update = useRef<Update | null>(null);
 
   const check = useCallback(async () => {
@@ -26,7 +27,7 @@ export function useAppUpdate() {
       const { check: checkForUpdate } = await import('@tauri-apps/plugin-updater');
       const found = await checkForUpdate({ timeout: kioskConfig.updateCheckTimeoutMs });
       update.current = found;
-      setState(found ? { kind: 'available', version: found.version } : { kind: 'current' });
+      setState(found ? { kind: 'available', version: found.version } : { kind: 'current', checkedAt: new Date() });
     } catch (err) {
       // Shown in the presenter bar, so the cause is visible on the kiosk.
       setState({ kind: 'error', message: errorText(err) });
@@ -61,8 +62,11 @@ export function useAppUpdate() {
       .then(({ getVersion }) => getVersion())
       .then(setVersion)
       .catch(() => setVersion(null));
+    invoke<string>('exe_path')
+      .then((path) => setExePath(path || null))
+      .catch(() => setExePath(null));
     if (kioskConfig.updateCheckOnStart) void check();
   }, [check]);
 
-  return { state, version, check, install };
+  return { state, version, exePath, check, install };
 }

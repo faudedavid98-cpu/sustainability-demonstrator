@@ -26,6 +26,7 @@ import { InfoSheet } from './ui/InfoSheet';
 import { KpiBar } from './ui/KpiBar';
 import { SceneLabels } from './ui/SceneLabels';
 import { ViewContext, type ViewContextValue } from './ui/ViewContext';
+import { ServiceInfo } from './update/ServiceInfo';
 import { UpdateControl } from './update/UpdateControl';
 import { useAppUpdate } from './update/useAppUpdate';
 import brandLogo from './assets/ubineum-logo.svg';
@@ -285,6 +286,7 @@ export function App() {
           <div className="presenter-corner" onPointerDown={onPresenterCorner} aria-hidden />
           {showFps && <FpsMeter />}
           {showFps && <ServiceExit />}
+          {showFps && <ServiceInfo {...appUpdate} />}
         </div>
       </InfoContext.Provider>
     </ViewContext.Provider>

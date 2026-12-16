@@ -47,6 +47,15 @@ fn updater_enabled() -> bool {
     cfg!(feature = "updater")
 }
 
+/// Path of the running program, shown in the service corner, so staff can see
+/// whether the installed app (with updates) or a local build is running.
+#[tauri::command]
+fn exe_path() -> String {
+    std::env::current_exe()
+        .map(|p| p.display().to_string())
+        .unwrap_or_default()
+}
+
 /// Watches the heartbeat. A hung or crashed page cannot be relied on to recover
 /// (a reload waits for the busy renderer), so the app ends and the watchdog
 /// (tools/kiosk/watchdog.ps1) starts a fresh one.
@@ -111,7 +120,7 @@ pub fn run() {
 
     builder
         .manage(state.clone())
-        .invoke_handler(tauri::generate_handler![kiosk_heartbeat, kiosk_exit, updater_enabled])
+        .invoke_handler(tauri::generate_handler![kiosk_heartbeat, kiosk_exit, updater_enabled, exe_path])
         .on_window_event(move |_window, event| {
             // Alt+F4 and other close requests are ignored in release builds (kiosk).
             if let WindowEvent::CloseRequested { api, .. } = event {

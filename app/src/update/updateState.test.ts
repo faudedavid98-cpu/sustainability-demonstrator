@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { errorText, inTauri, progressPercent } from './updateState';
+import { clockTime, errorText, inTauri, progressPercent } from './updateState';
 
 describe('progressPercent', () => {
   it('is null while the size is unknown', () => {
@@ -23,5 +23,11 @@ describe('errorText', () => {
     expect(errorText('offline')).toBe('offline');
     expect(errorText(new Error('boom'))).toBe('boom');
     expect(errorText({ code: 1 })).toBe('{"code":1}');
+  });
+});
+
+describe('clockTime', () => {
+  it('pads hours and minutes', () => {
+    expect(clockTime(new Date(2026, 11, 16, 8, 5))).toBe('08:05');
   });
 });
