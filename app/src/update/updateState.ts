@@ -2,7 +2,7 @@
 export type UpdateState =
   | { kind: 'unavailable' } // browser, dev build or local build without the updater
   | { kind: 'checking' }
-  | { kind: 'current' } // checked, nothing new
+  | { kind: 'current'; checkedAt: Date } // checked, nothing new
   | { kind: 'available'; version: string }
   | { kind: 'installing'; version: string; percent: number | null }
   | { kind: 'error'; message: string };
@@ -27,4 +27,9 @@ export function errorText(err: unknown): string {
   } catch {
     return String(err);
   }
+}
+
+/** Time of day as HH:MM for "checked at" hints. */
+export function clockTime(date: Date): string {
+  return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
 }

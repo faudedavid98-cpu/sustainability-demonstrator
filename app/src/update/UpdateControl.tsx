@@ -1,4 +1,5 @@
 import { useLanguage } from '../i18n/LanguageContext';
+import { clockTime } from './updateState';
 import type { useAppUpdate } from './useAppUpdate';
 
 type Props = ReturnType<typeof useAppUpdate>;
@@ -26,6 +27,11 @@ export function UpdateControl({ state, version, check, install }: Props) {
         <button type="button" className="btn btn-small" onClick={() => void check()}>
           {state.kind === 'error' ? t('update.failed') : t('update.check')}
         </button>
+      )}
+      {state.kind === 'current' && (
+        <span className="update-error" role="status">
+          {t('update.current', { time: clockTime(state.checkedAt) })}
+        </span>
       )}
       {state.kind === 'error' && <span className="update-error">{state.message.slice(0, 160)}</span>}
     </div>

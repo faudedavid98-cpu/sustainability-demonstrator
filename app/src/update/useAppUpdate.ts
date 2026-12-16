@@ -27,7 +27,7 @@ export function useAppUpdate() {
       const { check: checkForUpdate } = await import('@tauri-apps/plugin-updater');
       const found = await checkForUpdate({ timeout: kioskConfig.updateCheckTimeoutMs });
       update.current = found;
-      setState(found ? { kind: 'available', version: found.version } : { kind: 'current' });
+      setState(found ? { kind: 'available', version: found.version } : { kind: 'current', checkedAt: new Date() });
     } catch (err) {
       // Shown in the presenter bar, so the cause is visible on the kiosk.
       setState({ kind: 'error', message: errorText(err) });
