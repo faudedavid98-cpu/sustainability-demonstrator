@@ -41,6 +41,21 @@ fn kiosk_exit(app: tauri::AppHandle, state: tauri::State<'_, Arc<KioskState>>) {
     app.exit(MAINTENANCE_EXIT_CODE);
 }
 
+/// True in release builds with the self-updater (feature "updater"), false in local builds.
+#[tauri::command]
+fn updater_enabled() -> bool {
+    cfg!(feature = "updater")
+}
+
+/// Path of the running program, shown in the service corner, so staff can see
+/// whether the installed app (with updates) or a local build is running.
+#[tauri::command]
+fn exe_path() -> String {
+    std::env::current_exe()
+        .map(|p| p.display().to_string())
+        .unwrap_or_default()
+}
+
 /// Watches the heartbeat. A hung or crashed page cannot be relied on to recover
 /// (a reload waits for the busy renderer), so the app ends and the watchdog
 /// (tools/kiosk/watchdog.ps1) starts a fresh one.
@@ -92,9 +107,20 @@ pub fn run() {
     let state = Arc::new(KioskState::default());
     let guard_state = state.clone();
 
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+
+    // Self-update (release builds only): checks the public release repository,
+    // installs only when the presenter presses the button (see app/src/update).
+    // On Windows the updater ends the app with exit code 0 and the installer starts it
+    // again; the watchdog (tools/kiosk/watchdog.ps1) waits for that instead of restarting.
+    #[cfg(feature = "updater")]
+    let builder = builder
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_process::init());
+
+    builder
         .manage(state.clone())
-        .invoke_handler(tauri::generate_handler![kiosk_heartbeat, kiosk_exit])
+        .invoke_handler(tauri::generate_handler![kiosk_heartbeat, kiosk_exit, updater_enabled, exe_path])
         .on_window_event(move |_window, event| {
             // Alt+F4 and other close requests are ignored in release builds (kiosk).
             if let WindowEvent::CloseRequested { api, .. } = event {

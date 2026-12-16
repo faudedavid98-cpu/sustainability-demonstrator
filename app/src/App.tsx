@@ -26,6 +26,9 @@ import { InfoSheet } from './ui/InfoSheet';
 import { KpiBar } from './ui/KpiBar';
 import { SceneLabels } from './ui/SceneLabels';
 import { ViewContext, type ViewContextValue } from './ui/ViewContext';
+import { ServiceInfo } from './update/ServiceInfo';
+import { UpdateControl } from './update/UpdateControl';
+import { useAppUpdate } from './update/useAppUpdate';
 import brandLogo from './assets/ubineum-logo.svg';
 
 const SCENARIO_LEVEL = 'scenario';
@@ -48,6 +51,7 @@ export function App() {
   const [scenarioState, setScenarioState] = useState<ScenarioState>(() => defaultScenarioState(data));
   const [highlightMeasureId, setHighlightMeasureId] = useState<number | null>(null);
   const [libraryCode, setLibraryCode] = useState<string | null>(null);
+  const appUpdate = useAppUpdate();
   const labelElements = useRef(new Map<string, HTMLElement>()).current;
   // Idle tour (AP10): start time of the tour, null while someone uses the kiosk. The kiosk starts in it (UX 2).
   const [attractSince, setAttractSince] = useState<number | null>(() => performance.now());
@@ -240,6 +244,7 @@ export function App() {
               <button type="button" className={`btn btn-small ${onScenario ? 'active' : ''}`} onClick={() => openScenarios()}>
                 {t('scenario.open')}
               </button>
+              <UpdateControl {...appUpdate} />
               <button type="button" className="btn btn-small" onClick={togglePresenter}>
                 {t('mode.exit')}
               </button>
@@ -281,6 +286,7 @@ export function App() {
           <div className="presenter-corner" onPointerDown={onPresenterCorner} aria-hidden />
           {showFps && <FpsMeter />}
           {showFps && <ServiceExit />}
+          {showFps && <ServiceInfo {...appUpdate} />}
         </div>
       </InfoContext.Provider>
     </ViewContext.Provider>

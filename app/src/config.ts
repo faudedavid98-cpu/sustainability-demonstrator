@@ -16,6 +16,10 @@ export const kioskConfig = {
   canvasDpr: [1, 1.5] as [number, number],
   /** Factor adjustments need a second person to approve (decision AP17, four eyes). */
   adjustmentFourEyes: true,
+  /** Self-updater (release builds only): check quietly at start; installing needs the presenter's button. */
+  updateCheckOnStart: true,
+  /** Give up the update check after this many milliseconds (trade fair Wi-Fi can be slow). */
+  updateCheckTimeoutMs: 15_000,
 } as const;
 
 export type PresentationMode = 'visitor' | 'presenter';

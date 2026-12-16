@@ -12,6 +12,7 @@ Wie der Demonstrator als Kiosk läuft, was geschützt ist und wie man ihn einric
 | Rücksprung in den Ruhezustand nach 90 s | `app/src/config.ts`; schließt auch die Service-Anzeige |
 | Hängende oder abgestürzte Seite | Die Seite meldet sich alle 5 s. Bleibt die Meldung 30 s aus, beendet sich die App mit Code 3, der Watchdog startet sie neu |
 | Wartungs-Ausgang | 5× schnell oben links tippen (Service-Anzeige), dann „Kiosk beenden“ und „Wirklich beenden?“. Die App endet mit Code 10, der Watchdog startet sie nicht neu |
+| Update (AP19) | Für ein Update endet die App mit Code 0, der Installer startet die neue Version selbst. Der Watchdog wartet bis zu 3 Minuten darauf und übernimmt sie, statt eine zweite App zu starten. Siehe [updates.md](updates.md) |
 | Bildschirm wählen | Umgebungsvariable `SD_KIOSK_DISPLAY` = Windows-Bildschirmnummer (z. B. `2`). Ohne sie startet die App auf dem Hauptbildschirm |
 
 ## Skripte für den Kiosk-Rechner (`tools/kiosk/`)
@@ -27,15 +28,13 @@ Nur auf dem eigenen Kiosk-Rechner ausführen, nicht auf einem Arbeitsrechner. Al
 
 Empfohlene Einrichtung: eigenes Windows-Konto für den Kiosk mit automatischer Anmeldung, App installieren (NSIS-Installer), `lockdown.ps1` als Admin, dann `install-autostart.ps1` im Kiosk-Konto, Neustart.
 
-## Testrechner: immer den aktuellen Stand starten
+## Testrechner: Kiosk auf dem zweiten Bildschirm starten
 
-Für Davids Laptop (und jeden anderen Testrechner): `tools/kiosk/install-starter-shortcut.ps1` legt einmalig die Desktop-Verknüpfung „Demonstrator aktualisieren und starten“ an. Ein Doppelklick darauf
+`tools/kiosk/install-starter-shortcut.ps1` legt einmalig die Desktop-Verknüpfung „Demonstrator auf Bildschirm 2“ an. Sie startet über `start-kiosk.ps1` die installierte App; Updates kommen aus der App selbst, per Knopf ([updates.md](updates.md)).
 
-1. holt den neuesten Stand von `main` von GitHub,
-2. baut die App nur neu, wenn sich `main` geändert hat (eigene Bau-Kopie unter `%USERPROFILE%\SustainabilityDemonstrator-Kiosk\build`, der Arbeitsordner und sein Branch bleiben unberührt; das erste Bauen dauert einige Minuten),
-3. startet den Kiosk nur auf Bildschirm 2. Ist Bildschirm 2 nicht angeschlossen, startet nichts, damit der Hauptbildschirm frei bleibt.
-
-Ohne Internet startet der zuletzt gebaute Stand. Windows wird sonst nicht verändert (kein Autostart, keine Sperren). Die `.exe` im Arbeitsordner (`app/src-tauri/target/release`) zeigt dagegen nur den Stand, der dort zuletzt gebaut wurde, oft ein Branch in Arbeit. Für den Messe-PC folgt ein eigener Updater (separates Paket).
+- Gestartet wird nie auf dem Hauptbildschirm. Windows kann die Nummern zweier gleicher Monitore tauschen, darum gilt: Bildschirm 2, wenn er nicht der Hauptbildschirm ist, sonst der Bildschirm rechts davon. Ist nur der Hauptbildschirm da, startet nichts.
+- Nach einem Update startet der Installer die App selbst neu. Das Skript läuft im Hintergrund mit und holt sie vom Hauptbildschirm zurück, falls sie dort landet (mit einem echten Update noch nicht geprüft).
+- `start-kiosk.ps1 -WhatIf` zeigt nur App und Bildschirm. Windows wird sonst nicht verändert.
 
 ## Messung (Vortest 2026-12-10, Davids Laptop)
 
