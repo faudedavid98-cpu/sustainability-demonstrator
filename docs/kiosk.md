@@ -28,6 +28,14 @@ Nur auf dem eigenen Kiosk-Rechner ausführen, nicht auf einem Arbeitsrechner. Al
 
 Empfohlene Einrichtung: eigenes Windows-Konto für den Kiosk mit automatischer Anmeldung, App installieren (NSIS-Installer), `lockdown.ps1` als Admin, dann `install-autostart.ps1` im Kiosk-Konto, Neustart.
 
+## Testrechner: Kiosk auf dem zweiten Bildschirm starten
+
+`tools/kiosk/install-starter-shortcut.ps1` legt einmalig die Desktop-Verknüpfung „Demonstrator auf Bildschirm 2“ an. Sie startet über `start-kiosk.ps1` die installierte App; Updates kommen aus der App selbst, per Knopf ([updates.md](updates.md)).
+
+- Gestartet wird nie auf dem Hauptbildschirm. Windows kann die Nummern zweier gleicher Monitore tauschen, darum gilt: Bildschirm 2, wenn er nicht der Hauptbildschirm ist, sonst der Bildschirm rechts davon. Ist nur der Hauptbildschirm da, startet nichts.
+- Nach einem Update startet der Installer die App selbst neu. Das Skript läuft im Hintergrund mit und holt sie vom Hauptbildschirm zurück, falls sie dort landet (mit einem echten Update noch nicht geprüft).
+- `start-kiosk.ps1 -WhatIf` zeigt nur App und Bildschirm. Windows wird sonst nicht verändert.
+
 ## Messung (Vortest 2026-12-10, Davids Laptop)
 
 Intel Core Ultra 5 225U mit integrierter Grafik, Bildschirm 1920×1080, Release-Build in WebView2, Messung über 10 s mit `requestAnimationFrame`.
